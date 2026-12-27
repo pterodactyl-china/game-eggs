@@ -1,4 +1,4 @@
-# Minecraft：1.7.10 版本包
+# Minecraft：The 1.7.10 Pack
 
 一个非常棒的模组包！
 

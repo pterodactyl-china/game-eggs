@@ -1,4 +1,4 @@
-# Minecraft：1.12.2 版本包
+# Minecraft：The 1.12.2 Pack
 
 https://www.technicpack.net/modpack/the-1122-pack.1406454
 

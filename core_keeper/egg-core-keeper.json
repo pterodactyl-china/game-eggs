@@ -43,7 +43,7 @@
         },
         {
             "name": "世界名称",
-            "description": "服务器所使用的名称。Defaul：核心守护者服务器。",
+            "description": "服务器所使用的名称。默认：护核纪元服务器。",
             "env_variable": "WORLD_NAME",
             "default_value": "Core Keeper Server",
             "user_viewable": true,

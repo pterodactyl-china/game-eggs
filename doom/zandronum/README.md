@@ -1,12 +1,12 @@
 # Zandronum
-Zandronum is a multiplayer oriented port, based off Skulltag, for Doom and Doom II by id Software.
+Zandronum 是一款基于 Skulltag 的多人游戏移植版，由 id Software 开发，适用于《毁灭战士》和《毁灭战士 II》。
 
-This egg uses the [Freedoom](https://freedoom.github.io/) WAD by default.
+这个预设默认使用 [Freedoom](https://freedoom.github.io/) WAD。
 
-### Server Ports
+### 服务器端口
 
-Zandronum requires a single port:
+Zandronum 需要一个端口：
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 10666    |
+|游戏 |10666 |

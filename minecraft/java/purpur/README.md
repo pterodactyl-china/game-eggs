@@ -1,14 +1,14 @@
-# Purpur
+# 普尔普尔
 
-Purpur is a drop-in replacement for Paper servers designed for configurability, and new fun and exciting gameplay features.
+Purpur 是 Paper 服务器的临时替代，设计为可配置性以及新增有趣且令人兴奋的玩法功能。
 
 [Purpur GitHub](https://github.com/PurpurMC/Purpur)
 [Purpur Website](https://purpurmc.org/)
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

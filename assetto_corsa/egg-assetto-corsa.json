@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2025-10-14T02:10:45+00:00",
-    "name": "Assetto Corsa",
+    "name": "神力科莎（Assetto Corsa）",
+    "name_en": "Assetto Corsa",
     "author": "admin@softwarenoob.com",
-    "description": "Assetto Corsa (Italian for \"Race Setup\") is a sim racing video game developed by the Italian video game developer Kunos Simulazioni. It is designed with an emphasis on a realistic racing experience with support for extensive customization and moddability",
+    "description": "《赛车计划》（意大利语意为“赛车设置”）是一款由意大利视频游戏开发商Kunos Simulazioni开发的赛车模拟视频游戏。该游戏的设计重点在于提供逼真的赛车体验，同时支持广泛的自定义和可改装性。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/acServer",
@@ -25,14 +26,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\nif [ \"${STEAM_USER}\" == \"anonymous\" ]; then\r\n    echo -e \"ERROR - STEAM USER NOT SET\\n\"\r\n    echo -e \"Steam account must have the dedicated server in library to install and host the game\\n\"\r\n    echo -e \"You must configure Steam account in the server startup variables, after that reinstall the server\\n\"\r\nfi\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Steam Username",
-            "description": "A steam username of an account that owns the game is required",
+            "name": "Steam 用户名",
+            "description": "必须提供拥有该游戏账号的Steam用户名",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Password",
-            "description": "Steam User Password",
+            "name": "Steam 密码",
+            "description": "Steam用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Auth Code",
-            "description": "Steam Auth Code required if the Steam Account is using Steam Auth. Slow installs will cause the code to expire before it can be used.",
+            "name": "Steam认证码",
+            "description": "如果 Steam 账户正在使用 Steam 认证，则需要 Steam 认证码。安装缓慢会导致验证码在无法使用之前过期。",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Name of the server",
+            "name": "服务器名称",
+            "description": "服务器名称",
             "env_variable": "HOSTNAME",
             "default_value": "Pterodactyl Server",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "If enabled players must enter the password to join the server",
+            "name": "服务器密码",
+            "description": "如果启用，玩家必须输入密码才能加入服务器",
             "env_variable": "PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -81,8 +82,8 @@
             "field_type": "text"
         },
         {
-            "name": "Admin Password",
-            "description": "Used to login as server administrator, type \/help in-game for more",
+            "name": "管理员密码",
+            "description": "用于以服务器管理员身份登录，游戏内输入 \/help 以获取更多信息",
             "env_variable": "ADMIN_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "HTTP Port",
-            "description": "HTTP Port",
+            "name": "HTTP 端口",
+            "description": "HTTP 端口",
             "env_variable": "HTTP_PORT",
             "default_value": "",
             "user_viewable": false,
@@ -101,7 +102,7 @@
             "field_type": "text"
         },
         {
-            "name": "SRCDS_APPID",
+            "name": "SRCDS 应用 ID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "302550",
@@ -111,8 +112,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "autoupdate Server on start or restart. 1 = on; 0 = off",
+            "name": "自动更新",
+            "description": "启动或重启时自动更新服务器。1 = 开;0 = 关闭",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -121,8 +122,8 @@
             "field_type": "text"
         },
         {
-            "name": "Windows Install",
-            "description": "Required to always install and update the correct version of the game.",
+            "name": "安装 Windows 版",
+            "description": "必须始终安装并更新正确版本的游戏。",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
             "user_viewable": false,

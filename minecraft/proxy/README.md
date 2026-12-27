@@ -1,4 +1,4 @@
-# Minecraft Proxies
+# Minecraft 代理
 
 * [Java](/minecraft/proxy/java/)
   * [Travertine](/minecraft/proxy/java/travertine)

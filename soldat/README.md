@@ -1,10 +1,10 @@
 # Soldat
 
-Soldat is a unique 2D (side-view) multiplayer action game. It has been influenced by the best of games such as Liero, Worms, Quake, and Counter-Strike and provides a fast-paced gaming experience with tons of blood and flesh. Soldiers fight against each other in 2D battle arenas using a deadly arsenal of military weapons, across 7 default game modes. It features 18 different weapons and 60 maps to frag away on, with full support for user created content.
+Soldat 是一款独特的 2D（侧视）多人动作游戏。它受到了《Liero》、《Worms》、《Quake》和《反恐精英》等经典游戏的影响，带来了节奏明快、血肉交织的游戏体验。士兵们在2D战斗场地中使用致命的军事武器进行战斗，涵盖7种默认游戏模式。游戏拥有18种不同武器和60张地图供玩家大战，完全支持用户自创内容。
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 23073   |
-| Query | 23083   |
+|游戏 |23073 |
+|查询 |23083 |

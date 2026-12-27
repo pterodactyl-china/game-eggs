@@ -5,22 +5,23 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "VanillaCord",
+    "name": "VanillaCord（我的世界基岩版代理）",
+    "name_en": "VanillaCord",
     "author": "support@pterodactyl.io",
-    "description": "Minecraft is a game about placing blocks and going on adventures. Explore randomly generated worlds and build amazing things from the simplest of homes to the grandest of castles. Play in Creative Mode with unlimited resources or mine deep in Survival Mode, crafting weapons and armor to fend off dangerous mobs. Do all this alone or with friends.\r\n\r\nVanillaCord adds support for BungeeCord's ip_forward setting.",
+    "description": "《我的世界》是一款关于放置方块和踏上冒险的游戏。探索随机生成的世界，建造从最简单的房屋到最宏伟的城堡等各种令人惊叹的建筑。在拥有无限资源的创造模式中游玩，或在生存模式中深入挖掘，制作武器和盔甲来抵御危险的怪物。独自或与好友一起完成这一切。\r\n\r\nVanillaCord 添加了对 BungeeCord 的 ip_forward 设置的支持。",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
@@ -39,8 +40,8 @@
     },
     "variables": [
         {
-            "name": "Server Jar File",
-            "description": "The name of the server jarfile to run the server with.",
+            "name": "服务器 Jar 文件",
+            "description": "用于运行服务器的服务器jar文件名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "server.jar",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Version",
-            "description": "The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.",
+            "name": "服务器版本",
+            "description": "要安装的《我的世界》原版版本。使用“最新”来安装最新版本。",
             "env_variable": "VANILLA_VERSION",
             "default_value": "latest",
             "user_viewable": true,

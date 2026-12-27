@@ -1,62 +1,62 @@
-# Mordhau
+# 莫尔豪
 
-Steam Description
-MORDHAU is a medieval first & third person multiplayer slasher. Enter a hectic battlefield of up to 64 players as a mercenary in a fictional, but realistic world, where you will get to experience the brutal and satisfying melee combat that will have you always coming back for more.
+Steam 描述
+MORDHAU 是一款中世纪第一人称和第三人称多人杀人游戏。在一个虚构但真实的世界里，你将以雇佣兵身份进入一个最多可容纳64人的激烈战场，体验残酷而令人满足的近战战斗，让你一次又一次回来。
 
-## Versions
+## 版本
 
-### Vanilla
+### 香草
 
-A standard linux mordhau server
+标准 linux mordhau 服务器
 
-### Wine
+### 葡萄酒
 
-The windows version of the server running in Wine.
-This supports some mods that do not work with the linux version of the server.
-Uses more resources for the server than the linux version.
+运行在 Wine 中的服务器的 windows 版本。
+这支持一些不适用于服务器 linux 版本的模组。
+对服务器的资源消耗比 linux 版本更多。
 
-## Server Ports
+## 服务器端口
 
-Mordhau requires 3 ports
+Mordhau需要3个端口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 7777          |
-| Query   | 27015         |
-| Beacon  | 15000         |
+|游戏 |7777 |
+|查询 |27015 |
+|Beacon |15000 |
 
-## Map Rotation / Change Config
+## 地图旋转 / 更改配置
 
-Lots of good information in this [thread](https://mordhau.com/forum/topic/10348/dedicated-server-hosting-guide-linux/?page=1)
-You'll need to run the server once before the Mordhau/Saved/Config/LinuxServer  folder is available
+这篇 [thread](https://mordhau.com/forum/topic/10348/dedicated-server-hosting-guide-linux/?page=1) 里有很多有用的信息
+你需要先运行服务器一次，之后 Mordhau/Saved/Config/LinuxServer 文件夹才可用
 
-## Default Map Variable
+## 默认映射变量
 
-By default the game always starts the same game map and mode.  Change this variable to start the server wth your choice of map and mode. For example , Grad/HRD_Grad OR TaigaMap/FL_Taiga
+默认情况下，游戏始终以相同的地图和模式开始。 更改此变量以根据您选择的地图和模式启动服务器。例如，Grad/HRD_Grad 或 TaigaMap/FL_Taiga
 
-Map Types
-HRD = Hoard
-SKM = Skirmish
-FL = Frontline
-FFA = Deathmatch
-BR = BattleRoyal
-TDM = Team Death Match
+地图类型
+HRD = 囤积
+SKM = 小规模战斗
+FL = 前线
+FFA = 死亡竞赛
+BR = 大逃杀
+TDM = 团队死亡竞赛
 
-Valid types per map
+每个地图的有效类型
 
-Grad/
+毕业/
 HRD_Grad
 BR_Grad
 FFA_Grad
 FL_Grad
 SKM_Grad
 
-Contraband/
+违禁品/
 FFA_Contraband
 SKM_Contraband
 TDM_Contraband
 
-DuelCamp/
+决斗营/
 FFA_Camp
 FL_Camp
 HRD_Camp

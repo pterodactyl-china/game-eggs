@@ -1,27 +1,27 @@
-# Rust Staging Branch
+# Rust 暂存分支
 
-The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.
+Rust 的唯一目标就是生存。为此，你需要克服饥饿、口渴和寒冷等困难。生火。建个避难所。为了肉而杀动物。保护自己免受其他玩家伤害，杀了他们当肉。与其他玩家结盟并组建城镇。为了生存，不惜一切代价。
 
-## Minimum RAM warning
+## 最低内存警告
 
-The server requires at least 4096MB to run properly.
-This is mostly needed for the startup only, once it is running (depending on your world size) it should consume less.
+服务器至少需要 4096MB 才能正常运行。
+这主要只在启动时需要，一旦启动（取决于你的世界大小），它应该会消耗更少的资源。
 
-## Modding warning
+## 模组警告
 
-Due to Oxide/uMod not supporting the staging branch, you will not be able to Mod this server.
+由于 Oxide/uMod 不支持暂存分支，你无法对此服务器进行 Mod。
 
-Wulf (Community Admin on Oxidemod/uMod):
+Wulf（Oxidemod/uMod社区管理员）：
 
-"We only release builds for the release/public branch of Rust, so if you'd like to use it on any other branch, you'd need to manually patch it yourself using our patcher tool founder under the Snapshots repo. To switch a different Rust branch, just use the -beta tag with SteamCMD and the branch name."
+“我们只发布 Rust 的发布/公开分支版本，所以如果你想在其他分支使用它，需要自己用 Snapshots 仓库里的补丁工具 Founder 手动打补丁。要切换不同的 Rust 分支，只需使用 -beta 标签搭配 SteamCMD 和分支名称即可。”
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server.
+运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game and Query | 28015 UDP |
-| RCON | 28016 TCP |
+|游戏与查询 |28015 UDP |
+|RCON |28016 TCP |
 
-### Information about server updates can be found [here](https://steamdb.info/app/258550/depots/?branch=staging)
+### 有关服务器更新的信息可在 [here](https://steamdb.info/app/258550/depots/?branch=staging) 中找到

@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2024-04-01T12:02:57+02:00",
-    "name": "Post Scriptum",
+    "name": "后记",
+    "name_en": "Post Scriptum",
     "author": "admin@softwarenoob.com",
-    "description": "Post Scriptum is a WW2-themed first-person tactical shooter that provides an authentic WWII combat experience. Focusing on historical accuracy, large-scale battles, and a challenging battlefield demands an intense need for cohesion, communication, and teamwork.",
+    "description": "《后记》是一款以二战为主题的第一人称战术射击游戏，提供原汁原味的二战战斗体验。游戏注重历史的准确性，以大规模战斗和充满挑战的战场为特色，因此迫切需要凝聚力、沟通和团队合作。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "PostScriptum\/Binaries\/Linux\/PostScriptumServer Port={{SERVER_PORT}} QueryPort={{QUERY_PORT}} -RCONPORT={{RCON_PORT}} -RCONPASSWORD={{RCON_PASSWORD}} -fullcrashdump -log",
@@ -24,15 +25,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## add below your custom commands if needed\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## add below your custom commands if needed\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server Query Port",
-            "description": "Server Query port",
+            "name": "服务器查询端口",
+            "description": "服务器查询端口",
             "env_variable": "QUERY_PORT",
             "default_value": "10037",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "RCON Port",
-            "description": "Port used for RCON connections",
+            "name": "RCON 端口",
+            "description": "用于 RCON 连接的端口",
             "env_variable": "RCON_PORT",
             "default_value": "21114",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "RCON Password",
-            "description": "Password for RCON connections, leave empty to disable.",
+            "name": "RCON 密码",
+            "description": "RCON 连接密码，设置为空以禁用。",
             "env_variable": "RCON_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "Auto-update the game each time server is started, enter value 0 to disable.",
+            "name": "自动更新",
+            "description": "每次服务器启动时自动更新游戏，输入 0 以禁用。",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "The name that will be displayed in the server browser list",
+            "name": "服务器名称",
+            "description": "将在服务器浏览器列表中显示的名称",
             "env_variable": "hostname",
             "default_value": "Pterodactyl Server",
             "user_viewable": true,
@@ -81,8 +82,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "Sets the maximum number of players.",
+            "name": "最大玩家数",
+            "description": "设置最大玩家人数。",
             "env_variable": "maxplayers",
             "default_value": "80",
             "user_viewable": true,
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "Allow Team Change",
-            "description": "Allow players to change teams  (true\/false)",
+            "name": "允许团队变更",
+            "description": "允许玩家更换球队（真\/假）",
             "env_variable": "allowteamchange",
             "default_value": "true",
             "user_viewable": true,
@@ -101,8 +102,8 @@
             "field_type": "text"
         },
         {
-            "name": "Advertise Server",
-            "description": "Display the server in the public server browser list (true\/false)",
+            "name": "广告服务器",
+            "description": "在公共服务器浏览器列表中显示服务器（true\/false）",
             "env_variable": "advertise",
             "default_value": "true",
             "user_viewable": true,
@@ -111,8 +112,8 @@
             "field_type": "text"
         },
         {
-            "name": "Reserved Slots",
-            "description": "The number of reserved slots",
+            "name": "预留时段",
+            "description": "预留时位数量",
             "env_variable": "reservedslots",
             "default_value": "0",
             "user_viewable": true,
@@ -121,8 +122,8 @@
             "field_type": "text"
         },
         {
-            "name": "Prevent team change",
-            "description": "This will prevent players from changing teams when teams are not balanced (true\/false)",
+            "name": "防止球队更替",
+            "description": "这将防止玩家在球队不平衡时更换球队（真\/假）",
             "env_variable": "team_change",
             "default_value": "true",
             "user_viewable": true,
@@ -131,8 +132,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enforce Team Balance",
-            "description": "This will force team balance if the teams are uneven, by default 3 player difference. (true\/false)",
+            "name": "维护团队平衡",
+            "description": "如果两队差距不均，这会强制球队平衡，默认是3人差距。（真\/假）",
             "env_variable": "teambalance",
             "default_value": "true",
             "user_viewable": true,
@@ -141,8 +142,8 @@
             "field_type": "text"
         },
         {
-            "name": "Record Demos",
-            "description": "This will record demos of the players (true\/false)",
+            "name": "录音样带",
+            "description": "这会录制播放器的演示（true\/false）",
             "env_variable": "demo_recording",
             "default_value": "true",
             "user_viewable": true,
@@ -151,8 +152,8 @@
             "field_type": "text"
         },
         {
-            "name": "ld lib path",
-            "description": "This is required, do not touch it",
+            "name": "动态库路径",
+            "description": "这是必须的，不要碰它",
             "env_variable": "LD_LIBRARY_PATH",
             "default_value": ".",
             "user_viewable": false,
@@ -161,7 +162,7 @@
             "field_type": "text"
         },
         {
-            "name": "App ID",
+            "name": "应用 ID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "746200",

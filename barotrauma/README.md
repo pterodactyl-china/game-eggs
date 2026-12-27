@@ -1,24 +1,24 @@
-# Barotrauma
+# 气压创伤
 
-## From their [Steam Description](https://store.steampowered.com/app/602960/Barotrauma/)
+## 来自他们的 [Steam Description](https://store.steampowered.com/app/602960/Barotrauma/)
 
-Barotrauma is a 2D co-op survival horror submarine simulator, inspired by games like FTL: Faster Than Light, Rimworld, Dwarf Fortress and Space Station 13. It’s a Sci-Fi game that combines ragdoll physics and alien sea monsters with teamwork and existential fear.
+Barotrauma 是一款 2D 合作生存恐怖潜艇模拟器，灵感来自《FTL： Faster Than Light》、《Rimworld》、《Dwarf Fortress》和《Space Station 13》等游戏。这是一款科幻游戏，将布偶物理和外星海怪结合在一起，并融合了团队合作和存在主义恐惧。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port       | default |
+|端口 |默认 |
 |------------|---------|
-| Game Port  | 27015   |
-| Query Port | 27016   |
+|游戏移植版 |27015 |
+|查询端口 |27016 |
 
-**WARNING
-You must edit the port and server settings in serversettings.xml file or your server will not work!**
+**警告
+您必须编辑serversettings.xml文件中的端口和服务器设置，否则您的服务器将无法工作！**
 
-## No console
+## 没有控制台
 
-Barotrauma server does not currently have server console, it will just spam random messages. You have to add yourself as admin and type commands in-game. Admin file is located at Data/clientpermissions.xml, example config is below.
+Barotrauma 服务器目前没有服务器控制台，它只会刷出随机消息。你必须把自己添加为管理员，并在游戏内输入命令。管理员文件位于 Data/clientpermissions.xml，示例配置如下。
 
 ```<?xml version="1.0" encoding="utf-8"?>
 <ClientPermissions>

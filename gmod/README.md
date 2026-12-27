@@ -1,3 +1,3 @@
 # Garry's Mod
 
-Garry's Mod is a physics sandbox. There aren't any predefined aims or goals. We give you the tools and leave you to play.
+Garry's Mod 是一个物理沙盒。没有任何预设的目标或目标。我们给你工具，然后让你自由发挥。

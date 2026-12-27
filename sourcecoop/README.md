@@ -1,6 +1,6 @@
 # SourceCoop
 
-### Egg Authors / Contributors
+### 预设作者 / 贡献者
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -20,64 +20,64 @@
 
 ---
 
-## Server Description
+## 服务器描述
 
-From their [Github](https://github.com/ampreeT/SourceCoop):
-> SourceCoop is a cooperative server-side-only mod for multi-player Source Engine games (like Black Mesa), that enables players to play together on single-player campaigns or maps.
+摘自他们的[Github](https://github.com/ampreeT/SourceCoop)：
+> SourceCoop 是一款仅限合作服务器端的多人源引擎游戏（如《黑山》）模组，允许玩家在单人战役或地图上共同游玩。
 
-> [!IMPORTANT]
+> [!重要]
 >
-> This Egg ***only*** supports official Black Mesa maps, but it can easily be modified to support custom BM maps (see [Manual Configuration Topics](#manual-configuration-topics) for details).
+> 这个预设***仅*** 支持官方黑山地图，但它也很容易修改以支持自定义 BM 地图（详情见 [Manual Configuration Topics](#manual-configuration-topics)）。
 >
-> Support for other Source Engine games (eg. HL2) may be added in the future to SourceCoop and this Egg, but Black Mesa is currently the only formally supported game.
+> 支持其他Source引擎游戏（例如：HL2）未来可能会加入SourceCoop和本预设，但目前Black Mesa是唯一正式支持的游戏。
 
-## Egg Capabilities
+## 预设功能
 
-- Configuration of basic server settings via Startup Variables. This includes:
-  - Server Name
-  - Max Players
-  - Server Password
-    - Note: Clients may need to enter `password <your_password>` in their console before joining.
-  - Starting Map
-  - and Enable Friendly Fire
-- Fix for some maps potentially crashing on Linux via "[Advanced] Enable `mod_forcetouchdata`" Startup Variable.
-  - See SourceCoop [issue #121](https://github.com/ampreeT/SourceCoop/issues/121) for details.
-- Fine-tune configuration of which versions/builds to download of SourceCoop and its dependencies (helpful in the event of SourceCoop updating).
+- 通过启动变量配置服务器基本设置。这包括：
+  - 服务器名称
+  - 最大球员数
+  - 服务器密码
+    - 注意：客户端可能需要在控制台中输入 `password <your_password>` 才能加入。
+  - 起始地图
+  - 以及启用友军误伤
+- 通过“[高级] 启用 `mod_forcetouchdata`” 启动变量修复了 Linux 上部分地图可能崩溃的问题。
+  - 详情请参见 SourceCoop [issue #121](https://github.com/ampreeT/SourceCoop/issues/121)。
+- 微调 SourceCoop 及其依赖项的版本/构建下载（在 SourceCoop 更新时很有帮助）。
 
-## Installation/System Requirements
+## 安装/系统要求
 
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Recent x86/64 (AMD/Intel) processor. No ARM support. | ---- |
-| RAM | 512 MiB | 2048-4096 MiB |
-| Storage | 29696 MiB | 32768 MiB |
-| Game Ownership | Not required at all. | ---- |
+|处理器 |近期的x86/64（AMD/Intel）处理器。不支持 ARM。|---- |
+|RAM |512 MiB |2048-4096 MiB |
+|存储 |29696 MiB |32768 MiB |
+|游戏所有权 |完全不是必须的。|---- |
 
-## Server Ports
+## 服务器端口
 
-- Default server ports are listed below, but they can be changed freely.
-- RCON will share the Game port and is only required if the server owner enables/uses RCON.
+- 默认服务器端口如下所示，但它们可以自由更改。
+- RCON 会共享游戏端口，只有当服务器所有者启用或使用 RCON 时才需要。
 
-| Port | Default | Protocol |
+|端口 |默认 |协议 |
 |---------|---------|---------|
-| Game | 27015 | UDP |
-| RCON | (Same as Game) | TCP |
+|游戏 |27015 |UDP |
+|RCON |（与游戏相同）|TCP |
 
-## Manual Configuration Topics
+## 手动配置主题
 
-The following are various topics covering manual configuration procedures the Egg does not handle automatically that may be useful to server owners:
+以下是涵盖预设不自动处理的手动配置操作的多个主题，这些步骤可能对服务器所有者有用：
 
-### Additional Config. / Addons / Plugins
+### 附加配置。/ 插件 / 插件
 
-This is best documented by their [Github](https://github.com/ampreeT/SourceCoop):
+这一点在他们的[Github](https://github.com/ampreeT/SourceCoop)中得到了最好的记录：
 
 - [Features & Configuration](https://github.com/ampreeT/SourceCoop/wiki/Features-&-Configuration)
 - [Workshop & Plugins](https://github.com/ampreeT/SourceCoop/wiki/Server-running-tips)
 
-### Custom Maps
+### 自定义地图
 
-As stated above, this Egg formally supports official Black Mesa maps only. However, custom maps can still be loaded by editing the Egg's "Starting Map" Startup Variable to have an input rule of only `required|string`. This will allow custom map names to be entered. [Here is a link](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650) to a list of currently supported (by SourceCoop) custom maps.
+如上所述，这个预设正式只支持官方的黑山地图。不过，通过编辑预设的“起始地图”启动变量，将输入规则仅设为 `required|string` 来加载自定义地图。这将允许输入自定义地图名称。[Here is a link](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650) 添加到当前（由 SourceCoop 支持的）自定义地图列表。
 
-### Different Games/Builds
+### 不同的游戏/构建
 
-As stated above, this Egg only formally supports the game Black Mesa. However, different builds of SourceCoop that support different games can be installed via the "[Advanced] SourceCoop Release Build Tag" Startup Variable. This tag should match text in the name of the release asset. Heavy, manual modification of the Egg would be required to make this work though.
+如上所述，这个预设只在形式上支持游戏《黑山》。不过，支持不同游戏的不同版本 SourceCoop 可以通过“[高级] SourceCoop 发布构建标签”启动变量安装。此标签应与发布资源名称中的文本匹配。不过要让它正常工作，还需要对预设进行大量手动改装。

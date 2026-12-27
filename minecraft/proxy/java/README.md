@@ -1,17 +1,17 @@
-# Minecraft Java Proxies
+# Minecraft Java 代理
 
 
-#### Travertine
+#### 石灰华
 [Travertine](https://papermc.io/downloads#Travertine)
-Waterfall, with additional support for Minecraft 1.7.10. 
+瀑布式，并对 Minecraft 1.7.10 提供额外支持
 
-#### Velocity
+#### 速度
 [Velocity](https://velocitypowered.com)
-Velocity is a Minecraft server proxy with unparalleled server support, scalability, and flexibility. 
+Velocity 是一款拥有无与伦比的服务器支持、可扩展性和灵活性的 Minecraft 服务器代理。
 
 #### VIAaaS
-[VIAaaS](https://github.com/ViaVersion/VIAaaS) is the Minecraft plugin ViaVersion made standalone as a proxy.
+[VIAaaS](https://github.com/ViaVersion/VIAaaS) 是通过 Minecraft 版本独立作为代理推出的插件。
 
-#### Waterfall
+#### 瀑布
 [Waterfall](https://papermc.io/downloads#Waterfall)
-Paper fork of the BungeeCord software, with improved Forge support and more features.
+BungeeCord 软件的纸分支，增强了 Forge 支持和更多功能。

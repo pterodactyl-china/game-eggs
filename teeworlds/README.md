@@ -1,13 +1,13 @@
 # Teeworlds
 
-## From their [Site](https://www.teeworlds.com/)
+## 来自他们的 [Site](https://www.teeworlds.com/)
 
-Teeworlds is a free online multiplayer game, available for all major operating systems. Battle with up to 16 players in a variety of game modes, including Team Deathmatch and Capture The Flag. You can even design your own maps
+Teeworlds 是一款免费的在线多人游戏，适用于所有主流操作系统。在多种游戏模式中与最多16名玩家对战，包括团队死斗和夺旗。你甚至可以设计自己的地图
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 8303    |
+|游戏 |8303 |

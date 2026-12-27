@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2024-04-02T13:58:58+02:00",
-    "name": "BetterCrewlink Server",
+    "name": "BetterCrewlink 服务器",
+    "name_en": "BetterCrewlink Server",
     "author": "tobiornotto@gmail.com",
-    "description": "An egg designed to allow support for Proximity Chat in Among Us using BetterCrewLink Server",
+    "description": "一款旨在通过 BetterCrewLink 服务器为《Among Us》提供近距离语音聊天支持的 Egg",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian": "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:nodejs_16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:nodejs_16"
     },
     "file_denylist": [],
     "startup": "yarn start",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# Server Files: \/mnt\/server\r\napt update\r\napt install -y git python3 python3-pip build-essential\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nINSTALL_REPO=\"https:\/\/github.com\/OhMyGuus\/BetterCrewLink-server.git\"\r\necho -e Install repo set to ${INSTALL_REPO}\r\necho -e \"\/mnt\/server is empty.\\ncloning files from repo\"\r\necho -e \"running 'git clone --single-branch --branch ${BRANCH} ${INSTALL_REPO} .'\"\r\ngit clone --single-branch --branch ${BRANCH} ${INSTALL_REPO} .\r\n\r\nif [ -f \/mnt\/server\/package.json ]; then\r\n    \/usr\/local\/bin\/yarn install\r\nfi\r\n\r\necho -e \"install complete\"\r\nexit 0",
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# Server Files: \/mnt\/server\r\napt update\r\napt install -y git python3 python3-pip build-essential\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nINSTALL_REPO=\"https:\/\/github.com\/OhMyGuus\/BetterCrewLink-server.git\"\r\necho -e Install repo set to ${INSTALL_REPO}\r\necho -e \"\/mnt\/server is empty.\\ncloning files from repo\"\r\necho -e \"running 'git clone --single-branch --branch ${BRANCH} ${INSTALL_REPO} .'\"\r\ngit clone --single-branch --branch ${BRANCH} ${INSTALL_REPO} .\r\n\r\nif [ -f \/mnt\/server\/package.json ]; then\r\n    \/usr\/local\/bin\/yarn install\r\nfi\r\n\r\necho -e \"install complete\"\r\nexit 0",
             "container": "node:16-bookworm",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Github branch",
-            "description": "Select one of the available BetterCrewLink-server branches. Master per default.",
+            "name": "Github 分支",
+            "description": "选择可用的 BetterCrewLink 服务器分支之一。默认是Master。",
             "env_variable": "BRANCH",
             "default_value": "master",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Domain",
-            "description": "Domain of your server or ip of your server",
+            "name": "域名",
+            "description": "服务器域或服务器IP",
             "env_variable": "HOSTNAME",
             "default_value": "",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server name",
-            "description": "Specifiy the name of your BetterCrewLink server",
+            "name": "服务器名称",
+            "description": "指定您的 BetterCrewLink 服务器名称",
             "env_variable": "NAME",
             "default_value": "",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Use HTTPS",
-            "description": "Enables https. You must place privkey.pem and fullchain.pem in your CWD.",
+            "name": "使用 HTTPS",
+            "description": "启用 https。您必须在 CWD 中放置 privkey.pem 和 fullchain.pem。",
             "env_variable": "HTTPS",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Path to SSL",
-            "description": "Alternate path to SSL certificates.",
+            "name": "通往 SSL 的路径",
+            "description": "SSL证书的备用路径。",
             "env_variable": "SSLPATH",
             "default_value": "",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Port",
-            "description": "Choose the port your server should run on",
+            "name": "端口",
+            "description": "选择您的服务器应运行的端口",
             "env_variable": "PORT",
             "default_value": "",
             "user_viewable": true,

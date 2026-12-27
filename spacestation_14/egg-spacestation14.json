@@ -5,12 +5,13 @@
         "update_url": "https:\/\/pterodactyleggs.com\/egg\/6735ff6b4924a4e9bbcc1f23\/download"
     },
     "exported_at": "2025-04-18T22:29:49+01:00",
-    "name": "Spacestation 14",
+    "name": "太空站 14",
+    "name_en": "Spacestation 14",
     "author": "josdekurk@gmail.com",
-    "description": "Space Station 14 tells the story of an ordinary shift on a space station gone wrong. Immerse yourself into your role, tinker with detailed systems, and survive the chaos in this round-based multiplayer role playing game.",
+    "description": "《太空站14》讲述了一个太空站上一个普通轮班出错的故事。在这款回合制多人角色扮演游戏中，沉浸于自己的角色，钻研精细的系统，并在混乱中求生。",
     "features": null,
     "docker_images": {
-        "Dotnet 9": "ghcr.io\/pterodactyl\/yolks:dotnet_9"
+        "Dotnet 9": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_9"
     },
     "file_denylist": [],
     "startup": ".\/Robust.Server",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\nURL=\"https:\/\/wizards.cdn.spacestation14.com\/fork\/wizards\"\r\n\r\nV=$(curl -s \"$URL\" | grep -m1 -oP '<span[^>]*class=\"[^\"]*\\bversionNumber\\b[^\"]*\"[^>]*>\\K[^<]+')\r\n\r\nARCH=$([[ \"$(uname -m)\" == \"x86_64\" ]] && echo \"linux-x64\" || echo \"linux-arm64\")\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\necho \"Running: curl -sSL -o server_linux.zip ${URL}\/version\/${V}\/file\/SS14.Server_${ARCH}.zip\"\r\ncurl -sSL -o server_linux.zip \"${URL}\/version\/${V}\/file\/SS14.Server_${ARCH}.zip\"\r\nunzip -o server_linux.zip\r\nrm server_linux.zip\r\n\r\nchmod +x Robust.Server\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server name",
-            "description": "The server hostname",
+            "name": "服务器名称",
+            "description": "服务器主机名",
             "env_variable": "SERVER_NAME",
             "default_value": "MyServer",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server tickrate",
-            "description": "The tickrate of the server. Default is 60",
+            "name": "服务器tickrate（服务器tickrate）",
+            "description": "服务器的tickrate。默认值为 60",
             "env_variable": "SERVER_TICK",
             "default_value": "60",
             "user_viewable": true,
@@ -49,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "Max players",
+            "name": "最大玩家数",
             "description": "",
             "env_variable": "SERVER_MAX_PLAYERS",
             "default_value": "256",

@@ -1,42 +1,42 @@
 ﻿# Valheim BepInEx
 
-## Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+## 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   gOOvER   | https://github.com/gOOvER | [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
+|gOOvER |https://github.com/gOOvER |[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
 
-## Valheim
+## 瓦尔海姆
 
-A brutal exploration and survival game for 1-10 players, set in a procedurally-generated purgatory inspired by viking culture. Battle, build, and conquer your way to a saga worthy of Odin’s patronage!
+一款残酷的探索与生存游戏，适合1至10名玩家，背景设定在一个受维京文化启发的程序生成炼狱中。战斗、建造、征服，踏上配得上奥丁庇佑的传奇！
 https://store.steampowered.com/app/892970/Valheim/
 
 ## BepInEx
 
-BepInEx is a general purpose framework for Unity modding. BepInEx includes tools and libraries to
-- load custom code (hereafter plugins) into the game on launch;
-- patch in-game methods, classes and even entire assemblies without touching original game files;
-- configure plugins and log game to desired outputs like console or file;
-- manage plugin dependencies.
+BepInEx 是一个用于 Unity 模组的通用框架。BepInEx 包含工具和库
+- 在游戏启动时将自定义代码（以下插件）加载到游戏中;
+- 在不触及原始游戏文件的情况下，修补游戏内的方法、类甚至整个程序集;
+- 配置插件并将游戏记录到想要的输出，比如控制台或文件;
+- 管理插件依赖关系。
 
-BepInEx is currently one of the most popular modding tools for Unity on GitHub.
+BepInEx 目前是 GitHub 上 Unity 上最受欢迎的模组工具之一。
 
-This pack is preconfigured and usable for Valheim modding.
-In particular, the changes from base BepInEx releases are:
+这个包是预先配置好的，可用于Valheim的模组制作。
+特别是，与基础 BepInEx 版本相比的更改包括：
 
-- Added preconfigured BepInEx.cfg with console enabled.
-- Added unstripped Unity + Mono BCL DLLs for current versions of the game. See this issue comment for more info.
-- Updated Doorstop configuration and BepInEx to allow to load unstripped DLLs without having to overwrite game DLLs.
-- Added scripts necessary to run both game and dedicated server on Linux machines
+- 已添加启用控制台的预配置 BepInEx.cfg。
+- 为当前版本游戏添加了未简化的 Unity + 单声道 BCL DLL。更多信息请参见本问题评论。
+- 更新了 Doorstop 配置和 BepInEx，允许加载未剥离的 DLL，而无需覆盖游戏 DLL。
+- 新增了在 Linux 机器上运行游戏和专用服务器所需的脚本
 
-## Automatic Mod Downloading
-Mods can be downloaded from modpacks automatically by entering the "dependency string" for the modpack from https://valheim.thunderstore.io/
+## 自动模组下载
+可以通过在 https://valheim.thunderstore.io/ 输入模组包的“依赖字符串”，自动从 modpack 中下载 mod
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 2456    |
-| Query | 2457    |
+|游戏 |2456 |
+|查询 |2457 |
 
-## Updating
-Because the `DOORSTOP_CORLIB_OVERRIDE_PATH=./unstripped_corlib;` has been removed from the startup with the latest update of this egg. If your server is already running, update the startup manually.
+## 更新
+因为 `DOORSTOP_CORLIB_OVERRIDE_PATH=./unstripped_corlib;` 已经在本次预设的最新更新中从启动中移除。如果您的服务器已经运行，请手动更新启动程序。

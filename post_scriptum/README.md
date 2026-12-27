@@ -1,13 +1,13 @@
-# Post Scriptum
+# 后记
 
-Post Scriptum is a WW2-themed first-person tactical shooter that provides an authentic WWII combat experience. Focusing on historical accuracy, large-scale battles, and a challenging battlefield demands an intense need for cohesion, communication, and teamwork.
+《Post Scriptum》是一款以二战为主题的第一人称战术射击游戏，带来了真实的二战战斗体验。专注于历史准确性、大规模战斗和充满挑战的战场，需要极强的凝聚力、沟通和团队合作。
 
-## Server Ports
+## 服务器端口
 
-Post Scriptum requires Game and Query port to function, while RCON port is only required if you want to use RCON.
+Post Scriptum 需要 Game 和 Query 移植才能正常工作，而 RCON 移植只有在你想用 RCON 的情况下才需要。
 
-| Port            | default |
+|端口 |默认 |
 |-----------------|---------|
-| Game            | 10027   |
-| Query           | 10037   |
-| RCON (optional) | 21114   |
+|游戏 |10027 |
+|查询 |10037 |
+|RCON（可选）|21114 |

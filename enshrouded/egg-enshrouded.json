@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2025-11-11T10:40:06+01:00",
-    "name": "Enshrouded",
+    "name": "雾锁王国",
+    "name_en": "Enshrouded",
     "author": "ptero@redbananaofficial.com",
-    "description": "Enshrouded is a game of survival, crafting, and Action RPG combat, set within a sprawling voxel-based continent. As you journey across the mountains and deserts of an open world, you are free to choose your path and shape your destiny.",
+    "description": "《笼罩》是一款集生存、建造和动作RPG战斗于一体的游戏，背景设定在一个广阔的体素大陆上。在穿越开放世界的山脉和沙漠时，您可以自由选择自己的道路，塑造自己的命运。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:proton": "ghcr.io\/pterodactyl\/steamcmd:proton"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton"
     },
     "file_denylist": [],
     "startup": "rm .\/logs\/enshrouded_server.log; proton run .\/enshrouded_server.exe & ENS_PID=$! ; tail -c0 -F .\/logs\/enshrouded_server.log --pid=$ENS_PID",
@@ -24,15 +25,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## Download and install SteamCMD\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## Downloading the servers default config file\r\nFILE=$HOME\/enshrouded_server.json\r\nif [ -f \"$FILE\" ]; then\r\n  echo -e \"ennshrouded_server.json configuration found\"\r\nelse  \r\n  echo -e \"No enshrouded_server.json found. Downloading default configuration..\"\r\n  cd $HOME\r\n  curl -sSL -o enshrouded_server.json https:\/\/raw.githubusercontent.com\/Ptero-Eggs\/game-eggs\/refs\/heads\/main\/enshrouded\/enshrouded_server.json\r\n  echo -e \"Configuration file downloaded\"\r\nfi\r\n\r\n## End of installation\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${GREEN}Installation completed...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## Download and install SteamCMD\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## Downloading the servers default config file\r\nFILE=$HOME\/enshrouded_server.json\r\nif [ -f \"$FILE\" ]; then\r\n  echo -e \"ennshrouded_server.json configuration found\"\r\nelse  \r\n  echo -e \"No enshrouded_server.json found. Downloading default configuration..\"\r\n  cd $HOME\r\n  curl -sSL -o enshrouded_server.json https:\/\/raw.githubusercontent.com\/Ptero-Eggs\/game-eggs\/refs\/heads\/main\/enshrouded\/enshrouded_server.json\r\n  echo -e \"Configuration file downloaded\"\r\nfi\r\n\r\n## End of installation\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${GREEN}Installation completed...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "[SERVER] Server Name",
-            "description": "Name of the server",
+            "name": "[服务器]服务器名称",
+            "description": "服务器名称",
             "env_variable": "SRV_NAME",
             "default_value": "My Enshrouded Server",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Max Players",
-            "description": "Maximum number of players allowed",
+            "name": "[服务器]最大球员数",
+            "description": "允许的最大玩家人数",
             "env_variable": "MAX_PLAYERS",
             "default_value": "16",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "[USER GROUP] ''Admin'' Group Password",
-            "description": "Password for the Admin user-group.\r\nPlayers using this password get:\r\n- canAccessInventories: true\r\n- canEditBase: true\r\n- canExtendBase: true\r\n- canKickBan: true.\r\nThe passwords for the usergroups can not all be the same\/empty\/only numerical",
+            "name": "[用户组]“管理员”组密码",
+            "description": "管理员用户组的密码。\r\n使用此密码的玩家将获得：\r\n- canAccessInventories：真\r\n- canEditBase：true\r\n- canExtendBase：真\r\n- canKickBan：确实。\r\n用户组的密码不能全部相同\/空\/仅为数字",
             "env_variable": "SRV_PW",
             "default_value": "ChangeMe1",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "[USER GROUP] ''Friend'' Group Password",
-            "description": "Password for the Friend user-group.\r\nPlayers using this password get:\r\n- canAccessInventories: true\r\n- canEditBase: true\r\n- canExtendBase: true\r\n- canKickBan: false.\r\nThe passwords for the usergroups can not all be the same\/empty\/only numerical",
+            "name": "[用户组]“好友”组密码",
+            "description": "好友用户组的密码。\r\n使用此密码的玩家将获得：\r\n- canAccessInventories：真\r\n- canEditBase：true\r\n- canExtendBase：真\r\n- canKickBan：false。\r\n用户组的密码不能全部相同\/空\/仅为数字",
             "env_variable": "SRV_PW2",
             "default_value": "ChangeMe2",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "[USER GROUP] ''Guest'' Group Password",
-            "description": "Password for the Guest user-group.\r\nPlayers using this password get:\r\n- canAccessInventories: false\r\n- canEditBase: false\r\n- canExtendBase: false\r\n- canKickBan: false.\r\nThe passwords for the usergroups can not all be the same\/empty\/only numerical",
+            "name": "[用户组]“访客”组密码",
+            "description": "访客用户组的密码。\r\n使用此密码的玩家将获得：\r\n- canAccessInventories：false\r\n- canEditBase：false\r\n- canExtendBase：false\r\n- canKickBan：false。\r\n用户组的密码不能全部相同\/空\/仅为数字",
             "env_variable": "SRV_PW3",
             "default_value": "ChangeMe3",
             "user_viewable": true,
@@ -81,8 +82,8 @@
             "field_type": "text"
         },
         {
-            "name": "[USER GROUP] ''Visitor'' Group Password",
-            "description": "Password for the Visitor user-group.\r\nPlayers using this password get:\r\n- canAccessInventories: false\r\n- canEditBase: false\r\n- canExtendBase: false\r\n- canKickBan: false\r\n- canEditWorld: false\r\nThe passwords for the usergroups can not all be the same\/empty\/only numerical",
+            "name": "[用户组]“访客”组密码",
+            "description": "访客用户组的密码。\r\n使用此密码的玩家将获得：\r\n- canAccessInventories：false\r\n- canEditBase：false\r\n- canExtendBase：false\r\n- canKickBan：false\r\n- canEditWorld：false\r\n用户组的密码不能全部相同\/空\/仅为数字",
             "env_variable": "SRV_PW4",
             "default_value": "ChangeMe4",
             "user_viewable": true,
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Steam App ID",
-            "description": "Steam App ID",
+            "name": "[蒸汽声]Steam 应用 ID",
+            "description": "Steam 应用 ID",
             "env_variable": "SRCDS_APPID",
             "default_value": "2278520",
             "user_viewable": false,
@@ -101,8 +102,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SYSTEM] Windows Install",
-            "description": "Whether to install the Windows version",
+            "name": "[系统]Windows 安装",
+            "description": "是否安装 Windows 版本",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
             "user_viewable": false,
@@ -111,8 +112,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SYSTEM] Auto Update",
-            "description": "Enable automatic updates on boot",
+            "name": "[系统]自动更新",
+            "description": "启用启动时的自动更新",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -121,8 +122,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SYSTEM] Validate",
-            "description": "Validate the server files through Steam",
+            "name": "[系统]验证",
+            "description": "通过 Steam 验证服务器文件",
             "env_variable": "VALIDATE",
             "default_value": "0",
             "user_viewable": true,

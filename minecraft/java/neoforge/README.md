@@ -1,18 +1,18 @@
 # NeoForge 🦊
 
-## This is a generic egg for the NeoForge standalone server.
+## 这是一个适用于 NeoForge 独立服务器的通用预设。
 
-NeoForge is a fork of Minecraft Forge for versions 1.20.1 or newer. The install
-script is based on the official Forge install script.
+NeoForge 是 Minecraft Forge 的分支，适用于 1.20.1 或更高版本。安装过程
+脚本基于官方 Forge 安装脚本。
 
-The egg supports downloading NeoForge for the latest or a specified Minecraft version,
-as well as downloading a specific NeoForge version.
+预设支持下载最新版本或指定版本的 NeoForge，
+以及下载特定的 NeoForge 版本。
 
-## Server Ports
+## 服务器端口
 
-The Minecraft server requires a single port for access (default 25565),
-but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），
+但插件可能需要额外的端口才能为服务器启用。
 
-| Port       | Default |
+|端口 |默认 |
 |------------|---------|
-| Minecraft  | 25565   |
+|Minecraft |25565 |

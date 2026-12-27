@@ -1,19 +1,19 @@
-# The Forest
+# 森林
 
-As the lone survivor of a passenger jet crash, you find yourself in a mysterious forest battling to stay alive against a society of cannibalistic mutants.
-Build, explore, survive in this terrifying first-person survival horror simulator.
+作为客机坠毁中唯一的幸存者，你发现自己身处一片神秘森林，与食人变异者社会搏命求生。
+在这款令人毛骨悚然的第一人称生存恐怖模拟器中建造、探索、生存。
 
-## NOTE
+## 注意
 
-This server requires a Steam Token
-You can generate the token on steam at <https://steamcommunity.com/dev/managegameservers>
+此服务器需要 Steam 令牌
+你可以在 <https://steamcommunity.com/dev/managegameservers> 的 Steam 上生成该代币
 
-## Server Ports
+## 服务器端口
 
-The forest server requires three ports for access Server port (Default), Steam port (8766), Query Port (27016) but some plugins may require extra ports to enabled for the server.
+森林服务器需要三个端口，分别用于访问服务器端口（默认）、Steam 端口（8766）、查询端口（27016），但某些插件可能需要额外的端口才能为服务器启用。
 
-| Port   | default |
+|端口 |默认 |
 |--------|---------|
-| Server | any     |
-| Steam  | 8766    |
-| Query  | 27016   |
+|服务器 |任何 |
+|Steam |8766 |
+|查询 |27016 |

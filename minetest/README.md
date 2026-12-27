@@ -1,14 +1,14 @@
-# Minetest
+# 矿山测试
 
-An open source voxel game engine. Play one of our many games, mod a game to your liking, make your own game, or play on a multiplayer server.
+一个开源体素游戏引擎。玩我们的众多游戏之一，按你喜欢的方式修改游戏，制作自己的游戏，或者在多人服务器上畅玩。
 
-## Stopping the server
+## 停止服务器
 
-For the server to be able to stop properly you have to give the admin/console user the permission `server` else you will have to kill the server and no date will be saved!
+为了让服务器能够正常停止，你必须给管理员/控制台用户 `server` 权限，否则你就得关闭服务器，而且不会保存任何日期！
 
-## Console
+## 控制台
 
-The console is currently bugged. It does work but the startup message is messed up.
+主机目前有bug。它确实能用，但启动信息很乱。
 
-## Rewrite
-A special thank you to [Tealk](https://github.com/Tealk) for helping me rewrite this egg.
+## 重写
+特别感谢 [Tealk](https://github.com/Tealk) 帮我重写这篇预设。

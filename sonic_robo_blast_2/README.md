@@ -1,10 +1,10 @@
-# Sonic Robo Blast 2
+# 索尼克机器人爆破2
 
-[SRB2]([https://github.com/UnknownShadow200/MCGalaxy](https://www.srb2.org/))
+[SRB2]([https://github.com/UnknownShadow200/MCGalaxy](https://www.srb2.org/)）
 
-Sonic Robo Blast 2 is a 3D open-source Sonic the Hedgehog fangame built using a modified version of the Doom Legacy port of Doom. SRB2 is closely inspired by the original Sonic games from the Sega Genesis, and attempts to recreate the design in 3D. While SRB2 isn't fully completed, it already features tons of levels, enemies, speed, and quite a lot of the fun that the original Sonic games provided.
-## Server Ports
+《索尼克机器人爆破2》是一款3D开源的索尼克同人游戏，采用了《毁灭战士：遗产》移植版的修改版本打造。SRB2 的灵感来自世嘉创世纪的原版索尼克游戏，并尝试在 3D 中重现这一设计。虽然SRB2还没有完全完成，但它已经拥有大量关卡、敌人、速度，以及原版索尼克游戏带来的大量乐趣。
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 5029   |
+|游戏 |5029 |

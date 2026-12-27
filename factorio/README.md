@@ -1,30 +1,30 @@
 # Factorio
 
-## The Factorio Server
+## Factorio 服务器
 
-The server supports mods.
-The factorio-modupdate egg uses the [factorio-mod-updater](https://github.com/pdemonaco/factorio-mod-updater) to update your mods when ReInstalling the Server.
+服务器支持模组。
+factorio-modupdate 预设在重新安装服务器时会用 [factorio-mod-updater](https://github.com/pdemonaco/factorio-mod-updater) 来更新你的模组。
 
-## From the developers
+## 来自开发者
 
-Factorio is a game in which you build and maintain factories.
+Factorio 是一款你需要建造和维护工厂的游戏。
 
-You will be mining resources, researching technologies, building infrastructure, automating production and fighting enemies. Use your imagination to design your factory, combine simple elements into ingenious structures, apply management skills to keep it working, and protect it from the creatures who don't really like you.
+你将负责开采资源、研究技术、建设基础设施、自动化生产并与敌人作战。发挥你的想象力设计你的工厂，将简单元素组合成巧妙的结构，运用管理技巧保持工厂运转，并保护它免受那些并不喜欢你的生物侵害。
 
-The game is very stable and optimized for building massive factories. You can create your own maps, write mods in Lua, or play with friends via Multiplayer.
+游戏非常稳定，专为建造大型工厂而优化。你可以创建自己的地图，在 Lua 里编写模组，或者通过多人模式和朋友一起玩。
 
-Factorio has been in development since the spring of 2012. So far over 1,400,000 people have bought the game. You can get it from [Steam](https://store.steampowered.com/app/427520/), [GOG](https://www.gog.com/game/factorio), or directly from their [shop](https://factorio.com/buy).
+Factorio 自 2012 年春季起就一直在开发。到目前为止，已有超过1,400,000人购买了这款游戏。你可以从 [Steam](https://store.steampowered.com/app/427520/)、[GOG](https://www.gog.com/game/factorio) 那里获得，或者直接从他们的 [shop](https://factorio.com/buy) 那里获得。
 
-New to the game? Make sure to checkout their [starter page](https://factorio.com/starter-page).
+刚接触这款游戏？一定要去看看他们的 [starter page](https://factorio.com/starter-page)。
 
-## Server Ports
+## 服务器端口
 
-Factorio requires a single port
+Factorio 需要单一端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 34197   |
+|游戏 |34197 |
 
 ## ARM64
-There is a factorio egg for ARM64 machines that uses the box64 emulator.
-If you are on **AMD64** Like most of you download the normal non ARM64 egg!
+有一个适用于ARM64机器的Factorio 预设，它使用了box64模拟器。
+如果你用的是**AMD64**，就像大多数人一样，下载普通的非ARM64 预设！

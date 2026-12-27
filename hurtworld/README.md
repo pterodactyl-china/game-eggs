@@ -1,18 +1,18 @@
 # Hurtworld
 
-## From their [website](http://hurtworld.com/)
+## 来自他们的 [website](http://hurtworld.com/)
 
-## Install notes
+## 安装说明
 
-Due to rate limiting the console on the panel cannot keep up with the game console and the build will complete before the panel console may show it. Reloading the console will load it to the latest part of the log.
+由于速率限制，面板上的主机无法跟上游戏主机的进度，构建完成后面板控制台可能还没显示。重新加载控制台会加载到日志的最新部分。
 
-## Server Ports
+## 服务器端口
 
-These are the servers required ports
+这些是服务器所需的端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 12871   |
-| Query   | 13871   |
+|游戏 |12871 |
+|查询 |13871 |
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

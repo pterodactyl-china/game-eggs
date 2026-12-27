@@ -1,17 +1,17 @@
-# TerraTech Worlds
+# TerraTech 世界
 
-Steam Description :
-TerraTech Worlds is an open-world, PvE survival game set on an uncharted alien planet. Explore, mine, build, craft and battle your way through natural hazards and dangerous enemies, to harness the power of your environment. Play solo or up to 6 friends via online co-op, and get ready for adventure!
+Steam 描述：
+《TerraTech Worlds》是一款设定在一颗未知外星球上的开放世界 PvE 生存游戏。探索、采矿、建造、制作并穿越自然险恶和危险敌人，驾驭环境的力量。单人或最多6位好友在线合作游玩，准备好迎接冒险吧！
 
 ---
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
+|游戏 |7777 |
 
-## Known Issues
+## 已知问题
 
-1) Proxmox VM(s): You'll need to change your Processor Type to `Host` (Default: kvm64)
+1) Proxmox 虚拟机：您需要将处理器类型更改为 `Host`（默认：kvm64）

@@ -1,16 +1,16 @@
-# Tower Unite
+# 塔楼联合
 
-## Attention !!!!
-**THIS EGG IS DEPRECATED, SINCE THEY REMOVED COMMUNITY SERVERS. ONLY OFFICIAL SERVERS ARE ALLOWED**
+## 注意!!!
+**本预设已弃用，因为他们移除了社区服务器。仅允许官方服务器使用**
 
-## desctiption
-Every aspect of Tower Unite allows for online multiplayer interaction. It is a living and evolving online game world, driven by the community. Play games online with your friends, or make new friends from across the globe.
+## 描述
+《Tower Unite》的每一个方面都支持在线多人互动。这是一个充满活力且不断演变的网络游戏世界，由社区驱动。与朋友在线玩游戏，或结交来自世界各地的新朋友。
 
-## Server Ports
+## 服务器端口
 
-Tower Unite requires a single port to be opened
+Tower Unite 需要打开一个端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7778    |
-| Query   | 27016   |
+|游戏 |7778 |
+|查询 |27016 |

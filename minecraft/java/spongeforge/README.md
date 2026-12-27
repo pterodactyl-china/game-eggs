@@ -1,19 +1,19 @@
 # SpongeForge
 
-SpongeForge is the implementation of the Sponge API on the Minecraft Forge platform.
+SpongeForge 是 Minecraft Forge 平台上 Sponge API 的实现。
 
 [SpongePowered Website](https://www.spongepowered.org/)
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |
 
-### Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   Red-Banana-Official  | https://github.com/Red-Banana-Official | / |
-|   Parkervcp   | https://github.com/parkervcp | /  |
+| Red-Banana-官方 |https://github.com/Red-Banana-Official |/ |
+|Parkervcp |https://github.com/parkervcp |/ |

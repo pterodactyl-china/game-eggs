@@ -1,15 +1,15 @@
-# Forge Generic
+# Forge 通用药
 
-## This is a generic egg for the forge standalone server
+## 这是一个适用于 Forge 独立服务器的通用预设
 
-This will download the latest jar for a specific forge version.
+这样会下载针对特定 Forge 版本的最新 jar。
 
-this has a fix for the broken 1.7.10 and 1.8.9 versions forge has
+这对 Forge 存在的 1.7.10 和 1.8.9 版本进行了修复
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

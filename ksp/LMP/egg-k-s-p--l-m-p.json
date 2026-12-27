@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-10-30T16:08:41+01:00",
-    "name": "KSP - LMP",
+    "name": "坎巴拉太空计划（LMP 多人）",
+    "name_en": "KSP - LMP",
     "author": "brainshead@gmail.com",
-    "description": "Dedicated server for the LunaMultiplayer (LMP) mod for Kerbal Space Program. Automatically installs the latest or specified version from GitHub. Runs on .NET 5 using the official Ptero-Eggs yolk.",
+    "description": "《坎巴拉太空计划》LunaMultiplayer （LMP） 模组的专用服务器。自动从 GitHub 安装最新版本或指定版本。使用官方 Ptero-Eggs yolk 在 .NET 5 上运行。",
     "features": null,
     "docker_images": {
-        "Dotnet 5 ": " ghcr.io\/pterodactyl\/yolks:dotnet_5"
+        "Dotnet 5 ": " registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_5"
     },
     "file_denylist": [],
     "startup": "dotnet .\/LMPServer\/Server.dll",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# ==================================================\r\n# Kerbal Space Program - LunaMultiplayer Server Installer\r\n# ==================================================\r\n# Runs inside container using Ptero-Eggs .NET 5 yolk base\r\n\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\ncd \/mnt\/server\r\n\r\n# Determine version to install\r\nif [ -z \"${LMP_VERSION}\" ]; then\r\n    echo \"No version specified, downloading latest release...\"\r\n    RELEASE_URL=$(curl -s https:\/\/api.github.com\/repos\/LunaMultiplayer\/LunaMultiplayer\/releases\/latest | grep browser_download_url | grep 'Server-Release.zip' | cut -d '\"' -f 4)\r\nelse\r\n    echo \"Downloading specified version: ${LMP_VERSION}\"\r\n    RELEASE_URL=\"https:\/\/github.com\/LunaMultiplayer\/LunaMultiplayer\/releases\/download\/${LMP_VERSION}\/LunaMultiplayer-Server-Release.zip\"\r\nfi\r\n\r\nif [ -z \"${RELEASE_URL}\" ]; then\r\n    echo \"Failed to fetch release URL from GitHub!\"\r\n    exit 1\r\nfi\r\n\r\necho \"Downloading LunaMultiplayer Server from: ${RELEASE_URL}\"\r\ncurl -L -o LMPServer.zip \"${RELEASE_URL}\"\r\nunzip -o LMPServer.zip -d .\r\nrm -f LMPServer.zip\r\n\r\n# Normalize extracted structure if necessary\r\nif [ -d LMPServer\/Server ]; then\r\n    mv LMPServer\/Server\/* LMPServer\/ || true\r\nfi\r\n\r\n# Ensure executable permissions\r\nchmod +x LMPServer\/Server 2>\/dev\/null || true\r\n\r\n# Create default config if missing\r\nmkdir -p LMPServer\/Config\r\nif [ ! -f LMPServer\/Config\/ConnectionSettings.xml ]; then\r\n    cat > LMPServer\/Config\/ConnectionSettings.xml <<EOF\r\n<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<ConnectionSettingsDefinition xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\" xmlns:xsd=\"http:\/\/www.w3.org\/2001\/XMLSchema\">\r\n  <!--The address the server listens on. If set to the unspecified IPv6 address [::], the server listens for both IPv6 and IPv4-->\r\n  <ListenAddress>0.0.0.0<\/ListenAddress>\r\n  <!--The UDP port the server listens on. You don't need to open it on your router if RegisterWithMasterServer = true. If you want that players can connect against your server MANUALLY you will need to open it on your router-->\r\n  <Port>${SERVER_PORT}<\/Port>\r\n  <!--Heartbeat interval in ms. MUST be lower than the ConnectionMsTimeout value.-->\r\n  <HearbeatMsInterval>1000<\/HearbeatMsInterval>\r\n  <!--Connection timeout in ms. If no heartbeats are received after this interval, the client is disconnected.-->\r\n  <ConnectionMsTimeout>30000<\/ConnectionMsTimeout>\r\n  <!--Tries to use UPnP to open the ports in your router-->\r\n  <Upnp>true<\/Upnp>\r\n  <!--UPnP timeout in ms for trying to open the ports-->\r\n  <UpnpMsTimeout>5000<\/UpnpMsTimeout>\r\n  <!--Maximum transmission unit (MTU) size in bytes. Min value is 1. Default value is 1408. Max value is 8192.-->\r\n  <MaximumTransmissionUnit>1408<\/MaximumTransmissionUnit>\r\n  <!--Try to expand MTU size-->\r\n  <AutoExpandMtu>false<\/AutoExpandMtu>\r\n<\/ConnectionSettingsDefinition>\r\nEOF\r\nfi\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# ==================================================\r\n# Kerbal Space Program - LunaMultiplayer Server Installer\r\n# ==================================================\r\n# Runs inside container using Ptero-Eggs .NET 5 yolk base\r\n\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\ncd \/mnt\/server\r\n\r\n# Determine version to install\r\nif [ -z \"${LMP_VERSION}\" ]; then\r\n    echo \"No version specified, downloading latest release...\"\r\n    RELEASE_URL=$(curl -s https:\/\/api.github.com\/repos\/LunaMultiplayer\/LunaMultiplayer\/releases\/latest | grep browser_download_url | grep 'Server-Release.zip' | cut -d '\"' -f 4)\r\nelse\r\n    echo \"Downloading specified version: ${LMP_VERSION}\"\r\n    RELEASE_URL=\"https:\/\/github.com\/LunaMultiplayer\/LunaMultiplayer\/releases\/download\/${LMP_VERSION}\/LunaMultiplayer-Server-Release.zip\"\r\nfi\r\n\r\nif [ -z \"${RELEASE_URL}\" ]; then\r\n    echo \"Failed to fetch release URL from GitHub!\"\r\n    exit 1\r\nfi\r\n\r\necho \"Downloading LunaMultiplayer Server from: ${RELEASE_URL}\"\r\ncurl -L -o LMPServer.zip \"${RELEASE_URL}\"\r\nunzip -o LMPServer.zip -d .\r\nrm -f LMPServer.zip\r\n\r\n# Normalize extracted structure if necessary\r\nif [ -d LMPServer\/Server ]; then\r\n    mv LMPServer\/Server\/* LMPServer\/ || true\r\nfi\r\n\r\n# Ensure executable permissions\r\nchmod +x LMPServer\/Server 2>\/dev\/null || true\r\n\r\n# Create default config if missing\r\nmkdir -p LMPServer\/Config\r\nif [ ! -f LMPServer\/Config\/ConnectionSettings.xml ]; then\r\n    cat > LMPServer\/Config\/ConnectionSettings.xml <<EOF\r\n<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<ConnectionSettingsDefinition xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\" xmlns:xsd=\"http:\/\/www.w3.org\/2001\/XMLSchema\">\r\n  <!--The address the server listens on. If set to the unspecified IPv6 address [::], the server listens for both IPv6 and IPv4-->\r\n  <ListenAddress>0.0.0.0<\/ListenAddress>\r\n  <!--The UDP port the server listens on. You don't need to open it on your router if RegisterWithMasterServer = true. If you want that players can connect against your server MANUALLY you will need to open it on your router-->\r\n  <Port>${SERVER_PORT}<\/Port>\r\n  <!--Heartbeat interval in ms. MUST be lower than the ConnectionMsTimeout value.-->\r\n  <HearbeatMsInterval>1000<\/HearbeatMsInterval>\r\n  <!--Connection timeout in ms. If no heartbeats are received after this interval, the client is disconnected.-->\r\n  <ConnectionMsTimeout>30000<\/ConnectionMsTimeout>\r\n  <!--Tries to use UPnP to open the ports in your router-->\r\n  <Upnp>true<\/Upnp>\r\n  <!--UPnP timeout in ms for trying to open the ports-->\r\n  <UpnpMsTimeout>5000<\/UpnpMsTimeout>\r\n  <!--Maximum transmission unit (MTU) size in bytes. Min value is 1. Default value is 1408. Max value is 8192.-->\r\n  <MaximumTransmissionUnit>1408<\/MaximumTransmissionUnit>\r\n  <!--Try to expand MTU size-->\r\n  <AutoExpandMtu>false<\/AutoExpandMtu>\r\n<\/ConnectionSettingsDefinition>\r\nEOF\r\nfi\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "LMP Version",
-            "description": "Leave blank to install the latest LunaMultiplayer release, or specify a version tag (e.g. 0.29.3).",
+            "name": "LMP版本",
+            "description": "请留空以安装最新的 LunaMultiplayer 版本，或指定版本标签（例如 0.29.3）。",
             "env_variable": "LMP_VERSION",
             "default_value": "",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Name of the server. Max 30 char.",
+            "name": "服务器名称",
+            "description": "服务器名称。最多30个角色。",
             "env_variable": "SERVER_NAME",
             "default_value": "Pterodactyl",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Password",
-            "description": "Password for the server. Leave it empty if you want to make a public server. Max 30 chars.",
+            "name": "密码",
+            "description": "服务器密码。如果你想建一个公共服务器，就把它留空。最多30个角色。",
             "env_variable": "PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Admin Password",
-            "description": "Admin password for the server. Leave it empty if you don't want to allow server administration from KSP. Max 30 chars.",
+            "name": "管理员密码",
+            "description": "服务器的管理员密码。如果你不想允许通过 KSP 进行服务器管理，可以将其留空。最多30个角色。",
             "env_variable": "ADMIN_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "MaxPlayers",
-            "description": "Maximum amount of players that can join the server.",
+            "name": "最大玩家数",
+            "description": "服务器可加入的最大玩家人数。",
             "env_variable": "MaxPlayers",
             "default_value": "20",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Difficulty",
-            "description": "Specify the gameplay difficulty of the server. Values: Easy, Normal, Moderate, Hard, Custom.\r\n\r\nChanging value gives an message : Your GameplaySettings file is different than your GeneralSettings - Difficulty value. \r\n\r\nSo the difficulty setting will be set as \"Custom\". In case you want to use the default setting values for the difficulty you have chosen.\r\nRemove the GameplaySettings.xml file so it's recreated again.",
+            "name": "游戏难度",
+            "description": "指定服务器的游戏难度。数值：简单、普通、中等、困难、自定义。\r\n\r\n更改数值时会提示：您的 GameplaySettings 文件与 GeneralSettings - Difficulty 值不同。\r\n\r\n所以难度设置会被设置为“自定义”。如果你想使用所选难度的默认设置值。\r\n删除GameplaySettings.xml文件，这样才能重新创建。",
             "env_variable": "GameDifficulty",
             "default_value": "Easy",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Mode",
-            "description": "Specify the game Type. Values: Sandbox, Career, Science",
+            "name": "游戏模式",
+            "description": "指定游戏类型。价值观：沙盒、职业、科学",
             "env_variable": "GameMode",
             "default_value": "Sandbox",
             "user_viewable": true,

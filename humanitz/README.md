@@ -4,27 +4,27 @@
 ## [Documentation](https://store.steampowered.com/app/2728330/HZ_SERVER)
 
 
-HumanitZ is a co-op, isometric, open world survival game in a world ended by the zombie outbreak. As one of the few human survivors, try to last as long as “humanly” possible. The past can’t be changed, but you can make a difference today for the future of humanity. 
+《HumanitZ》是一款合作、等角视角、开放世界生存游戏，背景设定在一个因僵尸爆发而终结的世界。作为少数幸存的人类之一，尽量“以人类”的标准坚持到最久。过去无法改变，但你今天可以为人类的未来做出改变。
 
-## Install notes
+## 安装说明
 
-The current version of the server software is slightly buggy, and as of this writing has no proper documentation.
+当前版本的服务器软件存在一些漏洞，截至目前还没有完善的文档。
 
-They include a `README.txt` file with the server software, that includes a description of most of the variables, but not more than that. This is only obtainable via the SteamCMD tool.
+它们包含一个包含服务器软件的 `README.txt` 文件，里面包含了大部分变量的描述，但不会多于此。这只能通过 SteamCMD 工具实现。
 
-## Installation/System Requirements
+## 安装/系统要求
 
-Requires a 64-bit processor and operating system
+需要 64 位处理器和操作系统
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port         | default |
+|端口 |默认 |
 |--------------|---------|
-| Game  Port   | 7777    |
-| Query Port   | 27015   |
+|游戏移植版 |7777 |
+|查询端口 |27015 |
 
-### Notes
+### 注释
 
-7777 is the default port, but any port can be used.
+7777 是默认端口，但可以使用任何端口。

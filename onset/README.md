@@ -1,24 +1,24 @@
-# Onset
+# 起始
 
-From their [site](https://playonset.com/):
-Onset is an open world multiplayer sandbox without predefined goals. Create and host your very own experience in Onset using scripting functions. Whether that is Roleplay, Cops and Robbers or classic Freeroam. Or just enjoy the different gamemodes created by other players.
+摘自他们的[site](https://playonset.com/)：
+Onset 是一个开放世界多人沙盒，没有预设目标。在 Onset 中，使用脚本功能创建并托管您自己的体验。无论是角色扮演、《警察与强盗》还是经典的自由漫游。或者单纯享受其他玩家创造的不同游戏模式。
 
-## Recommended server settings
+## 推荐服务器设置
 
 ### RAM
 
-This server requires about 100M to run.
+这台服务器运行大约需要 1 亿万。
 
-See the following - <https://dev.playonset.com/wiki/DedicatedServer#Minimum_requirements_2>
+参见以下内容 - <https://dev.playonset.com/wiki/DedicatedServer#Minimum_requirements_2>
 
-### Disk
+### 磁盘
 
-This server uses about 50M of disk.
+此服务器约占用 50M 磁盘。
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 7777    |
-| Query | 7776    |
-| file  | 7775    |
+|游戏 |7777 |
+|查询 |7776 |
+|文件 |7775 |

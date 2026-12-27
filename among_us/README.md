@@ -1,7 +1,7 @@
-# Among Us
+# 在我们中间
 
 [BetterCrewLink Server](bettercrewlink_server)
-This project implements proximity voice chat in Among Us. Everyone in an Among Us lobby with this program running will be able to communicate over voice in-game, with no third-party programs required.
+本项目在《Among Us》中实现了近距离语音聊天功能。在运行此程序的《Among Us》大厅中，所有玩家都能通过游戏内语音进行交流，无需第三方程序。
 
 [Impostor Server](impostor_server)
-Impostor is one of the first Among Us private servers, written in C#.
+Impostor 是最早使用 C# 编写的 Among Us 私有服务器之一。

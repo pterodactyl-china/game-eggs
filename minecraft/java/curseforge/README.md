@@ -1,23 +1,23 @@
-# CurseForge Generic
+# CurseForge 通用版
 
-## This is a generic egg for CurseForge modpacks
+## 这是一个适用于 CurseForge 模组包的通用预设
 
-You will need to give it a modpack project ID. The project ID for [All the Mods 8 - ATM8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-8) is `520914` for example.
-This can be found on the modpack page in the `About Project` section in the right sidebar.
+你需要给它一个模组包项目ID。例如，[All the Mods 8 - ATM8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-8) 的项目 ID 是 `520914`。
+这可以在modpack页面右侧边栏的`About Project`部分找到。
 
-You can also optionally specify a file ID. If you do not specify a file ID, the latest version will be used. 
-The file ID for the server pack for [All the Mods 8 - ATM8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-8) version `1.0.17` is `4504876` for example. 
-This can be found on the modpack page by clicking the wanted file and copying the id at the end of the URL (the number after `/files/`).
+您也可以选择性地指定文件 ID。如果未指定文件 ID，将使用最新版本。
+例如，[All the Mods 8 - ATM8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-8) 版本 `1.0.17` 的服务器包文件 ID 就是 `4504876`。
+你可以在模组包页面上找到，只需点击想要的文件，复制URL末尾的id（`/files/`后的编号）。
 
-The script will automatically setup of Forge, NeoForge, Fabric, or Quilt depending on the modpack.
+脚本会自动根据模组包设置 Forge、NeoForge、Fabric 或 Quilt 等。
 
-You *must* specify a CurseForge API key. 
-You can get an API key [here](https://console.curseforge.com/)
+你*必须*指定一个 CurseForge API 密钥。
+你可以拿到一个 API 密钥 [here](https://console.curseforge.com/)
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

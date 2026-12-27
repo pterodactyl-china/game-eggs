@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-09-05T12:44:17+10:00",
-    "name": "Puck",
+    "name": "定标器",
+    "name_en": "Puck",
     "author": "ptero@redbananaofficial.com",
-    "description": "Hop on your skates and jump into a physics based hockey game. No rules, no timeouts, just get the puck in the goal. May the best team win!",
+    "description": "穿上冰鞋，加入这场基于物理学的冰球游戏。没有规则，没有暂停，只要把冰球打进球门就行。愿最棒的球队获胜！",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/Puck.x86_64",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit \r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## CUSTOM\r\n## Create default config\r\nprintf \"{\\r\\n  \\\"port\\\": 7777,\\r\\n  \\\"pingPort\\\": 7778,\\r\\n  \\\"name\\\": \\\"Pterodactyl Puck Server\\\",\\r\\n  \\\"maxPlayers\\\": 10,\\r\\n  \\\"password\\\": \\\"\\\",\\r\\n  \\\"voip\\\": false,\\r\\n  \\\"isPublic\\\": true,\\r\\n  \\\"adminSteamIds\\\": [],\\r\\n  \\\"reloadBannedSteamIds\\\": false,\\r\\n  \\\"usePuckBannedSteamIds\\\": true,\\r\\n  \\\"printMetrics\\\": true,\\r\\n  \\\"kickTimeout\\\": 300,\\r\\n  \\\"sleepTimeout\\\": 60,\\r\\n  \\\"joinMidMatchDelay\\\": 10,\\r\\n  \\\"targetFrameRate\\\": 120,\\r\\n  \\\"serverTickRate\\\": 100,\\r\\n  \\\"clientTickRate\\\": 200,\\r\\n  \\\"startPaused\\\": false,\\r\\n  \\\"allowVoting\\\": true,\\r\\n  \\\"phaseDurationMap\\\": {\\r\\n    \\\"Warmup\\\": 600,\\r\\n    \\\"FaceOff\\\": 3,\\r\\n    \\\"Playing\\\": 300,\\r\\n    \\\"BlueScore\\\": 5,\\r\\n    \\\"RedScore\\\": 5,\\r\\n    \\\"Replay\\\": 10,\\r\\n    \\\"PeriodOver\\\": 15,\\r\\n    \\\"GameOver\\\": 15\\r\\n  },\\r\\n  \\\"mods\\\": [\\r\\n    {\\r\\n      \\\"id\\\": 3493628417,\\r\\n      \\\"enabled\\\": false,\\r\\n      \\\"clientRequired\\\": false\\r\\n    }\\r\\n  ]\\r\\n}\\r\\n\" > \/mnt\/server\/server_configuration.json\r\n\r\n## End of installation\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${GREEN}Installation completed...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit \r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## CUSTOM\r\n## Create default config\r\nprintf \"{\\r\\n  \\\"port\\\": 7777,\\r\\n  \\\"pingPort\\\": 7778,\\r\\n  \\\"name\\\": \\\"Pterodactyl Puck Server\\\",\\r\\n  \\\"maxPlayers\\\": 10,\\r\\n  \\\"password\\\": \\\"\\\",\\r\\n  \\\"voip\\\": false,\\r\\n  \\\"isPublic\\\": true,\\r\\n  \\\"adminSteamIds\\\": [],\\r\\n  \\\"reloadBannedSteamIds\\\": false,\\r\\n  \\\"usePuckBannedSteamIds\\\": true,\\r\\n  \\\"printMetrics\\\": true,\\r\\n  \\\"kickTimeout\\\": 300,\\r\\n  \\\"sleepTimeout\\\": 60,\\r\\n  \\\"joinMidMatchDelay\\\": 10,\\r\\n  \\\"targetFrameRate\\\": 120,\\r\\n  \\\"serverTickRate\\\": 100,\\r\\n  \\\"clientTickRate\\\": 200,\\r\\n  \\\"startPaused\\\": false,\\r\\n  \\\"allowVoting\\\": true,\\r\\n  \\\"phaseDurationMap\\\": {\\r\\n    \\\"Warmup\\\": 600,\\r\\n    \\\"FaceOff\\\": 3,\\r\\n    \\\"Playing\\\": 300,\\r\\n    \\\"BlueScore\\\": 5,\\r\\n    \\\"RedScore\\\": 5,\\r\\n    \\\"Replay\\\": 10,\\r\\n    \\\"PeriodOver\\\": 15,\\r\\n    \\\"GameOver\\\": 15\\r\\n  },\\r\\n  \\\"mods\\\": [\\r\\n    {\\r\\n      \\\"id\\\": 3493628417,\\r\\n      \\\"enabled\\\": false,\\r\\n      \\\"clientRequired\\\": false\\r\\n    }\\r\\n  ]\\r\\n}\\r\\n\" > \/mnt\/server\/server_configuration.json\r\n\r\n## End of installation\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${GREEN}Installation completed...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Max Players",
-            "description": "The maximum number of players allowed on the server.",
+            "name": "最大玩家数",
+            "description": "服务器允许的最大玩家人数。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "10",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Query Port",
-            "description": "Query Port of the server, Additional Allocation required.",
+            "name": "查询端口",
+            "description": "服务器的查询端口，需要额外分配。",
             "env_variable": "QUERY_PORT",
             "default_value": "7778",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Steam App ID",
-            "description": "Steam App ID",
+            "name": "[蒸汽声]Steam 应用 ID",
+            "description": "Steam 应用 ID",
             "env_variable": "SRCDS_APPID",
             "default_value": "3481440",
             "user_viewable": false,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SYSTEM] Auto Update",
-            "description": "Auto Update",
+            "name": "[系统]自动更新",
+            "description": "自动更新",
             "env_variable": "AUTO_UPDATE",
             "default_value": "0",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Password",
-            "description": "The password required to join the server.",
+            "name": "密码",
+            "description": "加入服务器所需的密码。",
             "env_variable": "SRV_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Kick Timeout",
-            "description": "Time before player is kicked for AFK",
+            "name": "踢出暂停",
+            "description": "玩家因AFK被踢出之前的时间",
             "env_variable": "KICK_TIMEOUT",
             "default_value": "300",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Target Framerate",
-            "description": "Framerate of server, Should be 10-20 Above Tick Rate!",
+            "name": "目标帧率",
+            "description": "服务器帧率，应该比跳跃率高10-20！",
             "env_variable": "FRAME_RATE",
             "default_value": "120",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Target Tick rate",
-            "description": "Tick rate of Server",
+            "name": "目标跳跃率",
+            "description": "服务器的周期频率",
             "env_variable": "SERVER_TICK_RATE",
             "default_value": "100",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Client Tick Rate",
-            "description": "This value should be at least double the servers tick rate, but too high may cause instabilities in some clients. Do not go above 360 even if double the Server Tick is above. Unless you understand what you are doing.",
+            "name": "客户端跳行速率",
+            "description": "该值应至少是服务器跳跃速率的两倍，但过高可能会导致某些客户端不稳定。即使服务器跳跃数是2倍，也不要超过360。除非你明白自己在做什么。",
             "env_variable": "CLIENT_TICK_RATE",
             "default_value": "360",
             "user_viewable": true,

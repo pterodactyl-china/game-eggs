@@ -1,21 +1,21 @@
-# Eco
+# 生态
 
-## Steam Description
-Eco is a community-based game; the players develop laws, government, and an economy to determine the success of their world. We need extensive playtesting to get the balance of our core features just right. Early Access is the perfect fit for finding an audience for this while also funding additional development.
+## Steam 描述
+Eco 是一款基于社区的游戏;玩家们制定法律、政府和经济体系，以决定他们世界的成功。我们需要大量的游戏测试，才能在核心功能之间取得恰到好处的平衡。抢先体验是寻找受众、同时为后续开发提供资金的理想选择。
 
-## Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+## 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   gOOvER   | https://github.com/gOOvER | [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
+|gOOvER |https://github.com/gOOvER |[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
 
-## Server Ports
+## 服务器端口
 
-Eco requires up to 2 ports
+Eco 需要最多 2 个接口
 
-game port (default 3000)
-web port (default 3001)
+游戏移植版（默认 3000）
+Web 端口（默认 3001）
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    |     3000      |
-| Web     |     3001      |
+|游戏 |    3000 |
+|网络 |    3001 |

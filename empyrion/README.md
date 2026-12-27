@@ -1,16 +1,16 @@
-# Empyrion - Galactic Survival
+# Empyrion - 银河生存
 
-Empyrion – Galactic Survival is a true space sandbox survival adventure that uniquely combines elements from space simulations, construction games, survival games and first-person shooters. Construct mighty capital vessels, sprawling planetary settlements, and vast space stations in your galactic journey to discover the mysteries of Empyrion!
+《Empyrion – 银河生存》是一款真正的太空沙盒生存冒险游戏，独特地融合了太空模拟、建筑游戏、生存游戏和第一人称射击游戏的元素。在你的银河旅程中建造强大的主力舰船、广袤的行星定居点和庞大的太空站，探索Empyrion的奥秘！
 
 
 
-### Server Ports
+### 服务器端口
 
-Empyrion requires 2 ports.
+Empyrion 需要两个端口。
 
-| Port  | Default | Notes                                 |
+|端口 |默认 |注释 |
 | ----- | ------- | ------------------------------------- |
-| Game  | 27015   |
-| Query | 27016   | Has no variable and *must* be Game +1 |
+|游戏 |27015 |
+|查询 |27016 |没有变量，且*必须*为游戏+1 |
 
-DO NOT expose the TELNET_PORT to the internet as there is no authentication.
+不要将TELNET_PORT暴露在互联网上，因为没有身份验证。

@@ -1,12 +1,12 @@
-# Carrier Command 2
+# 航母指挥2
 
-### Steam Description
-Carrier Command 2 is a real-time strategy game in which you command an
-aircraft carrier and its squadrons of land, sea, and air units across an
-archipelago. Conquer islands, manage logistics, and battle enemy carriers
-in solo or multiplayer.
+### Steam 描述
+《航母指挥2》是一款即时战略游戏，你将指挥
+航空母舰及其陆、海、空部队中队横跨
+群岛。征服岛屿，管理后勤，并与敌方航母作战
+无论是单人还是多人游戏。
 
-### Authors / Contributors
+### 作者 / 贡献者
 <table>
     <tr>
         <td align="center">
@@ -33,138 +33,138 @@ in solo or multiplayer.
     </tr>
 </table>
 
-## Steam Ownership Required
-The Carrier Command 2 dedicated server is not available for anonymous SteamCMD
-download. You must provide Steam credentials (`STEAM_USER` / `STEAM_PASS`) for
-a Steam account that owns the game.
+## 需要 Steam 所有权
+Carrier Command 2专用服务器不支持匿名SteamCMD
+下载。您必须提供 Steam 凭证（`STEAM_USER` / `STEAM_PASS`）以
+一个拥有这款游戏的Steam账号。
 
-**Steam Guard 2FA:** if your account has Steam Guard enabled, you must enter
-the current code in `STEAM_AUTH` when first creating the server. Steam Guard
-codes rotate every 30 seconds; grab a fresh one immediately before clicking
-install or the SteamCMD login will time out.
+**Steam Guard 2FA：** 如果您的账户启用了 Steam Guard，您必须输入
+首次创建服务器时 `STEAM_AUTH` 中的当前代码。Steam 守护者
+代码每30秒轮换一次;点击前立即取一个新的
+安装后，SteamCMD 登录将超时。
 
-**Throwaway account recommended:** because the password field is stored in
-panel variables (encrypted at rest but visible to anyone with edit access on
-the server), consider using a dedicated alt Steam account that owns only
-CC2, rather than your main account.
+**建议使用一次性账号：**因为密码字段存储在
+面板变量（静态时加密，但对拥有编辑权限的人可见
+服务器），考虑使用一个专用的替代 Steam 账户，该账户只拥有
+CC2，而不是你的主账号。
 
-## Recommended Server Settings
+## 推荐服务器设置
 
 ### RAM
-Minimum 4 GB. CC2's dedicated server has been observed using 2-3 GB at idle
-on small worlds; larger worlds and active battles use more.
+至少 4 GB。CC2 的专用服务器在空闲时已观察到占用 2-3 GB 内存
+在小世界中;更大的世界和激烈的战斗需要更多。
 
 ### CPU
-Minimum 2 vCPU cores. CC2's server is sensitive to thread synchronization
-under Wine; VM-virtualized cores may underperform compared to bare metal.
+至少需要 2 个 vCPU 核心。CC2 的服务器对线程同步非常敏感
+在葡萄酒名下;虚拟机虚拟化核心的性能可能逊于裸机。
 
-### Storage
-Minimum 5 GB. The game install is ~1.3 GB, plus SteamCMD, Wine prefix, and
-the Steamworks SDK redistributable files.
+### 存储
+至少 5 GB。游戏安装包是 ~1.3 GB，加上 SteamCMD、Wine 前缀，以及
+Steamworks SDK 可再分发文件。
 
-## Server Ports
-Carrier Command 2 requires **4 consecutive UDP ports** starting at the
-primary allocation. The server listens on the base port and the next three
-for Steam communications.
+## 服务器端口
+Carrier Command 2 需要 **4 个连续的 UDP 端口**，且从该处开始
+初级分配。服务器监听基础端口及其后三个端口
+为Steam通讯公司。
 
-| Port | Purpose |
+|端口 |目的 |
 |------|---------|
-| `<base>` (default 25565) | Main game traffic |
-| `<base+1>` | Steam extended server info |
-| `<base+2>` | Reserved |
-| `<base+3>` | Steam server query |
+|`<base>`（默认 25565）|主游戏流量 |
+|`<base+1>` |Steam 扩展服务器信息 |
+|`<base+2>` |已预订 |
+|`<base+3>` |Steam 服务器查询 |
 
-Allocate all four consecutive UDP ports to the server in Pterodactyl
-before creating it. The server will fail to register with Steam Master
-Server if any of the four are not open.
+在 Pterodactyl 中为服务器分配全部连续的四个 UDP 端口
+在创造它之前。服务器将无法向 Steam Master 注册
+如果四个服务器中任何一个都未打开。
 
-## Variables
+## 变量
 
-| Variable | Description | Default |
+|变量 |描述 |默认 |
 |----------|-------------|---------|
-| `SERVER_NAME` | Display name in the server browser | A Pterodactyl Hosted Server |
-| `SERVER_PASSWORD` | Optional join password | (none) |
-| `MAX_PLAYERS` | Max simultaneous players (1-16) | 4 |
-| `SAVE_NAME` | Folder under `saved_games/` to load on start | (none) |
-| `ISLAND_COUNT` | Number of islands (4-32) | 16 |
-| `TEAM_COUNT_AI` | AI-controlled enemy teams (0-4) | 1 |
-| `TEAM_COUNT_HUMAN` | Human-controlled teams (1-4) | 1 |
-| `CARRIER_COUNT_PER_TEAM` | Carriers per team (1-4) | 1 |
-| `ISLAND_COUNT_PER_TEAM` | Starting islands per team (1-8) | 1 |
-| `BASE_DIFFICULTY` | Base capture difficulty (0=easy, 1=normal, 2=hard) | 1 |
-| `LOADOUT_TYPE` | Starting carrier loadout (0=standard, 1=light, 2=heavy) | 0 |
-| `BLUEPRINTS` | Blueprint unlocks (0=research required, 1=all unlocked) | 0 |
-| `STEAM_USER` | Steam username (account owning CC2) | |
-| `STEAM_PASS` | Steam password | |
-| `STEAM_AUTH` | Steam Guard code (first install only) | |
-| `SRCDS_APPID` | Steam App ID (read-only) | 1489630 |
-| `AUTO_UPDATE` | Re-run SteamCMD on every server start | 0 |
+|`SERVER_NAME` |在服务器浏览器中显示名称 |Pterodactyl托管服务器 |
+|`SERVER_PASSWORD` |可选加入密码 |（无）|
+|`MAX_PLAYERS` |最多同时玩家人数（1-16人）|4 |
+|`SAVE_NAME` |启动时加载的 `saved_games/` 下文件夹 |（无）|
+|`ISLAND_COUNT` |岛屿数量（4-32） |16 |
+|`TEAM_COUNT_AI` |AI控制的敌方队伍（0-4）|1 |
+|`TEAM_COUNT_HUMAN` |人类控制团队（1-4）|1 |
+|`CARRIER_COUNT_PER_TEAM` |每队承运人数（1-4人）|1 |
+|`ISLAND_COUNT_PER_TEAM` |每队起始岛屿数量（1-8） |1 |
+|`BASE_DIFFICULTY` |基地占领难度（0=简单，1=普通，2=困难）|1 |
+|`LOADOUT_TYPE` |初始航母配置（0=标准，1=轻型，2=重型）|0 |
+|`BLUEPRINTS` |蓝图解锁（0=需要研究，1=全部解锁）|0 |
+|`STEAM_USER` |Steam 用户名（拥有 CC2 账户）| |
+|`STEAM_PASS` |Steam 密码 | |
+|`STEAM_AUTH` |Steam Guard 代码（仅首次安装）| |
+|`SRCDS_APPID` |Steam 应用 ID（只读）|1489630 |
+|`AUTO_UPDATE` |每次服务器启动时重新运行 SteamCMD |0 |
 
-## Known Limitations
+## 已知的局限性
 
-### The CC2 dedicated server can LOAD save games but cannot WRITE them
-This is a **CC2 server bug**, not an egg bug. All in-game progress is lost
-when the server stops. The server can boot from an existing save by setting
-`SAVE_NAME`, but ongoing state is never persisted back to disk.
+### CC2专用服务器可以加载存档，但无法写入存档
+这是**CC2服务器的bug**，不是预设的bug。所有游戏进度都会丢失
+当服务器停止时。服务器可以通过设置从现有存档启动
+`SAVE_NAME`，但正在进行的状态从未被持久化回磁盘。
 
-References:
+参考文献：
 - [Geometa Support #2227](https://geometa.co.uk/support/carriercommand/2227)
 - [Geometa Support #13520](https://geometa.co.uk/support/carriercommand/13520)
 - [Geometa Support #26425](https://geometa.co.uk/support/carriercommand/26425)
 
-### In-game LAN/local server browser may not find the server
-When connecting from the same host or LAN, the in-game browser sometimes
-fails to discover the server. Use `carrier_command.exe +connect <ip>:<port>`
-from a Windows shortcut, or join via the Public Servers list. Public
-discovery via Steam Master Server works correctly.
+### 游戏内局域网/本地服务器浏览器可能找不到该服务器
+当从同一主机或局域网连接时，游戏内浏览器有时会
+未能发现服务器。使用 `carrier_command.exe +connect <ip>:<port>`
+通过 Windows 快捷方式加入，或通过公共服务器列表加入。公众
+通过 Steam Master Server 进行发现时工作正常。
 
-### `AUTO_UPDATE=1` adds ~50 MB of Linux Steam Runtime files per start
+### `AUTO_UPDATE=1` 每次启动可添加 ~50 MB Linux Steam 运行时文件
 When `AUTO_UPDATE` is enabled, the runtime container logs into Steam on
-every server start. Steam's backend then pushes the Linux variant of the
-Steamworks SDK Redistributable (app 1007) into the install directory,
-adding `steam-runtime/`, `libsteamwebrtc.so`, and other files alongside
-the Windows DLLs we need.
+每台服务器启动。Steam 的后端随后推送 Linux 变体
+Steamworks SDK Redistributable（应用 1007）安装到安装目录中，
+同时添加 `steam-runtime/`、`libsteamwebrtc.so` 及其他文件
+我们需要的Windows DLL。
 
-This **does not break the server** — the Windows DLLs we placed during
-install survive, and CC2 still starts correctly. But it adds a ~330 MB
-download and several seconds to every restart, plus burns a Steam Guard
-challenge if your session has expired.
+这**不会破坏服务器**——我们放置的Windows DLL也没问题
+安装 Survive，CC2 依然能正常启动。但它增加了 ~330 MB
+每次重启都需要下载几秒，而且还会烧毁Steam Guard
+如果你的会话已过期，请提出挑战。
 
-The default is `AUTO_UPDATE=0` and we recommend keeping it there. If you
-need automatic patch updates, the trade-off is yours to make per-server.
+默认设置是 `AUTO_UPDATE=0`，我们建议保持这个设置。如果你
+需要自动补丁更新，权衡取决于每个服务器。
 
-## Implementation Notes
+## 实施说明
 
-### Wine, not Proton
-This egg uses the standard Pterodactyl Wine yolk
-(`ghcr.io/pterodactyl/yolks:wine_latest`) rather than Proton. Two reasons:
+### 是葡萄酒，不是质子
+这款预设使用标准的Pterodactyl葡萄酒蛋黄
+(`ghcr.io/pterodactyl/yolks:wine_latest`) 而不是 Proton。有两个原因：
 
-1. **Steam DLL availability.** CC2's `dedicated_server.exe` requires
-   `steamclient.dll`, `tier0_s.dll`, and `vstdlib_s.dll` — Windows DLLs
-   Geometa did not ship with the dedicated server. These are obtained
-   anonymously from Steamworks SDK Redistributables (app `1007`) at install
-   time and placed next to `dedicated_server.exe`.
-2. **CC2 stdout reaches the panel.** Under Proton, CC2's console messages
-   never reach Pterodactyl's stdout. Under Wine they do, enabling accurate
-   "done" detection via the `connected to Steam` message and proper
-   "running" status in the panel.
+1. **Steam DLL 可用性。** CC2 的 `dedicated_server.exe` 要求
+   `steamclient.dll`、`tier0_s.dll` 和 `vstdlib_s.dll` — Windows DLL
+   Geometa 并未随专用服务器一起出厂。这些数据由
+   安装时 anonymously from Steamworks SDK Redistributables （app `1007`）
+   时间，并放在 `dedicated_server.exe` 旁边。
+2. **CC2 标准输出到达面板。** 在 Proton 下，CC2 的控制台消息
+   永远不要达到Pterodactyl的标准值。在 Wine 下他们确实做到了，从而实现了准确性
+   通过 `connected to Steam` 消息进行“完成”检测，并且正确
+   面板中的“运行”状态。
 
-This approach matches the same recipe used by the AMP CC2 module (see
-`CubeCoders/AMPTemplates/carrier-command2.kvp` for reference).
+这种方法与AMP CC2模块使用的相同配方相匹配（参见
+`CubeCoders/AMPTemplates/carrier-command2.kvp` 供参考）。
 
-### App 1007 is installed to a temporary directory
-The install script installs Steamworks SDK Redistributables to
-`/tmp/sdk_redist`, copies out the three required DLLs, then deletes the
-temp directory. This ensures **no** `appmanifest_1007.acf` exists in
-`/home/container/steamapps/`, which prevents the runtime image's
-auto-update from re-pulling app 1007 in a way that could relocate or
-overwrite the DLLs.
+### 应用 1007 已安装到临时目录中
+安装脚本会将 Steamworks SDK Redistributable 安装到
+`/tmp/sdk_redist`，复制出三个必需的 DLL，然后删除
+临时目录。这确保了 `appmanifest_1007.acf` 在
+`/home/container/steamapps/`，防止运行时映像的
+重新拉取应用 1007 时自动更新，可能重新定位或
+覆盖 DLL。
 
-### Server config is templated by inline `sed`
-On every server start, the startup command runs 13 `sed` substitutions
-against `server_config.xml` to inject the current values of `SERVER_PORT`,
-`SERVER_NAME`, `MAX_PLAYERS`, and the gameplay tuning variables.
+### 服务器配置由内联 `sed` 模板化
+每次服务器启动时，启动命令执行 13 次 `sed` 替换
+针对 `server_config.xml` 注入 `SERVER_PORT` 当前值，
+`SERVER_NAME`、`MAX_PLAYERS` 以及游戏性调校变量。
 
-**Caveat:** the substitutions use `%` as the sed delimiter. Server names
-containing a literal `%` character will break the substitution. This is a
-known limitation; pick a delimiter-safe name.
+**注意：** 替换使用`%`作为sed分隔符。服务器名称
+包含字面的 `%` 字符会破坏替换。这是一个
+已知局限;选择一个对分隔符安全的名称。

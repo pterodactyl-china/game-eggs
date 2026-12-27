@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2025-11-15T12:35:55+00:00",
-    "name": "SCP:SL - Exiled",
+    "name": "SCP：秘密实验室（Exiled 模组）",
+    "name_en": "SCP:SL - Exiled",
     "author": "eggs@purpleflaghosting.com",
-    "description": "Egg for SCP: Secret Laboratory Dedicated Linux Server with Exiled Plugin Framework - https:\/\/github.com\/ExMod-Team\/EXILED",
+    "description": "适用于 SCP： Secret Laboratory 的 Egg，配备 Exiled 插件框架的专用 Linux 服务器 - https:\/\/github.com\/ExMod-Team\/EXILED",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "Mono - Latest": "ghcr.io\/pterodactyl\/yolks:mono_latest"
+        "Mono - Latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": ".\/LocalAdmin {{SERVER_PORT}}",
@@ -24,15 +25,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n\r\n## just in case someone removed the defaults.\r\nif [ \"${STEAM_USER}\" == \"\" ]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\nmkdir -p $HOME\/.config\r\n\r\n# Download Exiled installer\r\ncurl -L -o \/tmp\/Exiled.Installer-Linux https:\/\/github.com\/ExMod-Team\/EXILED\/releases\/latest\/download\/Exiled.Installer-Linux \r\nchmod +x \/tmp\/Exiled.Installer-Linux\r\n\r\n\r\n# Run Exiled installer\r\nif [[ -n $EXILED_VERSION  ]] && [[ \"${EXILED_VERSION}\" != \"latest\" ]]; then\r\n    echo \"Installing Exiled version ${EXILED_VERSION}...\"\r\n\r\n    if [[ \"${EXILED_PRE_RELEASES}\" == \"1\" ]]; then\r\n        echo \"Including Exiled pre-releases\"\r\n    fi\r\nelse\r\n    echo \"Installing the latest Exiled version...\"\r\n    EXILED_VERSION=\"\"\r\nfi\r\n\r\n# shellcheck disable=SC2046\r\n\/tmp\/Exiled.Installer-Linux --path \/mnt\/server\/ --appdata \/mnt\/server\/.config --skip-version-select --exiled \/mnt\/server\/.config $( [[ \"${EXILED_PRE_RELEASES}\" == \"1\" ]] && echo \"--pre-releases \" || echo \"\" )$( [[ -n \"${EXILED_VERSION}\" ]] && echo \"--target-version ${EXILED_VERSION} \" || echo \"\" )\r\n\r\n\r\n\r\necho \"Installation complete.\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n\r\n## just in case someone removed the defaults.\r\nif [ \"${STEAM_USER}\" == \"\" ]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\nmkdir -p $HOME\/.config\r\n\r\n# Download Exiled installer\r\ncurl -L -o \/tmp\/Exiled.Installer-Linux https:\/\/github.com\/ExMod-Team\/EXILED\/releases\/latest\/download\/Exiled.Installer-Linux \r\nchmod +x \/tmp\/Exiled.Installer-Linux\r\n\r\n\r\n# Run Exiled installer\r\nif [[ -n $EXILED_VERSION  ]] && [[ \"${EXILED_VERSION}\" != \"latest\" ]]; then\r\n    echo \"Installing Exiled version ${EXILED_VERSION}...\"\r\n\r\n    if [[ \"${EXILED_PRE_RELEASES}\" == \"1\" ]]; then\r\n        echo \"Including Exiled pre-releases\"\r\n    fi\r\nelse\r\n    echo \"Installing the latest Exiled version...\"\r\n    EXILED_VERSION=\"\"\r\nfi\r\n\r\n# shellcheck disable=SC2046\r\n\/tmp\/Exiled.Installer-Linux --path \/mnt\/server\/ --appdata \/mnt\/server\/.config --skip-version-select --exiled \/mnt\/server\/.config $( [[ \"${EXILED_PRE_RELEASES}\" == \"1\" ]] && echo \"--pre-releases \" || echo \"\" )$( [[ -n \"${EXILED_VERSION}\" ]] && echo \"--target-version ${EXILED_VERSION} \" || echo \"\" )\r\n\r\n\r\n\r\necho \"Installation complete.\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Exiled Version",
-            "description": "Exiled version to install. \"latest\" will install the latest release of Exiled.",
+            "name": "流亡版本",
+            "description": "待安装的放逐版本。“最新”将安装《Exiled》的最新版本。",
             "env_variable": "EXILED_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "Exiled Pre-Releases",
-            "description": "If Exiled Version is set to latest, this will cause it to include pre-release versions.\r\nThis is not required to be on when setting a specific Exiled version",
+            "name": "Exiled 预发行",
+            "description": "如果“流放版本”设置为最新版本，这将使它包含预发布版本。\r\n设置特定 Exiled 版本时，不需要开启此项",
             "env_variable": "EXILED_PRE_RELEASES",
             "default_value": "0",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "SRCDS_APPID",
-            "description": "Steam AppID to install",
+            "name": "SRCDS 应用 ID",
+            "description": "要安装的 Steam AppID",
             "env_variable": "SRCDS_APPID",
             "default_value": "996560",
             "user_viewable": false,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Beta Branch",
-            "description": "Installs beta branch from steam if specified. Requires a reinstall to switch branches properly.",
+            "name": "测试分支",
+            "description": "如有指定，则从 Steam 安装 beta 分支。需要重新安装才能正确切换分支。",
             "env_variable": "SRCDS_BETAID",
             "default_value": "",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Dotnet Bundle",
-            "description": "For EXILED Framework Updater.",
+            "name": "Dotnet 捆绑包",
+            "description": "用于EXILED Framework更新器。",
             "env_variable": "DOTNET_BUNDLE_EXTRACT_BASE_DIR",
             "default_value": ".\/dotnet-bundle",
             "user_viewable": false,

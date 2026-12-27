@@ -1,10 +1,10 @@
-# Wine Generic
+# 葡萄酒通用
 
-A generic wine image that can be used to install servers that need wine to run.
-Downloads compressed server files and extracts them to a specified folder in `/mnt/server/`
+一个通用的 wine 镜像，可用于安装需要 wine 运行的服务器。
+下载压缩服务器文件并将其解压到 `/mnt/server/` 中的指定文件夹中
 
-I.E. `INSTALL_DIR` = `server/folder` will unpack the server into `/mnt/server//server/folder/`
+例如 `INSTALL_DIR` = `server/folder` 会将服务器解压到 `/mnt/server//server/folder/` 中
 
-## Install notes
+## 安装说明
 
-May require a full custom start command. This is on you to figure out what that is.
+可能需要完整的自定义启动命令。这取决于你自己去弄清楚那到底是什么。

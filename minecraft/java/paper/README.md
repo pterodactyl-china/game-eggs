@@ -1,13 +1,13 @@
-# Paper
+# 纸
 
-Paper is the next generation of Minecraft server, compatible with Spigot plugins and offering uncompromising performance.
+Paper 是下一代的 Minecraft 服务器，兼容 Spigot 插件，并提供毫不妥协的性能。
 
-Check out the [Paper Website](https://papermc.io/) for more information.
+想了解更多信息，可以查看 [Paper Website](https://papermc.io/)。
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

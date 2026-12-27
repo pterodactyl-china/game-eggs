@@ -1,11 +1,11 @@
-# Classicube MCGalaxy
+# 经典MCGalaxy
 
 [MCGalaxy](https://github.com/UnknownShadow200/MCGalaxy)
 
-MCGalaxy is a fully featured and customisable ClassiCube Server Software based on MCForge/MCLawl.
+MCGalaxy 是一款功能齐全且可定制的 ClassiCube 服务器软件，基于 MCForge/MCLawl。
 
-## Server Ports
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 25565   |
+|游戏 |25565 |

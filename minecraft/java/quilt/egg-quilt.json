@@ -5,18 +5,19 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "Quilt",
+    "name": "我的世界：Quilt",
+    "name_en": "Quilt",
     "author": "diedyesterdaywashere@gmail.com",
-    "description": "The Quilt project is an open-source, community-driven modding toolchain designed primarily for Minecraft. By focusing on speed, ease of use and modularity, Quilt aims to provide a sleek and modern modding toolchain with an open ecosystem.",
+    "description": "Quilt项目是一个开源的、由社区驱动的模组工具链，主要面向Minecraft。Quilt 专注于速度、易用性和模块化，旨在提供一个具有开放生态系统的简洁现代的模组工具链。",
     "features": null,
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -jar {{SERVER_JARFILE}} nogui",
@@ -35,8 +36,8 @@
     },
     "variables": [
         {
-            "name": "Minecraft Version",
-            "description": "Version of Minecraft that will be installed. You can only choose the exact version number, for example \"1.20.2\", \"latest\" won't work!",
+            "name": "Minecraft 版本",
+            "description": "将安装的 Minecraft 版本。你只能选择确切的版本号，比如“1.20.2”，“最新”就不行！",
             "env_variable": "MC_VERSION",
             "default_value": "1.20.2",
             "user_viewable": true,
@@ -45,8 +46,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Jar File",
-            "description": "The name of the jarfile that will be ran on server launch.",
+            "name": "服务器 Jar 文件",
+            "description": "服务器启动时将运行的 jarfile 名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "server.jar",
             "user_viewable": true,

@@ -1,18 +1,18 @@
-# Contagion
+# 传染
 
-## Steam Description
+## Steam 描述
 
-Contagion isn't your average Zombie Shooter but instead takes a more realistic and different approach to the popular genre with unique characters, environments, weapons, items, and a built in system that makes every round completely unpredictable with resources, objectives, and paths ever changing.
+《传染》并不是普通的僵尸射击游戏，而是采用了更现实、与众不同的方式，拥有独特的角色、场景、武器、道具，以及内置系统，让每一回合都完全不可预测，资源、目标和路线都不断变化。
 
-## From their [Steam Depot](https://steamdb.info/app/293030/)
-A link to the site describing the files you download.
+## 来自他们的 [Steam Depot](https://steamdb.info/app/293030/)
+指向描述您下载文件的网站链接。
 
-## Server Ports
+## 服务器端口
 
-Contagion uses same ports as most Source Games
+《Contagion》使用了与大多数源游戏相同的移植版本
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 27015 |
+|游戏 |27015 |
 
-Note: Any port will most likely do
+注意：任何移植版大概率都行

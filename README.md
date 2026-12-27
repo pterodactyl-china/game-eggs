@@ -1,6 +1,6 @@
-## Game egg list
+## 游戏预设列表
 
-Below is a categorized list of games with links to their respective server configurations and mod files. Click on each game to explore further.
+以下是游戏的分类列表，附有它们各自服务器配置和模组文件的链接。点击每一款游戏以进一步探索。
 
 ---
 
@@ -10,15 +10,15 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Aloft](./aloft)
 
-#### Americas Army
+#### 美洲陆军
 * [Proving Grounds](./americas_army/proving_grounds)
 
-#### Among Us
+#### 在我们中间
 * [BetterCrewLink Server](./among_us/bettercrewlink_server)
 * [Crewlink Server](./among_us/crewlink_server)
 * [Impostor Server](./among_us/impostor_server)
 
-#### ARK
+#### 方舟
 * [Survival Ascended](./ark_survival_ascended)
 * [Survival Evolved](./ark_survival_evolved)
 
@@ -61,7 +61,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Clone Hero](./clone_hero)
 
-#### Call of Duty / COD 
+#### 使命召唤 / 使命召唤
 * [IW4X](./cod/iw4x)
 
 #### [Colony Survival](./colony_survival)
@@ -74,7 +74,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Core Keeper](./core_keeper)
 
-#### Counter-Strike
+#### 反恐精英
 * [Counter-Strike 2](./counter_strike/counter_strike_2)
 * [Counter-Strike: Source](./counter_strike/counter_strike_source)
 * [Counter-Strike: cs1.6-rehlds](./counter_strike/counter_strike_1.6_rehlds)
@@ -85,7 +85,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [CS2D](./cs2d)
 
-#### Cube Engine
+#### 立方体引擎
 * [AssaultCube](./cubeengine/assaultcube)
 * [Cube 2](./cubeengine/cube2)
 
@@ -101,7 +101,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Don't Starve](./dont_starve)
 
-#### Doom
+#### 末日
 * [Zandronum](./doom/zandronum)
 
 #### [Eco](./eco)
@@ -132,7 +132,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Ground Branch](./ground_branch)
 
-#### Grand Theft Auto (GTA)
+#### 侠盗猎车手（GTA）
 * [AltV](./gta/altv)
 * [FiveM](./gta/fivem)
 * [GTAC](./gta/gtac)
@@ -142,7 +142,7 @@ Below is a categorized list of games with links to their respective server confi
 * [RAGEMP](./gta/ragemp)
 * [SA-MP](./gta/samp)
 
-#### Half-Life Dedicated Server (HLDS)
+#### 半衰期专用服务器（HLDS）
 * [ReHLDS](./hlds_server/rehlds)
 * [Vanilla](./hlds_server/vanilla)
 * [Half-Life 2: Deathmatch](./half_life_2_deathmatch/)
@@ -163,7 +163,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [IOSoccer](./iosoccer)
 
-#### Just Cause
+#### 正当防卫
 * [Just Cause 3](./just_cause/just_cause_3)
 
 
@@ -175,7 +175,7 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [League Sandbox](./leaguesandbox)
 
-#### Left 4 Dead Series
+#### 《求生之路》系列
 * [Left 4 Dead](./left4dead)
 * [Left 4 Dead 2](./left4dead_2)
 
@@ -188,7 +188,7 @@ Below is a categorized list of games with links to their respective server confi
 #### [Mindustry](./mindustry)
 
 
-#### Minecraft
+#### 我的世界
 * [Bedrock Edition](./minecraft/bedrock)
   * [GoMint](./minecraft/bedrock/gomint)
   * [LeviLamina](./minecraft/bedrock/LeviLamina)
@@ -300,6 +300,6 @@ Below is a categorized list of games with links to their respective server confi
 
 ---
 
-For detailed configuration files, mod support, or server setup guides, refer to each game's folder. Please submit issues or pull requests for any improvements or additions.
+如需详细配置文件、模组支持或服务器设置指南，请参阅每个游戏的文件夹。请提交问题或拉取请求，以寻求改进或新增内容。
 
 ---

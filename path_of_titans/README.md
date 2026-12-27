@@ -1,38 +1,38 @@
-# Path Of Titans
+# 泰坦之路
 
-## Install notes
-This could be a little buggy or not well tested because made on the fast hand.
+## 安装说明
+这可能会有点小问题，或者测试不够充分，因为是快手制作的。
 
-You need to open these ports before running the server `7777, 7778, 7779, 7780, 7781`. They are require for RCON, seeing your servr on the list and etc.
+您需要在运行服务器 `7777, 7778, 7779, 7780, 7781` 之前先打开这些端口。这些证书是RCON的必备条件，比如在名单上看到你的服务员等等。
 
-# Other documentation
+# 其他文献
 
-If you are experienced the I could reccomend using this documentation website on the github
+如果你有经验，我建议使用GitHub上的这个文档网站。
 [DOCS](https://github.com/Alderon-Games/pot-community-servers/wiki)
 
-Get the AUTH token at https://alderongames.com/oauth/hosting-token.
-p.s. YOU NEED TO OWN the game
+在 https://alderongames.com/oauth/hosting-token. 获取 AUTH 代币
+附言：你需要拥有这款游戏
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port          | default |
+|端口 |默认 |
 |---------------|---------|
-| Game          | 7777    |
-| Reserved port | 7778    |
-| Rcon          | 7779    |
-| Stats         | 7780    |
-| Query         | 7781    |
+|游戏 |7777 |
+|已预留端口 |7778 |
+|Rcon |7779 |
+|统计数据 |7780 |
+|查询 |7781 |
 
-### Notes
+### 注释
 
-`7777` is the default port, but any port can be used.
-You need to assign to network port `7779` if you want to use RCON
-Also you need to open port `7778` and `7781` for the query, so it can appear on the server list.
-`7780` is Stats port.
+`7777` 是默认端口，但可以使用任何端口。
+如果你想使用 RCON，需要分配到网络端口 `7779`
+另外，你需要打开 `7778` 和 `7781` 端口来进行查询，这样它才能出现在服务器列表中。
+`7780` 是 Stats 移植版。
 
-`7777, 7781` open for UDP
-`7778, 7779, 7780` both protocols
+`7777, 7781` 为 UDP 打开
+`7778, 7779, 7780` 两个协议
 
 

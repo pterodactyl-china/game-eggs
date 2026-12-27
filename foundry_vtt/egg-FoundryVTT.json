@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-05-02T12:50:37+00:00",
-    "name": "Foundry VTT",
+    "name": "Foundry VTT 跑团平台",
+    "name_en": "Foundry VTT",
     "author": "pterodactyl@demi.cloud",
-    "description": "Foundry VTT is a standalone application built for experiencing multiplayer tabletop RPGs using a feature-rich and modern self-hosted application where your players connect directly through the browser.",
+    "description": "Foundry VTT是一款独立的应用程序，旨在通过功能丰富、现代化且自托管的应用程序来体验多人桌面角色扮演游戏，您的玩家可以直接通过浏览器连接。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:nodejs_22": "ghcr.io\/pterodactyl\/yolks:nodejs_22"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:nodejs_22": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:nodejs_22"
     },
     "file_denylist": [],
     "startup": "node .\/app\/main.js --dataPath=\"\/home\/container\/data\"",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# FoundryVTT install script\r\n#\r\n# Server Files: \/mnt\/server\r\ndeclare -r DIR_ROOT=\"\/mnt\/server\"\r\ndeclare -r DIR_APP=\"${DIR_ROOT}\/app\"\r\ndeclare -r DIR_DATA=\"${DIR_ROOT}\/data\"\r\ndeclare -r ZIP_FILE_NAME=\"foundryvtt.zip\"\r\n\r\nmain() {\r\n  apt update\r\n  apt install -y unzip\r\n\r\n  printf \"\\nBuilding directory structure...\\n\"\r\n  mkdir -p \"${DIR_ROOT}\/data\/Config\"\r\n  mkdir -p \"${DIR_ROOT}\/app\"\r\n  # shellcheck disable=SC2164\r\n  cd \"${DIR_APP}\"\r\n  printf \"\\nDownloading FoundryVTT files...\\n\"\r\n  wget \"${TIMED_URL}\" -O \"${ZIP_FILE_NAME}\"\r\n  printf \"\\nunzipping FoundryVTT files...\\n\"\r\n  unzip \"${ZIP_FILE_NAME}\" -d \"${DIR_APP}\"\r\n  #rm \"${ZIP_FILE_NAME}\"\r\n\r\n  printf \"\\nGenerating default configuration...\\n\"\r\n  cat <<EOF >\"${DIR_DATA}\/Config\/options.json\"\r\n{\r\n  \"port\": 30000,\r\n  \"upnp\": false,\r\n  \"fullscreen\": false,\r\n  \"hostname\": null,\r\n  \"localHostname\": null,\r\n  \"routePrefix\": null,\r\n  \"sslCert\": null,\r\n  \"sslKey\": null,\r\n  \"awsConfig\": null,\r\n  \"dataPath\": \"\/home\/container\/data\",\r\n  \"passwordSalt\": null,\r\n  \"proxySSL\": false,\r\n  \"proxyPort\": null,\r\n  \"minifyStaticFiles\": true,\r\n  \"updateChannel\": \"release\",\r\n  \"language\": \"en.core\",\r\n  \"upnpLeaseDuration\": null,\r\n  \"world\": null\r\n} \r\nEOF\r\n  printf \"Installation Done.\\n\"\r\n}\r\nmain \"@\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Timed URL",
-            "description": "This is required to download the foundry files. Available in your https:\/\/foundryvtt.com\/ profile after you've purchased a license. This link generally lasts for about 5 minutes.",
+            "name": "定时网址",
+            "description": "这是下载 Foundry 文件所必需的。购买许可证后，可在您的 https:\/\/foundryvtt.com\/ 配置文件中使用。这段连接通常持续约5分钟。",
             "env_variable": "TIMED_URL",
             "default_value": "",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Language",
-            "description": "As may be expected, this setting configures the localization of the program and can be leveraged by localization modules to ensure that the interface is translated to the language of your choosing wherever possible.",
+            "name": "语言",
+            "description": "正如预期的那样，此设置用于配置程序的本地化，并可通过本地化模块利用，确保尽可能将界面翻译成您选择的语言。",
             "env_variable": "FOUNDRY_LANGUAGE",
             "default_value": "en.core",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Update Channel",
-            "description": "Select what channel you want to use for automatic updates",
+            "name": "更新频道",
+            "description": "选择您希望用于自动更新的通道",
             "env_variable": "UPDATE_CHANNEL",
             "default_value": "release",
             "user_viewable": true,

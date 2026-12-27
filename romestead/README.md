@@ -1,23 +1,23 @@
-# Romestead
+# 罗姆斯特德
  
-## From their [Site](https://romestead.com/)
+## 来自他们的 [Site](https://romestead.com/)
  
-Rome has fallen! Rebuild civilization in this action-adventure survival game for 1-8 players. Fight, build towns and earn favor with the Roman gods! ...or just farm your crops.
+罗马已经沦陷！在这款适合1-8人玩家的动作冒险生存游戏中重建文明。战斗、建设城镇，赢得罗马诸神的青睐！...或者你自己种作物。
  
-> [!IMPORTANT]
-> A restart of the server is recommended after installation, as it does not release the used memory in the world generation automatically. This is not required, but will reduce memory usage significantly.
+> [!重要]
+> 安装后建议重启服务器，因为它不会在世界生成时自动释放已用内存。这并非必需，但会显著减少内存使用。
  
-## Minimum RAM warning
+## 最低内存警告
  
-* This server requires about 6-8GB to install and generate the world
-* This server requires about 2-3GB to run after initial installation/generation of the world
-## Server Ports
+* 这台服务器安装和生成世界大约需要 6-8GB
+* 这台服务器在初始安装/生成世界后大约需要 2-3GB 才能运行
+## 服务器端口
  
-| Port | Default |
+|端口 |默认 |
 |------|---------|
-| Game | 8050    |
+|游戏 |8050 |
  
-## Additional information
+## 附加信息
  
-* `sed -i -E 's/^( )+/\1/' config.json;` at the start of the startup command normalises the indent in config.json so the game server doesn't crash
-* Additional logs are shown in the console and can be found in `/home/container/logs/latest.log`
+* 启动命令开始时的 `sed -i -E 's/^( )+/\1/' config.json;` 会规范 config.json 中的缩进，避免游戏服务器崩溃
+* 更多日志显示在控制台中，可在 `/home/container/logs/latest.log` 中找到

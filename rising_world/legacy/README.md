@@ -1,16 +1,16 @@
-# Rising World Legacy Java
+# 崛起的世界遗产 Java
 
-Rising World is a voxel based open-world sandbox game, featuring a procedurally generated world, playable in single and multi-player.
+《崛起世界》是一款基于体素的开放世界沙盒游戏，拥有程序生成的世界，可单人和多人模式游玩。
 
-## Server Ports
+## 服务器端口
 
-Rising World requires up to 7 ports.
+《崛起的世界》最多需要7个端口。
 
-* The RCON port is optional, but is enabled by default.
-* Game ports require both TCP and UDP
+* RCON 端口为可选，但默认启用。
+* 游戏端口需要TCP和UDP
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    |  4255 - 4259  |
-| RCON    |  4253         |
-| Query   |  4254         |
+|游戏 | 4255 - 4259 |
+|RCON |4253 |
+|查询 | 4254 |

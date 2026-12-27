@@ -1,19 +1,19 @@
-# Abiotic Factor
+# 非生物因素
 
-Abiotic Factor is a survival crafting experience for 1-6 players set in the depths of an underground research facility. Caught between paranormal containment failure, a military crusade, and chaos from a dozen realms, the world’s greatest minds must survive against the universe’s biggest threats.
+《Abiotic Factor》是一款适合1至6名玩家的生存制作体验，背景设定在地下研究设施的深处。在超自然遏制失败、军事远征以及来自十多个领域的混乱之间，世界上最伟大的头脑必须在宇宙最大威胁面前生存。
 
-Official server documentation: https://github.com/DFJacob/AbioticFactorDedicatedServer/wiki
+官方服务器文档：https://github.com/DFJacob/AbioticFactorDedicatedServer/wiki
 
-### Configuration files
+### 配置文件
 
-|   File    |  Purpose  |   Path  |
+|  文件 | 目的 |  路径 |
 |-----------|---------|---------|
-| SandboxSettings.ini | General game configuration | /home/container/AbioticFactor/Saved/SaveGames/Server/Worlds/Cascade/SandboxSettings.ini |
-| Admin.ini | Server moderator settings | /home/container/AbioticFactor/Saved/SaveGames/Server/Admin.ini |
+|SandboxSettings.ini |游戏常规配置 |/home/container/AbioticFactor/Saved/SaveGames/Server/Worlds/Cascade/SandboxSettings.ini |
+|Admin.ini |服务器管理员设置 |/home/container/AbioticFactor/Saved/SaveGames/Server/Admin.ini |
 
-## Server Ports
+## 服务器端口
 
-| Name    | Default       |
+|姓名 |默认 |
 |---------|---------------|
-| Game    | 7777 |
-| Query    | 27015   |
+|游戏 |7777 |
+|查询 |27015 |

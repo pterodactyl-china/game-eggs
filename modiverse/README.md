@@ -1,14 +1,14 @@
 # Modiverse
 
-Modiverse provides a sandbox environment with the ability to create and play mods such as TTT, Deathrun, FortWars, RP, and more! Use the many sandbox tools to build complex worlds with props, lights, thrusters, wheels, and much much more!
+Modiverse 提供了一个沙盒环境，可以创建和游玩诸如 TTT、Deathrun、FortWars、RP 等模组！利用众多沙盒工具构建复杂的世界，包括道具、灯光、推进器、轮子等等！
 
-## Information
+## 信息
 
-Default ServerConfiguration.json is provided to start the server, you must modify it with your own mods to customize the server. The game is currently in beta and as such the console is filled with debug spam, developers have noted that this will be removed when the game releases.
+默认的 ServerConfiguration.json 用于启动服务器，您必须通过自己的修改修改来自定义服务器。游戏目前处于测试阶段，因此主机上充斥着调试垃圾，开发者表示游戏发布时这些内容将被移除。
 
-## Server Ports
+## 服务器端口
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 7777    |
-| Query       | 27015   |
+|游戏 |7777 |
+|查询 |27015 |

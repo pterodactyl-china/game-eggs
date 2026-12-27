@@ -1,18 +1,18 @@
-# Open Fortress
+# 开放堡垒
 
-## From their [Website](https://openfortress.fun/)
+## 来自他们的 [Website](https://openfortress.fun/)
 
-Open Fortress is a free Team Fortress 2 mod that introduces new gamemodes, weapons, characters, maps, and more to the world of TF2.
+《开放要塞》是一个免费的《军团要塞2》模组，为TF2的世界引入了新的游戏模式、武器、角色、地图等内容。
 
-## Server Ports
+## 服务器端口
 
-Open Fortress servers require 1 port to be open, the SourceTV port can also be opened for spectators.
+开放堡垒服务器需要开启一个端口，SourceTV端口也可以为观众开放。
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
-| SourceTV  | 27020   |
+|游戏/rcon |27015 |
+|SourceTV |27020 |
 
-## Beans
+## 豆子
 
-Because they now use Beans to download the needed files you need increase the tempfs_size in the wings config.yml to at least a value above 6000 else the install will fail.
+因为现在他们用 Beans 来下载你需要的文件，所以 wings config.yml 里的tempfs_size至少要超过 6000，否则安装就会失败。

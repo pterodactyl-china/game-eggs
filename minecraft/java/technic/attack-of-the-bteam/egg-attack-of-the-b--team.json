@@ -5,16 +5,17 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:39:48+00:00",
-    "name": "Attack of the B-Team",
+    "name": "B 队来袭",
+    "name_en": "Attack of the B-Team",
     "author": "support@pterodactyl.io",
-    "description": "This modpack was designed with one thing in mind, crazy mad science! With the help of the B-Team we hand picked the wackiest mods we could find and shoved them all in a modpack for you guys. The result is Attack of the B-Team!",
+    "description": "这个模组包的设计只有一个宗旨，那就是疯狂的科学！在B-Team的帮助下，我们精心挑选了能找到的最古怪的模组，并将它们全部塞进了一个模组包，供大家使用。结果就是B队来袭！",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:java_8": "ghcr.io/pterodactyl/yolks:java_8"
+        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar BTeam.jar",
@@ -26,15 +27,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:alpine",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:alpine",
             "entrypoint": "ash",
             "script": "#!/bin/ash\r\n# Forge Installation Script\r\n#\r\n# Server Files: /mnt/server\r\n\r\n\r\ncd /mnt/server\r\n\r\ncurl -sS https://servers.technicpack.net/Technic/servers/bteam/BTeam_Server_v$MODPACK_VERSION.zip -o BTeam_Server_v$MODPACK_VERSION.zip\r\n\r\nunzip -o BTeam_Server_v$MODPACK_VERSION.zip\r\n\r\nrm -rf BTeam_Server_v$MODPACK_VERSION.zip\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
-            "name": "Modpack Version",
-            "description": "Version of the modpack to use",
+            "name": "模组包版本",
+            "description": "可以使用的模组包版本",
             "env_variable": "MODPACK_VERSION",
             "default_value": "1.0.12c",
             "user_viewable": true,

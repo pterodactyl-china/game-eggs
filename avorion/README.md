@@ -1,27 +1,27 @@
-# Avorion
+# 阿沃里昂
 
-A procedural co-op space sandbox where players can build their own space ships out of dynamically scalable blocks. Fight epic space battles, explore, mine, trade, wage wars and build your own empire to save your galaxy from being torn apart by an unknown enemy.
+一个程序化合作太空沙盒，玩家可以利用动态可缩放的方块建造自己的太空飞船。进行史诗般的太空战役，探索、采矿、贸易、发动战争，并建立属于自己的帝国，拯救你的银河系免于被未知敌人撕裂。
 
-## Server Ports
+## 服务器端口
 
-Avorion requires 4 ports to run.  Despite claiming to require 4 ports, the game port is the only one that appears to have a config option.
+Avorion 需要 4 个端口才能运行。 尽管声称需要4个端口，但游戏移植版似乎只有这个版本有配置选项。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 27000   |
-| Query       | 27003   |
-| Steam Query | 27020   |
-| Steam       | 27021   |
+|游戏 |27000 |
+|查询 |27003 |
+|Steam 查询 |27020 |
+|Steam |27021 |
 
-Additionally the server can be configured with an RCON port.  RCON will be disabled if a password is not specified.
+此外，服务器还可以配置 RCON 端口。 如果未指定密码，RCON 将被禁用。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| RCON        | 27015   |
+|RCON |27015 |
 
 ## RCON
 
-If you plan to use RCON it currently needs to be manually configured in the server.ini file.  At some point server variables will be added.
+如果你打算使用 RCON，目前需要在 server.ini 文件中手动配置。 在某个阶段，服务器变量会被添加。
 
-## Updating
-Because with an update to this egg, the startup command changed, so if you update this egg, you will manually have to update the startup command for every server that was already made.
+## 更新
+因为更新这个预设后，启动命令发生了变化，所以如果你更新了这个预设，就必须手动更新所有已创建的服务器的启动命令。

@@ -1,5 +1,5 @@
-# OpenRA Servers
+# OpenRA 服务器
 
-OpenRA is a project that recreates and modernizes the classic Command & Conquer real time strategy games.
-We have developed a flexible open source game engine (the OpenRA engine) that provides
-a common platform for rebuilding and reimagining classic 2D and 2.5D RTS games (the OpenRA mods).
+OpenRA 是一个项目，旨在重现并现代化经典的《命令与征服》即时战略游戏。
+我们开发了一个灵活的开源游戏引擎（OpenRA 引擎），它提供
+这是一个用于重建和重新构想经典2D和2.5D即时战略游戏（OpenRA模组）的通用平台。

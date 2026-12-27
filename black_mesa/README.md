@@ -1,26 +1,26 @@
-# Black Mesa
+# 黑山
 
-> [!NOTE]
+> [!注]
 >
-> This Egg is intended for Black Mesa's multi-player deathmatch maps ***only***.
+> 这个预设是专门为 Black Mesa 的多人死亡竞赛地图****设计的。
 >
-> If you are looking for a co-op server to play the single-player campaign, please see our [SourceCoop Egg](/sourcecoop).
+> 如果你正在寻找一个合作服务器来玩单人战役，请查看我们的 [SourceCoop Egg](/sourcecoop)。
 
-## From their [Website](https://www.crowbarcollective.com/games/black-mesa)
+## 来自他们的 [Website](https://www.crowbarcollective.com/games/black-mesa)
 
-Black Mesa is a 2020 first-person shooter game. It is a third-party remake of Half-Life (1998) made in the Source game engine.
+《黑山》是一款2020年的第一人称射击游戏。它是《半条命》（1998）的第三方重制版，采用Source游戏引擎制作。
 
-## Server Ports
+## 服务器端口
 
-- Black Mesa servers require 2 ports to be open.
-- The SourceTV port can also be opened for spectators.
+- Black Mesa服务器需要两个端口才能开放。
+- SourceTV移植版也可以为观众开放。
 
-| Port | Default |
+|端口 |默认 |
 |---------|---------|
-| **Game/RCON** | **27015** |
-| **Client** | **27005** |
-| SourceTV | 27020 |
+|**游戏/RCON** |**27015** |
+|**客户** |**27005** |
+|SourceTV |27020 |
 
-## Steam Store Page
+## Steam 商店页面
 
 https://store.steampowered.com/app/362890/Black_Mesa/

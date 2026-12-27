@@ -1,17 +1,17 @@
-# ETS2 Ptero - A Egg For Setting Up ETS2 Dedicated Server
+# ETS2 Ptero - 用于搭建 ETS2 专用服务器的预设
 
 
-Ports below are the default ports that are associated with the ETS2 dedicated server.
+以下端口是与 ETS2 专用服务器关联的默认端口。
 
-| Port     | default       |
+|端口 |默认 |
 |----------|---------------|
-| Dedicated| 27015         |
-| Query    | 27016         |
+|专用|27015 |
+|查询 |27016 |
 
 
-# Adding moderators
+# 添加版主
 
-To add moderators to your server instance you have to edit (.local/share/Euro Truck Simulator 2/server_config.sii)  An example seen below:
+要向服务器实例添加版主，你需要编辑（.local/share/Euro Truck Simulator 2/server_config.sii）。如下所示示例：
 
 ```
 moderator_list: 3
@@ -19,21 +19,21 @@ moderator_list[0]: Steam64_ID
 moderator_list[1]: Steam64_ID
 moderator_list[2]: Steam64_ID
 ```
-^^^ Steam64_ID can be found by googling Steam ID Lookup
+^^^ Steam64_ID 可以通过谷歌搜索 Steam ID 查询找到
 
-# Enjoy your server
-Once those files have been uploaded and configured you are free to start up your server.  When the sever is started look for the line: Session search id: 00000000000000000/101  The number before the / is your search term.  This is number to search for in the convoy screen to find your server.  You can **NOT** search by the server name at this time.  Example: if your number before the / is 987654321 then you would search for 987654321 on your convoy screen in game.
+# 享受你的服务器吧
+这些文件上传并配置完成后，您就可以自由启动服务器了。 服务器启动时，查找以下行：会话搜索 ID： 0000000000000000000000/101 / 前的数字为搜索词。 这是在车队界面中搜索以找到服务器的编号。 目前您无法**NOT**按服务器名称进行搜索。 举个例子：如果你的号码在 / 前面是987654321，那你就在游戏里的车队界面搜索987654321。
 
-# Steam Server Token
+# Steam 服务器令牌
 
- --**A steam server Token is required**--
+ --**需要一个 Steam 服务器令牌**--
  
-Adding a server token received from registering your server at https://steamcommunity.com/dev/managegameservers be sure to use the correct App ID or your server will crash upon startup.
+添加通过在 https://steamcommunity.com/dev/managegameservers 注册服务器时获得的服务器令牌，请务必使用正确的应用 ID，否则服务器启动时会崩溃。
 
-Euro Truck Sim 2 = 227300
+欧洲卡车模拟2 = 227300
 
 
-# Disclaimer
-I do not claim to know everything about this setup as I just got it reliably working myself and will update the egg if anything changes.  That being said, if you have problems open up an issue and I will do my best to help if when I have the time.  
+# 免责声明
+我不敢说自己对这个配置了如指掌，因为我刚刚让它稳定运行，如果有变化我会更新预设。 话虽如此，如果你遇到问题，就提出问题，我会尽力在有时间时帮忙。
 
-**Readme made by: https://github.com/kj4lxc**
+**说明文件由：https://github.com/kj4lxc** 制作

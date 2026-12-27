@@ -1,11 +1,11 @@
 # ragecoop.online
 
-The [ragecoop](https://ragecoop.online/) Drive around the interstate with your buddy, enjoy GTAs environment, make own missions and events or just chill in Grove Street! 🌐
+[ragecoop](https://ragecoop.online/) 和你的朋友一起在州际公路上兜风，享受 GTA 的环境，自己设计任务和活动，或者只是在格罗夫街悠闲地放松！🌐
 
-## Server Ports
+## 服务器端口
 
-ragecoop requires one port for both UDP/TCP
+ragecoop 需要一个端口来支持两个 UDP/TCP
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 4499    |
+|游戏 |4499 |

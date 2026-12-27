@@ -1,35 +1,35 @@
 # CS2D
 
 
-## From their [Site](https://www.cs2d.com/index.php)
+## 来自他们的 [Site](https://www.cs2d.com/index.php)
 
 
 ## [Documentation](https://www.cs2d.com/serverhosting.php)
 
 
-## Install notes
+## 安装说明
 
-This egg only supports downloading the latest releases
+此预设仅支持下载最新版本
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server.
-1GB is recommended. 2GB+ is preferred
+运行服务器所需的最小内存。
+建议 1GB。2GB+ 优先
 
-## Minumim Sorage warning
+## Miniumim Sorage 警告
 
-Minimum required storage to run the server.
-600Mib is recommended. 2GB+ is preferred
+运行服务器所需的最低存储空间。
+推荐600Mib。2GB+ 优先
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 36963   |
+|游戏 |36963 |
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-36963 is the default port, but any port can be used.
+36963 是默认端口，但可以使用任何端口。

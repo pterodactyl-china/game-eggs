@@ -1,5 +1,5 @@
-# Nukkit
+# 努基特
 
 [Nukkit](https://github.com/CloudburstMC/Nukkit)
 
-Nukkit is a nuclear-powered server software for Minecraft Bedrock Edition
+Nukkit 是一款基于核能驱动的服务器软件，适用于 Minecraft Bedrock 版

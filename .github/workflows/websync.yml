@@ -1,0 +1,20 @@
+# Tell eggs-website to re-sync and redeploy when this repository changes.
+name: Web Sync Push
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger eggs-website rebuild
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.WEB_PAT }}
+          repository: pterodactyl-china/eggs-website
+          event-type: eggs-sync
+          client-payload: >-
+            {"repo": "game", "sha": "${{ github.sha }}"}

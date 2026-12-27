@@ -1,21 +1,21 @@
-# Nuclear Option
+# 核选项
 
 ## [Steam Page](https://store.steampowered.com/app/2168680/Nuclear_Option/)
 
-Fly near-future aircraft with immersive physics on intense battlefields, facing land, air and sea threats. Wage war against AI or other players with an array of potent weapons. Wield tactical and strategic nuclear weapons, capable of annihilating anything in their path. 
+驾驶近未来飞机，凭借沉浸式物理效果，在激烈的战场上面对陆地、空中和海上威胁。用各种强力武器对抗AI或其他玩家。他们掌握战术和战略核武器，能够摧毁挡路的一切。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server, they can be changed.
+运行服务器所需的端口，可以更改。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
-| Query	  | 7777    |
+|游戏 |27015 |
+|查询 |7777 |
 
-## Requirements of RAM and storage on a empty server.
+## 空服务器上的内存和存储需求。
 
-| Req | Minimum | Recommend |
+|需求 |最低 |推荐 |
 |---------|---------|---------|
-| RAM | 500MB | 1.5GB |
-| Storage | 2.0GB | 3.0GB |
+|内存 |500MB |1.5GB |
+|存储 |2.0GB |3.0GB |

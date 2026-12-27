@@ -1,13 +1,13 @@
-# Open World
+# 开放世界
 
-## From their [site](https://openworldhelp.fandom.com/wiki/Open_World_Wiki)
+## 来自他们的 [site](https://openworldhelp.fandom.com/wiki/Open_World_Wiki)
 
-The Open World mod allows you to create and join servers to play with people all around the world, it introduces plenty of new features including trading, gifting, bartering, PvP and so much more!
+这个开放世界模组允许你创建并加入服务器，与世界各地的玩家一起游玩，它引入了许多新功能，包括交易、赠礼、易物、PvP 等等！
 
-## Server Ports
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 25555   |
+|游戏 |25555 |
 
-### Mods/Plugins may require ports to be added to the server.  See [here](https://openworldhelp.fandom.com/wiki/Creating_a_server)  for help
+### Mod/插件可能需要向服务器添加端口。 请参见 [here](https://openworldhelp.fandom.com/wiki/Creating_a_server) 寻求帮助

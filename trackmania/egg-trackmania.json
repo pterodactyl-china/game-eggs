@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-04-24T20:44:10+00:00",
-    "name": "Trackmania",
+    "name": "飙车（Trackmania）",
+    "name_en": "Trackmania",
     "author": "eggs@purpleflaghosting.com",
-    "description": "Trackmania combines easy-to-learn, hard-to-master gameplay with a wide diversity of tracks and skin customization, in addition to regular seasons & live events.",
+    "description": "《Trackmania》将易于上手、难于精通的游戏玩法与种类繁多的赛道和皮肤自定义相结合，此外还有常规赛季和线上赛事。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/TrackmaniaServer \/dedicated_cfg=dedicated_cfg.txt \/game_settings={{GAME_CONFIG}} \/noDaemon",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "cd \/mnt\/server || exit 1\r\n\r\necho \"Downloading Trackmania Server.\"\r\nwget http:\/\/files.v04.maniaplanet.com\/server\/TrackmaniaServer_Latest.zip -O TrackmaniaServer.zip\r\n\r\necho \"Extracting Trackmania Server.\"\r\nunzip -o TrackmaniaServer.zip\r\nrm TrackmaniaServer.zip\r\n\r\necho \"Setting file permissions.\"\r\nchmod 755 TrackmaniaServer\r\n\r\necho \"Setting up config.\"\r\nif [ ! -f UserData\/Config\/dedicated_cfg.txt ] ; then\r\n    echo \"Creating default config file.\"\r\n    cp UserData\/Config\/dedicated_cfg.default.txt UserData\/Config\/dedicated_cfg.txt\r\nfi\r\n\r\nif [ ! -f MatchSettings\/example.txt ] ; then\r\n    echo \"Creating default match settings file\"\r\n    mkdir -p MatchSettings\r\n    cp UserData\/Maps\/MatchSettings\/example.txt MatchSettings\/example.txt\r\nfi",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Master Server Login",
-            "description": "Master Server username. Obtained from https:\/\/www.trackmania.com\/player\/dedicated-servers",
+            "name": "主服务器登录",
+            "description": "主服务器用户名。资料来源 https:\/\/www.trackmania.com\/player\/dedicated-servers",
             "env_variable": "MASTERSERVER_LOGIN",
             "default_value": "",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Master Server Password",
-            "description": "Password for the servers master server account. Obtained from Obtained from https:\/\/www.trackmania.com\/player\/dedicated-servers",
+            "name": "主服务器密码",
+            "description": "服务器主服务器账户的密码。来源于 https:\/\/www.trackmania.com\/player\/dedicated-servers",
             "env_variable": "MASTERSERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Config FIle",
-            "description": "Location of the game config file",
+            "name": "游戏配置文件",
+            "description": "游戏配置文件的位置",
             "env_variable": "GAME_CONFIG",
             "default_value": "MatchSettings\\example.txt",
             "user_viewable": true,
@@ -59,7 +60,7 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
+            "name": "服务器名称",
             "description": "",
             "env_variable": "SERVER_NAME",
             "default_value": "A Pterodactyl Hosted Server",
@@ -69,7 +70,7 @@
             "field_type": "text"
         },
         {
-            "name": "Server Comment",
+            "name": "服务器评论",
             "description": "",
             "env_variable": "SERVER_COMMENT",
             "default_value": "A Pterodactyl Hosted Server",
@@ -79,7 +80,7 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
+            "name": "服务器密码",
             "description": "",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",

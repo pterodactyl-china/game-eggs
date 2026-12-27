@@ -1,18 +1,18 @@
-# Modrinth Generic
+# Modrinth 通用药
 
-## This is a generic egg for Modrinth modpacks
+## 这是一个适用于 Modrinth modpack 的通用预设
 
-You will need to give it a modpack project ID. The project ID for [Extreme Optimization!](https://modrinth.com/modpack/extreme-optimization!) is `1oIpaoJo` for example.
-This can be found on the modpack page in the `Technical information` section in the left sidebar.
+你需要给它一个模组包项目ID。例如，[Extreme Optimization!](https://modrinth.com/modpack/extreme-optimization!) 的项目 ID 是 `1oIpaoJo`。
+这可以在modpack页面左侧边栏的`Technical information`部分找到。
 
-You can also optionally specify a version ID. If you do not specify a version ID, the latest version will be used. The version ID for [Extreme Optimization!](https://modrinth.com/modpack/extreme-optimization!) version 1.12.2For2.0 is `SyMW2FDv` for example. This can be found on the modpack page by clicking the version number in the `Versions` section.
+您也可以选择性地指定版本 ID。如果未指定版本 ID，将使用最新版本。例如，[Extreme Optimization!](https://modrinth.com/modpack/extreme-optimization!) 版本 1.12.2For2.0 的版本 ID 就是 `SyMW2FDv`。你可以在 modpack 页面点击 `Versions` 部分的版本号找到它。
 
-The script will automatically setup of Forge, Fabric, or Quilt depending on the modpack.
+脚本会自动根据模组包设置 Forge、Fabric 或 Quilt。
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

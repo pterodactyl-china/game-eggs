@@ -1,5 +1,5 @@
-# BeamNG.drive - KISS Multiplayer
+# BeamNG.drive - KISS多人游戏
 
-## From their [Github](https://github.com/TheHellBox/KISS-multiplayer)
+## 来自他们的 [Github](https://github.com/TheHellBox/KISS-multiplayer)
 
-Server settings such as the map can be changed in the `config.json` file. Port is automatically set on each boot.
+服务器设置（如地图）可以在 `config.json` 文件中更改。每次启动时端口都会自动设置。

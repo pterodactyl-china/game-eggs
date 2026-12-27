@@ -1,32 +1,32 @@
-# Dead
+# 死了
 
 <!--Please remove these comments and irelevent parts for the server egg your adding before summiting a PR request-->
 
-## From their [Github](https://github.com/QI-Software/deadmatterpublic)
+## 来自他们的 [Github](https://github.com/QI-Software/deadmatterpublic)
 
-## [Documentation]https://www.notion.so/qisoftware/Server-Setup-Guide-d17e5a3f73e34164b6a4d2b37e54da78)
+## [文档]https://www.notion.so/qisoftware/Server-Setup-Guide-d17e5a3f73e34164b6a4d2b37e54da78）
 
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | *AMD64 Only 300%* | *-* |
-| RAM | 18GiB* | *22GiB* |
-| Storage | *8GiB* | 10GiB* |
-| Network | *any* | *-* |
-| Game Ownership | *Not needed* | *-* |
+|处理器 |*AMD64 仅 300%* |*-* |
+|RAM |18GiB* |*22GiB* |
+|存储 |*8GiB* |10GiB* |
+|网络 |*任何* |*-* |
+|游戏所有权 |*不需要* |*-* |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7001    |
-| Query    | 7002   |
+|游戏 |7001 |
+|查询 |7002 |
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-7001 is the default port, but any port can be used.
+7001 是默认端口，但可以使用任何端口。

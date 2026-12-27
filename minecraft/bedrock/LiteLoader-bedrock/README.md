@@ -1,16 +1,16 @@
-# LiteLoader Bedrock Dedicated Server
+# LiteLoader Bedrock专用服务器
 
-[LiteLoaderBDS](https://github.com/LiteLDev/LiteLoaderBDS) - Epoch-making & Cross-language Bedrock Dedicated Servers Plugin Loader
+[LiteLoaderBDS](https://github.com/LiteLDev/LiteLoaderBDS) - 划时代且跨语言的基础专用服务器插件加载器
 
-[LiteLoaderBDS](https://github.com/LiteLDev/LiteLoaderBDS) is an unofficial plugin loader that provides basic API support for Bedrock Dedicated Server, with a massive API, lots of packed utility interfaces, a rich event system and powerful basic interface support.
+[LiteLoaderBDS](https://github.com/LiteLDev/LiteLoaderBDS) 是一款非官方插件加载器，为 Bedrock 专用服务器提供基础的 API 支持，拥有庞大的 API、大量丰富的实用工具接口、丰富的事件系统以及强大的基础界面支持。
 
-### Server Ports
+### 服务器端口
 
-LiteLoader Bedrock Dedicated Server requires a single port (default 19132)
+LiteLoader Bedrock专用服务器需要单端口（默认19132）
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 19132    |
+|游戏 |19132 |
 
-### Known Issues
-General Issues can check here -> [LiteLoaderBDS Issues](https://github.com/LiteLDev/LiteLoaderBDS/issues)
+### 已知问题
+一般问题可以在这里查看 -> [LiteLoaderBDS Issues](https://github.com/LiteLDev/LiteLoaderBDS/issues)

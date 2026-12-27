@@ -1,4 +1,4 @@
-# Technic Eggs
+# Technic 预设
 
 [Technic](/minecraft/java/technic/)
 

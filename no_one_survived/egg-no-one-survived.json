@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2023-06-29T10:42:53+02:00",
-    "name": "No One Survived",
+    "name": "无人生还",
+    "name_en": "No One Survived",
     "author": "josdekurk@gmail.com",
-    "description": "This is a multiplayer cooperative open world construction survival sandbox game, where you and your friends must find supplies and build shelters in this world. You have to keep an eye on your character's needs state at all times, a bad state is likely to lead to death.",
+    "description": "这是一款多人合作的开放世界建造生存沙盒游戏，您和您的朋友必须在这个世界中寻找补给并建造庇护所。您必须时刻关注角色的需求状态，糟糕的状态很可能导致死亡。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine WRSHServer.exe -server -log -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}}",
@@ -22,14 +23,14 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## add below your custom commands if needed\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## add below your custom commands if needed\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Windows",
+            "name": "Windows 版",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -39,7 +40,7 @@
             "field_type": "text"
         },
         {
-            "name": "App id",
+            "name": "应用 ID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "2329680",
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto update",
-            "description": "Auto update the server on restart",
+            "name": "自动更新",
+            "description": "重启时自动更新服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -59,7 +60,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINEDEBUG",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",
@@ -69,7 +70,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINEARCH",
+            "name": "Wine 架构",
             "description": "",
             "env_variable": "WINEARCH",
             "default_value": "win64",
@@ -79,7 +80,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINEPATH",
+            "name": "Wine 路径",
             "description": "",
             "env_variable": "WINEPATH",
             "default_value": "\/home\/container",
@@ -89,7 +90,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINETRICKS_RUN",
+            "name": "Winetricks 运行项",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "vcrun2022 corefonts",
@@ -99,7 +100,7 @@
             "field_type": "text"
         },
         {
-            "name": "Query Port",
+            "name": "查询端口",
             "description": "",
             "env_variable": "QUERY_PORT",
             "default_value": "27015",
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Networking",
-            "description": "Enable or disable steam networking.\r\nLeave this to False as with True it will fail to start!",
+            "name": "Steam 网络",
+            "description": "启用或禁用 Steam 网络功能。\r\n这就交给 False 吧，因为用 True 它就启动不了！",
             "env_variable": "STEAM_NETWORKING",
             "default_value": "False",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server save name",
-            "description": "The name of the archive, which is also the archive loaded by default.",
+            "name": "服务器保存名称",
+            "description": "归档的名称，也是默认加载的归档。",
             "env_variable": "SERVER_SAVE_NAME",
             "default_value": "MySave",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server name",
-            "description": "The name of the server",
+            "name": "服务器名称",
+            "description": "服务器名称",
             "env_variable": "SERVER_NAME",
             "default_value": "Test",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "Toggle server password",
-            "description": "True indicates that the server needs a password and False indicates that it does not need a password.",
+            "name": "切换服务器密码",
+            "description": "True 表示服务器需要密码，False 表示不需要密码。",
             "env_variable": "SERVER_NEED_PASSWORD",
             "default_value": "False",
             "user_viewable": true,
@@ -149,8 +150,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server password",
-            "description": "The password for the server. Only works if 'Toggle server password' is set to True",
+            "name": "服务器密码",
+            "description": "服务器密码。仅当“切换服务器密码”设置为 True 时才有效",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -159,8 +160,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server players",
-            "description": "The maximum amount of players the server can join",
+            "name": "服务器玩家",
+            "description": "服务器可加入的最大玩家数量",
             "env_variable": "SERVER_PLAYERS",
             "default_value": "50",
             "user_viewable": true,
@@ -169,8 +170,8 @@
             "field_type": "text"
         },
         {
-            "name": "Number of zombies",
-            "description": "Number of zombies generated by the wave of corpse tide (25-100).",
+            "name": "僵尸数量",
+            "description": "尸潮生成的僵尸数量（25-100）。",
             "env_variable": "SERVER_NUM_ZOMBIES",
             "default_value": "50",
             "user_viewable": true,
@@ -179,8 +180,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server region",
-            "description": "All = non-registered region, AF = Africa, AS = Asia, EU = Europe, NA = North America, OC = Oceania, and SA = South America.",
+            "name": "服务器区域",
+            "description": "All = 未注册地区，AF = 非洲，AS = 亚洲，EU = 欧洲，NA = 北美，OC = 大洋洲，SA = 南美洲。",
             "env_variable": "SERVER_REGION",
             "default_value": "All",
             "user_viewable": true,
@@ -189,8 +190,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server admin password",
-            "description": "Server administrator password",
+            "name": "服务器管理员密码",
+            "description": "服务器管理员密码",
             "env_variable": "SERVER_ADMIN_PASSWORD",
             "default_value": "",
             "user_viewable": true,

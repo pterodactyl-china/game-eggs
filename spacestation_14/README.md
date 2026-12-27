@@ -1,31 +1,31 @@
-# Spacestation 14
+# 太空站14号
 
-## From their [Site](https://spacestation14.io/)
+## 来自他们的 [Site](https://spacestation14.io/)
 
 ## [Documentation](https://docs.spacestation14.io/en/getting-started/hosting)
 
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server.
-2GB is recommended. 3GB+ is preferred
+运行服务器所需的最小内存。
+推荐2GB。3GB+ 优先
 
-## Minimum Sorage warning
+## 最低同志警告
 
-Minimum required storage to run the server.
-Example: 100MiB is recommended. 2GiB+ is preferred
+运行服务器所需的最低存储空间。
+示例：建议使用 100MiB。优先选2GiB+
 
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 1212 (TCP+ UDP)   |
+|游戏 |1212 （TCP+ UDP） |
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-1212 is the default port, but any port can be used.
+1212 是默认端口，但可以使用任何端口。
 

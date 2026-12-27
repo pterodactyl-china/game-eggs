@@ -1,10 +1,10 @@
 # [OpenTTD](https://www.openttd.org)
 
-OpenTTD is a business simulation game in which players try to earn money via transporting passengers and freight by road, rail, water and air. It is an open-source remake and expansion of the 1995 Chris Sawyer video game Transport Tycoon Deluxe
+OpenTTD 是一款商业模拟游戏，玩家通过通过公路、铁路、水路和航空运输乘客和货物来赚取收入。它是1995年克里斯·索耶（Chris Sawyer）电子游戏《Transport Tycoon Deluxe》的开源重制和扩展版
 
-## Server Ports
+## 服务器端口
 
-| Port    | Default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 3979    |
-| Admin   | 3977    |
+|游戏 |3979 |
+|管理员 |3977 |

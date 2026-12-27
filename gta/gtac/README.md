@@ -1,11 +1,11 @@
-# Grand Theft Auto Connected
+# 侠盗猎车手 连接
 
-The [GTAC](https://gtaconnected.com/) Grand Theft Auto Connected is a custom scriptable multiplayer modification for multiple Grand Theft Auto games.
+[GTAC](https://gtaconnected.com/) 侠盗猎车手连接版是一款适用于多款侠盗猎车手游戏的自定义脚本多人游戏修改版。
 
-## Server Ports
+## 服务器端口
 
-GTAC requires one port for both UDP/TCP
+GTAC 需要一个端口同时支持两个 UDP/TCP
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 22000    |
+|游戏 |22000 |

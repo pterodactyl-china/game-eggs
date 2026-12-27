@@ -5,24 +5,25 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "Fabric",
+    "name": "我的世界：Fabric",
+    "name_en": "Fabric",
     "author": "accounts@bofanodes.io",
-    "description": "Fabric is a modular modding toolchain targeting Minecraft 1.14 and above, including snapshots.",
+    "description": "Fabric 是一款面向 Minecraft 1.14 及更高版本（包括快照）的模块化模组工具链。",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25",
-        "java 24": "ghcr.io\/pterodactyl\/yolks:java_24",
-        "java 23": "ghcr.io\/pterodactyl\/yolks:java_23",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8"
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25",
+        "java 24": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_24",
+        "java 23": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_23",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
@@ -41,8 +42,8 @@
     },
     "variables": [
         {
-            "name": "Server Jar File",
-            "description": "The name of the server jarfile to run the server with.",
+            "name": "服务器 Jar 文件",
+            "description": "用于运行服务器的服务器jar文件名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "server.jar",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "Minecraft Version",
-            "description": "The version of Minecraft to install. Use \"latest\" to install the latest version, or use \"snapshot\" to install the latest snapshot.",
+            "name": "Minecraft 版本",
+            "description": "要安装的 Minecraft 版本。使用“最新”安装最新版本，或使用“快照”安装最新快照。",
             "env_variable": "MC_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Fabric Version",
-            "description": "The version of Fabric to install.",
+            "name": "布料版本",
+            "description": "要安装的 Fabric 版本。",
             "env_variable": "FABRIC_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Fabric Loader Version",
-            "description": "The version of Fabric Loader to install.",
+            "name": "织物装载器版本",
+            "description": "要安装的 Fabric Loader 版本。",
             "env_variable": "LOADER_VERSION",
             "default_value": "latest",
             "user_viewable": true,

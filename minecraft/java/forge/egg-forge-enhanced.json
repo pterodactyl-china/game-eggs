@@ -5,22 +5,23 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "Forge Enhanced",
+    "name": "我的世界：Forge（增强版）",
+    "name_en": "Forge Enhanced",
     "author": "parker@parkervcp.com",
-    "description": "Minecraft Forge Server. Minecraft Forge is a modding API (Application Programming Interface), which makes it easier to create mods, and also make sure mods are compatible with each other.",
+    "description": "Minecraft Forge 服务器。Minecraft Forge 是一个模组 API（应用程序编程接口），它使创建模组变得更加容易，并确保模组之间相互兼容。",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -Dterminal.jline=false -Dterminal.ansi=true $( [[  ! -f unix_args.txt ]] && printf %s \"-jar {{SERVER_JARFILE}}\" || printf %s \"@unix_args.txt\" )",
@@ -39,8 +40,8 @@
     },
     "variables": [
         {
-            "name": "Server Jar File",
-            "description": "The name of the Jarfile to use when running Forge version below 1.17.",
+            "name": "服务器 Jar 文件",
+            "description": "运行 Forge 1.17 以下版本时要使用的 Jarfile 名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "server.jar",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Minecraft Version",
-            "description": "The version of minecraft you want to install for.\r\n\r\nLeaving latest will install the latest recommended version.",
+            "name": "Minecraft 版本",
+            "description": "你想安装的 Minecraft 版本。\r\n\r\n离开最新版本将安装最新推荐版本。",
             "env_variable": "MC_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Build Type",
-            "description": "The type of server jar to download from forge.\r\n\r\nValid types are \"recommended\" and \"latest\".",
+            "name": "构建类型",
+            "description": "从 Forge 下载的服务器 jar 类型。\r\n\r\n有效的类型是“推荐”和“最新”。",
             "env_variable": "BUILD_TYPE",
             "default_value": "recommended",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Forge Version",
-            "description": "Gets an exact version.\r\n\r\nEx. 1.15.2-31.2.4\r\n\r\nOverrides MC_VERSION and BUILD_TYPE. If it fails to download the server files it will fail to install.",
+            "name": "锻造版本",
+            "description": "得到一个精确版本。\r\n\r\n例 1.15.2-31.2.4\r\n\r\n覆盖MC_VERSION和BUILD_TYPE。如果它无法下载服务器文件，就会无法安装。",
             "env_variable": "FORGE_VERSION",
             "default_value": "",
             "user_viewable": true,

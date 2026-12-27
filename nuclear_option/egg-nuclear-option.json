@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-10-30T14:46:30+01:00",
-    "name": "Nuclear Option",
+    "name": "核选项",
+    "name_en": "Nuclear Option",
     "author": "ptero@redbananaofficial.com",
-    "description": "Fly near-future aircraft with immersive physics on intense battlefields, facing land, air and sea threats. Wage war against AI or other players with an array of potent weapons. Wield tactical and strategic nuclear weapons, capable of annihilating anything in their path.",
+    "description": "驾驶近未来战机，在激烈的战场上体验身临其境的物理效果，应对陆地、空中和海上威胁。使用一系列威力强大的武器，与人工智能或其他玩家展开战争。使用战术和战略核武器，能够摧毁其路径上的任何事物。",
     "features": [],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "export LD_LIBRARY_PATH=\"$(pwd)\/linux64:$LD_LIBRARY_PATH\"; .\/NuclearOptionServer.x86_64",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n\r\ncat > \/mnt\/server\/DedicatedServerConfig.json <<EOF\r\n{\r\n  \"BanListPaths\": [ \"ban_list.txt\" ],\r\n  \"MaxPlayers\": 20,\r\n  \"MissionDirectory\": \"\/home\/steam\/NuclearOption-Missions\",\r\n  \"MissionRotation\": [\r\n    {\r\n      \"Key\": { \"Group\": \"BuiltIn\", \"Name\": \"Escalation\" },\r\n      \"MaxTime\": 7200\r\n    },\r\n    {\r\n      \"Key\": { \"Group\": \"BuiltIn\", \"Name\": \"Terminal Control\" },\r\n      \"MaxTime\": 7200\r\n    }\r\n  ],\r\n  \"ModdedServer\": false,\r\n  \"NoPlayerStopTime\": 30,\r\n  \"Password\": \"ChangeMe\",\r\n  \"Port\": { \"IsOverride\": true, \"Value\": ${SERVER_PORT} },\r\n  \"QueryPort\": { \"IsOverride\": true, \"Value\": ${QUERY_PORT} },\r\n  \"RotationType\": 0,\r\n  \"ServerName\": \"Pterodactyl-server\"\r\n}\r\nEOF\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Steam App ID",
-            "description": "Steam App ID used for installation and updates. Rarely needs to be changed.",
+            "name": "Steam 应用 ID",
+            "description": "用于安装和更新的 Steam 应用 ID。很少需要更换。",
             "env_variable": "SRCDS_APPID",
             "default_value": "3930080",
             "user_viewable": false,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Name of the server",
+            "name": "服务器名称",
+            "description": "服务器名称",
             "env_variable": "SERVER_NAME",
             "default_value": "Pterodactyl-server",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "Maximum number of players allowed",
+            "name": "最大玩家数",
+            "description": "允许的最大玩家人数",
             "env_variable": "MAX_PLAYERS",
             "default_value": "20",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "Disabling or enabling automated updates on boot",
+            "name": "自动更新",
+            "description": "在启动时禁用或启用自动更新",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Modded Server",
-            "description": "Modded server, true or false",
+            "name": "模组服务器",
+            "description": "已修改服务器，真或假",
             "env_variable": "MODDED_SERVER",
             "default_value": "false",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "The password used to join the server",
+            "name": "服务器密码",
+            "description": "用于加入服务器的密码",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "ChangeMe",
             "user_viewable": true,
@@ -89,7 +90,7 @@
             "field_type": "text"
         },
         {
-            "name": "Query Port",
+            "name": "查询端口",
             "description": "",
             "env_variable": "QUERY_PORT",
             "default_value": "7777",

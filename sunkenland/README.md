@@ -1,61 +1,61 @@
-# Sunkenland
+# 沉没之地
 
 
-### Author & Contributers
-| Name        | Github Profile  |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |
 | ------------- |-------------|
-|   Brainshead  | https://github.com/brainshead |
+|Brainshead |https://github.com/brainshead |
 
 ## [Documentation](https://www.sunkenlandgame.com/post/dedicated-server-user-manual)
-> [!NOTE]
-> Latest document can also be found in root of your container when installing server.
+> [!注]
+> 最新文档也可以在安装服务器时在您的容器根目录中找到。
 
-Sunkenland is a Waterworld-themed survival game. Explore sunken cities, build your base, craft items, trade, and fight pirates as you struggle to survive in an aquatic post-apocalypse world plagued by hunger and violence.
+《沉没之地》是一款以水世界为主题的生存游戏。探索沉没的城市，建造基地，制作物品，进行贸易，并与海盗作战，在这个饱受饥饿与暴力折磨的水生末日世界中艰难求生。
 
-## Install notes
+## 安装说明
 
-To launch properly, the Sunkenland dedicated server software requires a map. However, the software does not generate the map itself.
+要正确启动 Sunkenland 专用服务器软件，需要地图。然而，该软件本身并不生成地图。
 
-This egg includes a default map created through the game. If the user desires a different map, they must create it through Sunkenland and import it to the server manually.
+这个预设包含了通过游戏创建的默认地图。如果用户想要不同的地图，必须通过 Sunkenland 创建地图，然后手动导入服务器。
 
-To locate your save files on Windows, go to the following directory:
+要在 Windows 上找到你的存档文件，请前往以下目录：
 `%USERPROFILE%\AppData\LocalLow\Vector3 Studio\Sunkenland\Worlds`
 
-On the server, you can find the map here:
+在服务器上，你可以在这里找到这张地图：
 `/.wine/drive_c/users/container/AppData/LocalLow/Vector3 Studio/Sunkenland/Worlds`
 
-On this location you also find AdminSteamIDs.txt and BanSteamIDs.txt
+在这里你还能找到AdminSteamIDs.txt和BanSteamIDs.txt
 
-Put in Steam ID line by line of users to be admins or to be banned.
+在Steam里逐行输入用户ID，要么是管理员，要么是封禁用户。
 
 
-> [!CAUTION]
-> **Remember** to change the `WORLD_GUID` variable, if you upload a new world to your server! Otherwise the server will crash upon launching it.
+> [!注意]
+> **记得**如果你上传新世界到服务器，一定要更改 `WORLD_GUID` 变量！否则启动时服务器会崩溃。
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Game Ownership | *Server can start without it* | *Game is needed for creating custom maps* |
-| RAM | 4 GB+ | 8 GB+ |
-| Storage | 5 GB+ | 20 GB+ |
-| CPU | 2 cores with high single-core performance (≥3.0 GHz, modern architecture)| 4 cores with high IPC and boost clocks (≥3.5–4.5 GHz; modern architecture preferred) |
+|游戏所有权 |*服务器可在不使用的情况下启动* |*游戏需要用于创建自定义地图* |
+|RAM |4 GB+ |8 GB+ |
+|存储 |5 GB+ |20 GB+ |
+|CPU |双核，单核性能优（≥3.0 GHz，现代架构）|4核，具备高 IPC 和加速频率（≥3.5–4.5 GHz;优先采用现代架构）|
 
-> [!Important]
->  Sunkenland Dedicated Server is built on Unity and is primarily single-threaded and wine also have overhead.  
-> CPU clock speed and IPC matter far more than total core count.  
-> The server simulation (world, physics, AI) runs largely on one primary thread  
-> Additional cores provide limited benefit   
-## Server Ports
+> [!重要]
+>  Sunkenland 专用服务器基于 Unity 构建，主要采用单线程，而 wine 也有开销。
+> CPU 时钟频率和 IPC 远比总核心数重要得多。
+> 服务器模拟（世界、物理、人工智能）主要运行在一个主线程上
+> 额外的核心带来的效益有限
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | Default |
+|端口 |默认 |
 |---------|---------|
-| Game Port | 25000 |
+|游戏移植版 |25000 |
 
 
- ### Notes
- > [!NOTE]
-> - There's no strict "server name" variable. It's tied to the World/Map Name. The install script is modified to rename the folder to whatever the users sets as `SERVER_NAME`.
-> - When you want change the server name, a reinstall is required to let the script run the renaming of the world name. 
+ ### 注释
+ > [!注]
+> - 没有严格的“服务器名称”变量。它和世界/地图名称有关。安装脚本会被修改，将文件夹重命名为用户设置的 `SERVER_NAME`。
+> - 当你想更改服务器名称时，需要重新安装，才能让脚本执行世界名称的重命名。

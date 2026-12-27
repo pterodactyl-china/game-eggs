@@ -1,43 +1,43 @@
-# SCP: Secret Laboratory
+# SCP：秘密实验室
 
-SCP: Secret Laboratory Dedicated Linux Server AddID: [996560](https://steamdb.info/app/996560/)
+SCP：秘密实验室专用Linux服务器 AddID：[996560](https://steamdb.info/app/996560/)
 
-This Server is NOT compatible with ServerMod2 or MultiAdmin
+此服务器与 ServerMod2 或 MultiAdmin 不兼容
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server: 3096 MB
+运行服务器所需的最低内存：3096 MB
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777   |
+|游戏 |7777 |
 
-### Mods/Plugins may require additional ports to be added to the server
+### Mod/插件可能需要在服务器上添加额外的端口
 
-## Documentation
+## 文档
 
-Official technical documentation is available at <https://techwiki.scpslgame.com>.
+官方技术文档可在 <https://techwiki.scpslgame.com> 获取。
 
-## Verification
+## 验证
 
-The server must be verified in order for it to be visible in the server browser.
-Make sure your server complies with the [Community Server Guidelines](https://scpslgame.com/CSG.pdf).
+服务器必须经过验证，才能在服务器浏览器中显示。
+确保你的服务器符合 [Community Server Guidelines](https://scpslgame.com/CSG.pdf) 的要求。
 
-### Automatic Verification
+### 自动验证
 
-Run one of the following commands in the server console:
+在服务器控制台中运行以下命令之一：
 
-* `!verify static` if you have a static IP address.
-* `!verify dynamic` if you have a dynamic IP address.
+* 如果你有静态 IP 地址，请使用 `!verify static`。
+* `!verify dynamic`，如果你有动态IP地址。
 
-### Manual Verification
+### 手动验证
 
-Send an email to safety.compliance@scpslgame.com with the following info:
+请发送电子邮件给 safety.compliance@scpslgame.com，并附上以下信息：
 
-* Your Public IPv4 (IPv6 or Domain Server Verification isn't supported).
-* Whether your IP is Static or Dynamic.
-* The port that your server is running on.
+* 您的公共 IPv4（不支持 IPv6 或域服务器验证）。
+* 无论你的IP是静态还是动态IP。
+* 您的服务器运行的端口。

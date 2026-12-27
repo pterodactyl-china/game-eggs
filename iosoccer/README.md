@@ -3,12 +3,12 @@
 ## [Steam](https://store.steampowered.com/app/673560/IOSoccer/)
 
 
-IOSoccer is a free non-commercial competitive third-person online multiplayer soccer game that offers unparalleled freedom in ball control and gameplay depth
+IOSoccer 是一款免费的非商业竞技第三人称在线多人足球游戏，在控球和游戏深度方面提供了无与伦比的自由度
 
-## Server Ports
+## 服务器端口
 
-These are the servers required ports
+这些是服务器所需的端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
+|游戏 |27015 |

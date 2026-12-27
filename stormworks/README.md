@@ -1,28 +1,28 @@
-# Stormworks: Build and Rescue
+# 风暴工坊：建造与救援
 
-Join a world where you design, create and pilot your own air sea rescue service. Release your inner hero as you battle fierce storms out at sea to rescue those in need.
-## Configuration Warning
+加入一个你设计、创建并驾驶自己空海救援服务的世界。在海上与猛烈风暴搏斗、拯救需要帮助的人时，释放你内心的英雄。
+## 配置警告
 
-As of the latest update, Stormworks server hosting now requires a Steam account that owns a copy of the game. You must provide valid Steam credentials (`STEAM_USER`, `STEAM_PASS`, and optionally `STEAM_AUTH` if your account uses two-factor authentication). Anonymous installation is no longer supported.
+根据最新更新，Stormworks 服务器托管现在需要拥有游戏副本的 Steam 账号。您必须提供有效的 Steam 凭据（`STEAM_USER`、`STEAM_PASS`，如果您的账户使用双因素认证，则可选 `STEAM_AUTH`）。不再支持匿名安装。
 
-Due to the way the Stormworks configuration file is structured and how Pterodactyl handles configuration management, this egg can only partially preconfigure the `server_config.xml` file. During installation, the config file is generated and populated with values from several environment variables: `Server Name`, `Server Password`, `Server Admin`, and `Max Players`.
+由于 Stormworks 配置文件的结构以及 Pterodactyl 处理配置管理的方式，这个预设只能部分预配置 `server_config.xml` 文件。安装过程中，配置文件会生成并填充来自多个环境变量的值：`Server Name`、`Server Password`、`Server Admin` 和 `Max Players`。
 
-**Note:** These values are only applied once during the initial installation. Any changes made to these variables afterward, including changes to the port number, will not automatically update the configuration file. You must manually edit `/home/container/server_data/server_config.xml` for any changes made after installation to take effect.
+**注意：** 这些值在初始安装期间仅应用一次。此后对这些变量所做的任何更改，包括端口号的更改，都不会自动更新配置文件。您必须手动编辑 `/home/container/server_data/server_config.xml`，以处理安装后所做的任何更改才能生效。
 
-Other configuration options not set during installation, such as `player_damage`, `npc_damage`, and various gameplay modifiers can still be freely edited in the `server_config.xml` file to customize the server to your liking.
+安装时未设置的其他配置选项，如 `player_damage`、`npc_damage` 以及各种游戏修改器，仍可在 `server_config.xml` 文件中自由编辑，以自定义服务器以符合您的喜好。
 
 
-## Server Ports
+## 服务器端口
 
-Stormworks requires 2 consecutive ports in order to run. The default ports are shown below. Using non-default ports is possible; however, they must remain consecutive.
+Stormworks 需要连续两个端口才能运行。默认端口如下所示。可以使用非默认端口;但它们必须保持连续。
 
-The `server_config.xml` only sets the **first** port, the game automatically assumes the second port is the next consecutive number (`port + 1`).
+`server_config.xml` 只设置第一个**端口，游戏会自动假设第二个端口是下一个连续数字(`port + 1`)。
 
-| Port | default |
+|端口 |默认 |
 |------|---------|
-| Game | 25564   |
-| Game | 25565   |
+|游戏 |25564 |
+|游戏 |25565 |
 
-## Final Note
+## 最后说明
 
-It seems that the console will misreport TPS, always appearing at a steady 60-64. Ignore this reading. If you wish to check your server TPS, join your server and press the backquote/tilda key (`/~). 
+看起来控制台会错误报告TPS，总是稳定显示在60-64之间。忽略这段解读。如果您想查看服务器 TPS，请加入服务器并按回引号/波浪叉键（'/~）。

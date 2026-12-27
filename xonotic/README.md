@@ -1,11 +1,11 @@
 # Xonotic
 
-The Free and Fast Arena Shooter
+免费且快速的竞技场射击游戏
 
-## Server Ports
+## 服务器端口
 
-Xonotic requires 1 port
+Xonotic 需要 1 个端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 26000   |
+|游戏 |26000 |

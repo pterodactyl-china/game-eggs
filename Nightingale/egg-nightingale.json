@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2026-02-09T15:23:31+01:00",
-    "name": "Nightingale",
+    "name": "夜鶯",
+    "name_en": "Nightingale",
     "author": "brainshead@gmail.com",
-    "description": "Nightingale is an open world survival crafting game, where you\u2019ll adventure across the mysterious and dangerous Fae Realms. As a daring Realmwalker, you\u2019ll defeat monstrous enemies, survive hostile environments, and build elaborate estates in a visually stunning Gaslamp Fantasy world.",
+    "description": "《夜莺传说》是一款开放世界生存建造游戏，您将在神秘而危险的仙灵王国中展开冒险。作为一名勇敢的“域行者”，你将在视觉效果惊艳的煤气灯奇幻世界中击败怪物敌人，在恶劣环境中生存下来，并建造精美的庄园。",
     "features": null,
     "docker_images": {
-        "Ubuntu 24": "ghcr.io\/pterodactyl\/steamcmd:ubuntu_24.04"
+        "Ubuntu 24": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu_24.04"
     },
     "file_denylist": [],
     "startup": ".\/NWX\/Binaries\/Linux\/NWXServer-Linux-Shipping NWX -ini:Game:[\/Script\/Engine.GameSession]:MaxPlayers={{MAX_PLAYER}} $( [ \"$CHEATS\" == \"1\" ] && printf %s '-EnableCheats' ) -port={{SERVER_PORT}} -multihome=0.0.0.0",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n\r\n\r\n## just in case someone removed the defaults.\r\nif [ \"${STEAM_USER}\" == \"\" ]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n#Custom Commands\r\n\r\n# Copy default server settings if none exist\r\nif [ ! -f \/mnt\/server\/NWX\/Config\/ServerSettings.ini ]; then\r\n    cp \/mnt\/server\/NWX\/Config\/ExampleServerSettings.ini \/mnt\/server\/NWX\/Config\/ServerSettings.ini\r\n    echo \"ServerSettings.ini created from ExampleServerSettings.ini\"\r\nelse\r\n    echo \"ServerSettings.ini already exists, keeping current settings.\"\r\nfi\r\n\r\n# Make sure file is executable\r\nchmod +x \/mnt\/server\/NWX\/Binaries\/Linux\/NWXServer-Linux-Shipping\r\n\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Steam User",
-            "description": "This is a required setting and cannot be set to anonymous.",
+            "name": "Steam用户",
+            "description": "这是必填设置，无法设置为匿名。",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": false,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Password",
-            "description": "Steam User Password",
+            "name": "Steam 密码",
+            "description": "Steam用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game ID",
-            "description": "The ID corresponding to the game to download and run using SRCDS",
+            "name": "游戏 ID",
+            "description": "对应于游戏的ID，用于下载并通过SRCDS运行",
             "env_variable": "SRCDS_APPID",
             "default_value": "3796810",
             "user_viewable": false,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Auth",
-            "description": "Steam account auth code. Required if you have 2fa enabled",
+            "name": "Steam 认证",
+            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": false,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update Server",
-            "description": "This is to auto-update the game server",
+            "name": "自动更新服务器",
+            "description": "这是为了自动更新游戏服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Difficulty",
-            "description": "Starting map difficulty, choose from [easy, medium, hard, extreme]. \r\nUsed for the very first map, if one is not supplied from an imported character.",
+            "name": "难度",
+            "description": "起始地图难度，从[简单、中等、困难、极难]中选择。\r\n如果导入角色没有提供地图，则用于第一张地图。",
             "env_variable": "Difficulty",
             "default_value": "easy",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Password",
-            "description": "By default the server will start with no password required for players to connect. It is\r\nrecommended to set one to ensure only players you intend can connect.",
+            "name": "密码",
+            "description": "默认情况下，服务器启动时玩家无需密码即可连接。是的\r\n建议设置一个，以确保只有你打算的玩家才能连接。",
             "env_variable": "PASSWORD",
             "default_value": "changeme",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Admin Password",
-            "description": "If an admin password is set, players with the correct password can authenticate in-game in order to kick and ban other players.",
+            "name": "管理员密码",
+            "description": "如果设置了管理员密码，拥有正确密码的玩家可以在游戏内进行身份验证，从而踢出和封禁其他玩家。",
             "env_variable": "ADMIN_PASSWORD",
             "default_value": "letmein",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max players",
-            "description": "By default Nightingale supports a maximum of six players in a realm. This maximum can bechanged through a command-line argument.\r\nPlease note that increasing the maximum number of players past six is unsupported and may result in unintended behaviour.",
+            "name": "最大玩家数",
+            "description": "默认情况下，Nightingale 支持一个服务器最多六名玩家。该最大值可以通过命令行参数更改。\r\n请注意，超过六名玩家的最大人数不支持，可能导致非预期行为。",
             "env_variable": "MAX_PLAYER",
             "default_value": "6",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "Cheats Mode",
-            "description": "To allow use of the cheat\/debug menu and commands, add the enable cheats command-line argument. Players will need to authenticate with the admin password to use the cheats in-game.",
+            "name": "作弊模式",
+            "description": "若要允许使用作弊\/调试菜单和命令，请添加“enable cheats”命令行参数。玩家需要使用管理员密码进行认证才能在游戏中使用作弊码。",
             "env_variable": "CHEATS",
             "default_value": "1",
             "user_viewable": true,

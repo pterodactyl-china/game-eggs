@@ -1,7 +1,7 @@
-# R5Reloaded (Apex Legends Modding SDK)
+# R5Reloaded（Apex 英雄 Modding SDK）
 R5Reloaded - Apex Legends Modding SDK
-### Server Ports
-R5Reloaded requires 1 port.
-| Port  | Default | Notes                                 |
+### 服务器端口
+R5Reloaded需要1个端口。
+|端口 |默认 |注释 |
 | ----- | ------- | ------------------------------------- |
-| Game  | 37015   |
+|游戏 |37015 |

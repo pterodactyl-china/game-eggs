@@ -1,91 +1,91 @@
-# Nightingale
+# 夜莺
 
-Nightingale is an open world survival crafting game, where you’ll adventure across the mysterious and dangerous Fae Realms. As a daring Realmwalker, you’ll defeat monstrous enemies, survive hostile environments, and build elaborate estates in a visually stunning Gaslamp Fantasy world
+《夜莺》是一款开放世界生存制作游戏，你将在神秘而危险的妖精领域中冒险。作为一名大胆的Realmwalker，你将击败怪物敌人，在充满敌意的环境中生存，并在视觉震撼的Gaslamp奇幻世界中建造精美的庄园
 
- ### Author & Contributers
-| Name        | Github Profile  |
+ ### 作者与撰稿人
+|姓名 |GitHub 个人资料 |
 | ------------- |-------------|
-|   brainshead   | https://github.com/brainshead |
+|  脑头 |https://github.com/brainshead |
 
-## Server Ports
+## 服务器端口
 
-Nightingale requires up to 1 ports
+Nightingale 最多需要 1 个接口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 7777          |
+|游戏 |7777 |
 
-This can be changed to any port.
+这可以更改为任何端口。
 
-## Install Notes
+## 安装说明
 
-| Requirements        | Memory| Storage | 
+|要求 |内存|存储 |
 |---------------------|-------|---------|
-| Minimal             | 4GB   | 15 GB   |
-| Recommended         | 6-8+ GB| 40GB+  |
+|极简 |4GB |15 GB |
+|推荐 |6-8+ GB|40GB+ |
 
 
-## Settings
+## 设定
 
-Most setting can be done by Panel Variable Settings.
+大多数设置可以通过面板变量设置完成。
 
-Location of server Files : NWX/Config/ServerSettings.ini
+服务器文件位置：NWX/Config/ServerSettings.ini
 
-## Persistence (Saved Data)
+## 持久性（已保存数据）
 
-Realm data is be stored in: NWX/Saved/Offline/DedicatedServer/Deploy
+服务器数据存储在：NWX/Saved/Offline/DedicatedServer/Deploy
 
-Character data is stored in: NWX/Saved/Offline/<PlatformID>/Profiles where
+字符数据存储在：NWX/Saved/Offline/<PlatformID>/Profiles，其中
 
-PlatformID is the Steam or Epic ID of each connecting user.
+PlatformID 是每个连接用户的 Steam 或 Epic ID。
 
-Backups
+备份
 
-Copying the following directories to a backup location is sufficient to capture the state of a Nightingale dedicated server:
+将以下目录复制到备份位置即可捕获 Nightingale 专用服务器的状态：
 
-● NWX/Saved/Offline
+● NWX/已保存/离线
 
-● NWX/Saved/Config
+● NWX/已保存/配置
 
-● NWX/Config
+● NWX/配置
 
-The first time the dedicated server is launched on a particular weekday, it will copy the Offline
+当专用服务器首次在某个工作日启动时，它会复制离线服务器
 
-directory into the OfflineBackup directory.
+目录到 OfflineBackup 目录中。
 
-## Resetting Server Persistence
+## 重置服务器持久性
 
-To reset the server to an empty state, remove the following directories:
+要将服务器重置为空状态，请移除以下目录：
 
-● NWX/Saved/Offline
+● NWX/已保存/离线
 
-● NWX/Saved/Config
+● NWX/已保存/配置
 
-## Enabling Cheats Mode on Clients
-To enable debug/cheats, the client must be launched with the -EnableCheats commandline argument.
+## 在客户端上启用作弊模式
+要启用调试/作弊功能，客户端必须以 -EnableCheats 命令行参数启动。
 
-Players will need to authenticate with the admin password to use the cheats in-game
-> [!IMPORTANT]
-> Also Server need to have Cheats enabled
+玩家需要使用管理员密码进行身份验证才能在游戏中使用作弊码
+> [!重要]
+> 另外服务器需要启用作弊功能
 
-## Further Adjustements available
+## 可进行的进一步调整
 
-Status Endpoint (not built in egg )
+状态端点（预设中未内置）
 
-To enable scraping server status from an http endpoint, add -statusPort=<port> to the commandline, where <port> is a port in the range 1024-65535.
+要启用从 http 端点抓取服务器状态，请在命令行中添加 -statusPort=<port>，其中 <port> 是范围为 1024-65535 的端口。
 
-Status can be scraped from  the /status endpoint periodically.
+状态可以定期从 /status 端点抓取。
 
-By default this will bind to localhost only. To bind to a specific IP, 
+默认情况下，此功能仅绑定到localhost。要绑定到特定 IP，
 
-add -ini:Engine:[HTTPServer.Listeners]:+ListenerOverrides=(Port=<port>,BindAddress=<IP>) to the commandline as well, or use 0.0.0.0 to bind to all available interfaces.
+在命令行中也添加 -ini：Engine：[HTTPServer.Listeners]：+ListenerOverrides=（Port=<port>，BindAddress=<IP>），或使用 0.0.0.0 绑定到所有可用接口。
 
-If the server is still loading and not yet ready for players, it will return a 503 Server Unavailable http status and a JSON object
+如果服务器仍在加载且尚未准备好供玩家使用，将返回 503 服务器不可用的 http 状态和 JSON 对象
 
-Once the server is ready for players, it will return a 200 OK status and a JSON object
+一旦服务器准备好迎接玩家，它会返回一个 200 的“OK”状态和一个 JSON 对象
 
-## Mod Support
-No Official Support!
+## 模组支持
+没有官方支持！
 
-Not tested
+未测试
 

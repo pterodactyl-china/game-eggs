@@ -1,15 +1,15 @@
-# Tachyon
+# 快子
 
-Tachyon is a multiplayer FTL server and client.
+Tachyon是一款多人游戏的FTL服务器和客户端。
 
-## Server Ports
+## 服务器端口
 
-The Tachyon server requires a single port for access.
+Tachyon服务器需要单一端口才能访问。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 30303   |
+|游戏 |30303 |
 
-## Server Specific
+## 服务器特定
 
-Latest client and standalone server can be found at <https://github.com/Dav-Edward/TachyonsCE/releases>
+最新的客户端和独立服务器可在 <https://github.com/Dav-Edward/TachyonsCE/releases> 找到

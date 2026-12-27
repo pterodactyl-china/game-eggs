@@ -1,9 +1,9 @@
-# Minecraft: Tekkit classic
+# Minecraft：Tekkit经典版
 
-## Server Ports
-The Minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+## 服务器端口
+Minecraft 服务器需要一个端口才能访问（默认端口为 25565），但插件可能需要额外的端口才能启用服务器。
 
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

@@ -1,13 +1,13 @@
-# Fabric
+# 面料
 
-Fabric is a modular, lightweight mod loader for Minecraft.
+Fabric 是一款模块化、轻量化的 Minecraft 模组加载器。
 
 [Fabric Website](https://fabricmc.net/)
 
-## Server Ports
+## 服务器端口
 
-The fabric server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Fabric服务器需要单一端口进行访问（默认25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

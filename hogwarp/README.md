@@ -1,17 +1,17 @@
-# HogWarp
+# 霍格沃普
 
-HogWarp is a Work In Progress mod that adds Multiplayer functionality to Hogwarts Legacy, similar to FiveM for GTAV
+HogWarp 是一个正在制作的模组，为《霍格沃茨的遗产》增加了多人模式功能，类似于 GTAV 版的 FiveM
 
-This Mod requires a API key only obtainable through their Discord, see the Startup Variable **API KEY** for more info.
-- Some features of the mod (Public servers / higher player counts) require a Patreon level. See their Patreon here: https://www.patreon.com/tiltedphoques
+这个模组需要一个只能通过他们的 Discord 获得的 API 密钥，更多信息请参见启动变量 **API 密钥**。
+- 模组的一些功能（公共服务器/更多玩家数量）需要达到 Patreon 等级。请点击这里查看他们的 Patreon：https://www.patreon.com/tiltedphoques
 
-## Server Port
-| Port    | default |
+## 服务器端口
+|端口 |默认 |
 |---------|---------|
-| Game    | 11778   |
+|游戏 |11778 |
 
-## Hardware Requirements
-| Storage | RAM     | CPU |
+## 硬件要求
+|存储 |RAM |CPU |
 |---------|---------|-----|
-| 1.5GiB  | 250MiB  | 🥔  |
+|1.5GiB |250MiB |🥔 |
 

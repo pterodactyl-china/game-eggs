@@ -1,29 +1,29 @@
-# Insurgency: Sandstorm
+# 叛乱：沙尘暴
 
-Steam Description
-Insurgency: Sandstorm is a team-based, tactical FPS based on lethal close quarters combat and objective-oriented multiplayer gameplay. Experience the intensity of modern combat where skill is rewarded, and teamwork wins the fight.
+Steam 描述
+《叛乱：沙尘暴》是一款基于团队制、战术性质的FPS游戏，以致命的近身格斗和目标导向的多人玩法为核心。体验现代战斗的激烈程度，技巧得到回报，团队合作赢得战斗。
 
-## GSLT Authentication
+## GSLT 身份验证
 
-In order for your server to be able to authenticate with the stats server, you must authenticate your server through using a Steam GSLT (Game Server Login Token).
+为了让你的服务器能够与统计服务器进行身份验证，你必须通过使用 Steam GSLT（游戏服务器登录令牌）来认证你的服务器。
 
-To start your server with GSLT authentication add -GSLTToken=xxxxxxxxxxxxxxx to the server's command line where "xxxxxxxxxxxxxxx" is the token displayed on the Steam Game Server Account page.
+要启动服务器时使用 GSLT 身份验证，请在服务器命令行中添加 -GSLTToken=xxxxxxxxxxxxxxx，其中“xxxxxxxxxxxxxxxxxx”是 Steam 游戏服务器账户页面上显示的令牌。
 
-See the following for additional configurations - <https://support.newworldinteractive.com/support/solutions/articles/47001115510-server-admin-guide>
+有关额外配置，请参见以下内容 - <https://support.newworldinteractive.com/support/solutions/articles/47001115510-server-admin-guide>
 
-## Recommended server settings
+## 推荐服务器设置
 
-### Minimum Storage
+### 最小存储空间
 
-This server requires about 5632M to install.
+这台服务器安装大约需要 5632M 才能完成。
 
-### Minimum RAM
+### 最小内存
 
-This server requires about 1024M to run with no players.
+这个服务器在没有玩家的情况下运行大约需要 1024M 服务器。
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 27102   |
-| Query | 27131   |
+|游戏 |27102 |
+|查询 |27131 |

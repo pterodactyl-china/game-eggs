@@ -1,17 +1,17 @@
-# Aloft
-Soar the skies in Aloft, the co-op sandbox survival game set in a world of floating islands. Build any island into a skyship, your home in the clouds. Find lost knowledge, cure the fungal corruption, and brave the hurricane to restore the ecosystem.
+# 高飞
+在《Aloft》中翱翔天空，这是一款设定在漂浮岛屿世界的合作沙盒生存游戏。把任何一座岛建成一艘空中飞船，成为你在云端的家。寻找失落的知识，治愈真菌腐败，勇敢面对飓风，恢复生态系统。
 
-The egg will automatically generate a world using the settings you provide on the first startup, or if the world file specified doesn't exist. Once the world is generated it will automatically load the server with this world.
-
-
-### Save file location
-The save files are located in `.wine/drive_c/users/container/AppData/LocalLow/Astrolabe Interactive/Aloft/Data01/Saves`.
-Please be careful and backup your saves if you need to remove the `.wine` folder!
-
-### Steam Account Required
-A steam account that owns the game is required to install this server.
-The official word from the developers is they have discussed this and have no intention to change this.
+预设会根据你在第一次启动时提供的设置自动生成一个世界，或者如果指定的世界文件不存在。一旦世界生成，它会自动加载这个世界到服务器上。
 
 
-### Server Ports
-Aloft requires one port. They do not specify a default port.
+### 保存文件位置
+存档文件位于 `.wine/drive_c/users/container/AppData/LocalLow/Astrolabe Interactive/Aloft/Data01/Saves`。
+如果需要删除 `.wine` 文件夹，请务必小心备份存档！
+
+### 需要 Steam 账户
+安装此服务器需要拥有游戏的 Steam 账号。
+开发者官方表示他们已经讨论过这一点，且无意更改。
+
+
+### 服务器端口
+Aloft需要一个接口。它们未指定默认端口。

@@ -1,31 +1,31 @@
-# Clone Hero 
+# 克隆英雄
 
-## From their [Site](https://clonehero.net/)
+## 来自他们的 [Site](https://clonehero.net/)
 
 ## [Documentation](https://wiki.clonehero.net/books/guides-and-tutorials/page/online-multiplayer#bkmrk-hosting-a-standalone)
 
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server.
-80MiB is recommended. 2GB+ is preferred
+运行服务器所需的最小内存。
+建议使用80MiB。2GB+ 优先
 
-## Minumim Sorage warning
+## Miniumim Sorage 警告
 
-Minimum required storage to run the server.
-100MiB is recommended. 2GiB+ is preferred
+运行服务器所需的最低存储空间。
+推荐100MiB。优先选2GiB+
 
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server.
+运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 14242   |
+|游戏 |14242 |
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-14242 is the default port, but any port can be used.
+14242 是默认端口，但任何端口都可以使用。
 

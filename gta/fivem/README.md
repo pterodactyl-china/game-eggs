@@ -1,60 +1,60 @@
 # FiveM
 
-## Supported architecture
+## 支持的架构
 
-FiveM **ONLY** supports **amd64**. **arm64** is **NOT** supported (like Oracle free cloud)
+FiveM**仅**支持**amd64**。**arm64** 不支持**（类似 Oracle 免费云）
 
 
-## Note on FiveM support from Pteroadactyl
+## 关于 Pteroadactyl 对 FiveM 的支持说明
 
-Pterodactyl will not be providing support for FiveM. You are free to run a FiveM server but no support will be provided in the Pterodactyl Discord, check the discord annoucement below for details.
+Pterodactyl 将不会为 FiveM 提供支持你可以自由运行 FiveM 服务器，但 Pterodactyl Discord 将不提供任何支持，详情请查看下方 Discord 公告。
 
-Worth a read if you plan on running a FiveM server
+如果你打算运行 FiveM 服务器，值得一读
 [Pterodactyl Discord Announcement](https://discord.com/channels/122900397965705216/124919575534895105/869733533495746560)
 
-## From the [FiveM](https://fivem.net/) Site
+## 来自 [FiveM](https://fivem.net/) 网站
 
-FiveM is a modification for Grand Theft Auto V enabling you to play multiplayer on customized dedicated servers.
+FiveM是《侠盗猎车手V》的修改版，让你可以在自定义专用服务器上进行多人游戏。
 
-## Notice
+## 通知
 
-Currently the script can get versions from the builds site.
+目前脚本可以从 builds 站点获取版本。
 
-The `FIVEM_VERSION` variable.
+`FIVEM_VERSION` 变量。
 
-* Defaults to `latest` which is the latest recommended
-* Can be set to a specific version Ex. `2431-350dd7bd5c0176216c38625ad5b1108ead44674d`.
+* 默认为 `latest`，这是最新推荐的
+* 可以设置为特定版本，例如 `2431-350dd7bd5c0176216c38625ad5b1108ead44674d`。
 
-The `DOWNLOAD_URL` only needs to be used if they turn on ddos protection. The variable needs to point to a `fx.tar.xz` file as I am too lazy to update the entire script.
+只有当他们开启DDoS防护时，`DOWNLOAD_URL`才需要使用。变量需要指向一个 `fx.tar.xz` 文件，因为我懒得更新整个脚本。
 
 ## txAdmin
 
-txAdmin is now supported and disabled by default. You set `TXADMIN_ENABLED` to `1` to enable it.
+txAdmin 现在默认支持并禁用。你把 `TXADMIN_ENABLED` 设置为 `1` 才能启用它。
 
-The last update to the egg changes the server to use txadmin to run. On first startup it will print a key to use to sign into the txadmin panel.
-> [!WARNING]
-> ### Your server will not go online until it's started from txadmin
+对预设的最后一次更新会将服务器更改为使用 txadmin 来运行。第一次启动时，它会打印一个密钥，用于登录 txadmin 面板。
+> [!警告]
+> ### 你的服务器在通过 txadmin 启动之前不会上线
 
-With latest update see [txAdmin Github](https://github.com/citizenfx/txAdmin/blob/master/docs/env-config.md) some things changed.
-For now this is added:
-- TXHOST_TXA_PORT (Value can be changed by Admin)
-- TXHOST_GAME_NAME (Value can be changed by Admin)
-- TXHOST_DATA_PATH (hardcoded to /home/container/txData)
-> [!NOTE]
-> This Egg can also be used for REDM (Same Framework/Artifact builds/TxAdmin).
+最新更新后，见 [txAdmin Github](https://github.com/citizenfx/txAdmin/blob/master/docs/env-config.md)，有些地方发生了变化。
+目前补充如下：
+- TXHOST_TXA_PORT（管理员可更改数值）
+- TXHOST_GAME_NAME（管理员可更改数值）
+- TXHOST_DATA_PATH（硬编码为 /home/container/txData）
+> [!注]
+> 这个预设也可以用于 REDM（Same Framework/Artifact build/TxAdmin）。
 >  
-> When using this egg for REDM change value of Game name : to redm.
-> [!WARNING]
-> Reinstall is needed to write the correct values to files for correct functioning
+> 在使用预设进行 REDM 时，将游戏名的值更改为 redm。
+> [!警告]
+> 需要重新安装以将正确的值写入文件以保证正常工作
 > 
-> (if you change Game Name, fivem <-> redm after first install ! )
+> （如果你更改游戏名称，第一次安装后请使用 fivem <-> redm！）
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 30110   |
-| Game+1  | 30120   |
-| txAdmin | 40120   |
+|游戏 |30110 |
+|游戏+1 |30120 |
+|txAdmin |40120 |

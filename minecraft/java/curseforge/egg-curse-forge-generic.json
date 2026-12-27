@@ -5,23 +5,24 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "CurseForge Generic",
+    "name": "CurseForge 模组包通用服务端",
+    "name_en": "CurseForge Generic",
     "author": "contact@chromozone.dev",
-    "description": "A generic egg for a CurseForge modpack.",
+    "description": "一个用于CurseForge模组包的通用蛋。",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "java 23": "ghcr.io\/pterodactyl\/yolks:java_23",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "java 23": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_23",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java $([[ -f user_jvm_args.txt ]] && printf %s \"@user_jvm_args.txt\") -Xms128M -Xmx{{SERVER_MEMORY}}M -Dterminal.jline=false -Dterminal.ansi=true $([[ ! -f unix_args.txt ]] && printf %s \"-jar `cat .serverjar`\" || printf %s \"@unix_args.txt\")",
@@ -40,8 +41,8 @@
     },
     "variables": [
         {
-            "name": "Modpack Project ID",
-            "description": "The modpack project ID from the CurseForge site on the pack page, or 'zip' if installing from an uploaded server.zip file.\r\n\r\nFor example, the project Id of https:\/\/www.curseforge.com\/minecraft\/modpacks\/bofa-mods ID is 375152",
+            "name": "Modpack 项目 ID",
+            "description": "modpack 项目 ID 来自 CurseForge 网站的 mod 页面，或者如果是从上传的 server.zip 文件安装，则用 'zip'。\r\n\r\n例如，https:\/\/www.curseforge.com\/minecraft\/modpacks\/bofa-mods ID 的项目 ID 是 375152",
             "env_variable": "PROJECT_ID",
             "default_value": "",
             "user_viewable": true,
@@ -50,8 +51,8 @@
             "field_type": "text"
         },
         {
-            "name": "Modpack File ID",
-            "description": "The file ID belonging to a specific version of a modpack. Can either be the main file or the file ID associated with the server pack.\r\n\r\nIf not provided the script will attempt to retrieve the latest server pack or client pack available.",
+            "name": "Modpack 文件 ID",
+            "description": "属于某个模组包特定版本的文件ID。可以是主文件，也可以是与服务器包关联的文件 ID。\r\n\r\n如果未提供，脚本将尝试检索最新的服务器包或客户端包。",
             "env_variable": "VERSION_ID",
             "default_value": "latest",
             "user_viewable": true,
@@ -60,8 +61,8 @@
             "field_type": "text"
         },
         {
-            "name": "CurseForge API Key",
-            "description": "A CurseForge API key is required to use this egg. You can get an API key here: https:\/\/console.curseforge.com",
+            "name": "CurseForge API 密钥",
+            "description": "使用该蛋需要 CurseForge API 密钥。你可以在这里获取 API 密钥：https:\/\/console.curseforge.com",
             "env_variable": "API_KEY",
             "default_value": "",
             "user_viewable": true,

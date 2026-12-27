@@ -1,17 +1,17 @@
-# Citadel: Forged with fire
+# 城堡：以火锻造
 
-Citadel: Forged With Fire is a massive online sandbox RPG set in the mystical world of Ignus. Featuring magic, spellcasting, building, exploring and crafting as you fight to make a name for yourself and achieve notoriety across the land.
+《Citadel： Forged With Fire》是一款设定在神秘世界 Ignus 的大型在线沙盒角色扮演游戏。游戏包含魔法、施法、建造、探索和制作，你努力闯出名号，在大地上扬名。
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 7777    |
-| Query | 27015   |
+|游戏 |7777 |
+|查询 |27015 |
 
-## Notes
+## 注释
 
-You need to setup the Config of the Server in
+您需要在 中设置服务器配置
 /Config/Game.ini
 
 -> WorldCreationSettings

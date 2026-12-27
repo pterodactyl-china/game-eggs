@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2025-04-13T14:25:32+00:00",
-    "name": "Aska",
+    "name": "阿斯卡",
+    "name_en": "Aska",
     "author": "eggs@purpleflaghosting.com",
-    "description": "Lay claim to unspoiled lands and pave the way for a fierce Viking tribe. Craft the ultimate settlement solo or together with up to x3 friends. Trust in the Gods and the power of the Eye of Odin and summon intelligent NPC villagers to provide camaraderie and relief from the toils of survival",
+    "description": "占领未受污染的土地，为凶悍的维京部落铺平道路。独自或最多与3位好友一起打造终极定居点。相信众神和奥丁之眼的力量，召唤聪明的NPC村民，与他们建立友谊，减轻生存的艰辛。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine .\/AskaServer.exe -propertiesPath \"server properties.txt\"",
@@ -25,14 +26,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/parkervcp\/installers:debian'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Display Name",
-            "description": "Display name is the name the session displays in the session list for new saves, for old saves it will take the name from the save itself",
+            "name": "显示名称",
+            "description": "显示名称是会话在会话列表中新存档显示的名称，对于旧存档，它会取自存档本身的名称",
             "env_variable": "DISPLAY_NAME",
             "default_value": "A Pterodactyl Server",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Override for the host name that is displayed in the session list. if left blank it will use what would normally be used when hosting from this machine",
+            "name": "服务器名称",
+            "description": "对会话列表中显示的主机名称进行覆盖。如果留空，将使用通常在从此机器托管时所使用的流量",
             "env_variable": "SERVER_NAME",
             "default_value": "A Pterodactyl Server",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "The password this session will have",
+            "name": "服务器密码",
+            "description": "本次会话将使用的密码",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Region",
-            "description": "The region to open this session on. Possible options: default, asia, japan, europe, south america, south korea, usa east, usa west, australia, canada east, hong kong, india, turkey, united arab emirates, usa south central.\r\n\r\nLeave default to ping the best region",
+            "name": "服务器区域",
+            "description": "本次会议开场的地区。可选选项：默认、亚洲、日本、欧洲、南美、韩国、美国东部、美国西部、澳大利亚、加拿大东部、香港、印度、土耳其、阿拉伯联合酋长国、美国中南部。\r\n\r\n保持默认定位为 ping 最佳区域",
             "env_variable": "SERVER_REGION",
             "default_value": "default",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Server Login Token",
-            "description": "The token needed to authenticate the game server to the steam network.\r\nhttps:\/\/steamcommunity.com\/dev\/managegameservers and use App ID 1898300",
+            "name": "游戏服务器登录令牌",
+            "description": "用于将游戏服务器认证到 Steam 网络所需的令牌。\r\nhttps:\/\/steamcommunity.com\/dev\/managegameservers 并使用应用ID 1898300",
             "env_variable": "STEAM_GSLT",
             "default_value": "",
             "user_viewable": true,
@@ -81,8 +82,8 @@
             "field_type": "text"
         },
         {
-            "name": "Keep Server World Alive",
-            "description": "If set to true when the session is open, the world is also updating, even without players, if set to false, the world loads when the first player joins and the world unloads when the last player leaves.",
+            "name": "保持服务器世界活力",
+            "description": "如果在会话打开时设置为 true，即使没有玩家，世界也会同步更新;如果设置为 false，当第一个玩家加入时世界加载，最后一个玩家离开时世界会卸载。",
             "env_variable": "KEEP_SERVER_WORLD_ALIVE",
             "default_value": "false",
             "user_viewable": true,
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "SRCDS_APPID",
-            "description": "SRCDS_APPID",
+            "name": "SRCDS 应用 ID",
+            "description": "SRCDS 应用 ID",
             "env_variable": "SRCDS_APPID",
             "default_value": "3246670",
             "user_viewable": false,
@@ -101,7 +102,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINDOWS_INSTALL",
+            "name": "安装 Windows 版",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -112,7 +113,7 @@
         },
         {
             "name": "SteamAppId",
-            "description": "Required for the game server to connect correctly to the steam API. The game reads this from the environment when connecting to steam.",
+            "description": "游戏服务器正确连接到 Steam API 所必需的。游戏连接 Steam 时会从环境中读取这个信息。",
             "env_variable": "SteamAppId",
             "default_value": "1898300",
             "user_viewable": false,
@@ -121,7 +122,7 @@
             "field_type": "text"
         },
         {
-            "name": "Wine Debug",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",
@@ -131,8 +132,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "Enable automatic updates on boot.",
+            "name": "自动更新",
+            "description": "启用启动时的自动更新。",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,

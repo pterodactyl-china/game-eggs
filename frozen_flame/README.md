@@ -1,17 +1,17 @@
-# Frozen Flame Dedicated Server
+# Frozen Flame专用服务器
 
-Frozen Flame is a Survival RPG set in the vast world of Arсana, an ancient land once governed by the Dragons.
+《冰封之焰》是一款生存角色扮演游戏，背景设定在广袤的阿尔萨纳世界，这是一片曾经由龙族统治的古老土地。
 
-## Server Ports
+## 服务器端口
 
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game      | 7777    |
-| Query     | 25575   |
-| RCON      | 27015   |
+|游戏 |7777 |
+|查询 |25575 |
+|RCON |27015 |
 
-## Server configuration
-The documentation can be found here: [Dedicated server documentation](https://github.com/DreamsideInteractive/FrozenFlameServer)
+## 服务器配置
+相关文档可在此处找到：[Dedicated server documentation](https://github.com/DreamsideInteractive/FrozenFlameServer)
 
-## Steam Page [Steam](https://store.steampowered.com/app/715400/Frozen_Flame/)
+## Steam 页面 [Steam](https://store.steampowered.com/app/715400/Frozen_Flame/)

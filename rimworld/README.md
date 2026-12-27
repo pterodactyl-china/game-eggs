@@ -1,5 +1,5 @@
-# Rimworld
+# 边缘世界
 
-RimWorld follows three survivors from a crashed space liner as they build a colony on a frontier world at the rim of known space. Inspired by the space western vibe of Firefly, the deep simulation of Dwarf Fortress, and the epic scale of Dune and Warhammer 40,000.
+《边缘世界》讲述了三位从坠毁太空客轮中幸存下来的经历，他们在已知空间边缘的边疆星球上建立殖民地。灵感来自《萤火虫》的太空西部风格、《矮人要塞》的深度模拟，以及《沙丘》和《战锤40,000》的史诗级规模。
 
-Manage colonists' moods, needs, individual wounds, and illnesses. Engage in small-team tactical gunplay. Fashion structures, weapons, and apparel from metal, wood, stone, cloth, or futuristic materials. Fight pirate raiders, hostile tribes, rampaging animals, giant tunnelling insects and ancient killing machines. Tame and train cute pets, productive farm animals, and deadly attack beasts. Watch colonists develop relationships with family members, lovers, and spouses. Discover a new generated world each time you play. Build colonies in the desert, jungle, tundra, and more. Manage quirky colonists with unique backstories, traits, and skills. Learn to play easily with the help of an intelligent and unobtrusive AI tutor.
+管理殖民者的情绪、需求、个人伤口和疾病。参与小队战术枪战。用金属、木头、石头、布料或未来主义材料制作的建筑、武器和服装。与海盗劫掠者、敌对部落、狂暴的动物、巨大的挖洞昆虫以及古老的杀戮机器作战。驯服并训练可爱的宠物、高效的农场动物以及致命的攻击性猛兽。观看殖民者与家人、恋人和配偶建立关系。每次游玩都能发现一个全新的生成世界。在沙漠、丛林、苔原等地建立殖民地。管理拥有独特背景故事、特质和技能的古怪殖民者。借助智能且低调的 AI 导师，轻松学会游戏。

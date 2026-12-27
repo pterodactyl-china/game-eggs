@@ -1,12 +1,12 @@
-# Midnight Ghost Hunt
+# 午夜捉鬼
 
-The chaotic multiplayer hide-and-seek game. Possess seemingly harmless objects as Ghosts or chase them down as Hunters before the clock strikes midnight! 
+混乱的多人捉迷藏游戏。以幽灵的身份附身看似无害的物体，或者在午夜钟声敲响前以猎人身份追捕它们！
 
-## Server Ports
+## 服务器端口
 
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game      | 7777    |
-| Query     | 27015   |
-| Beacon    | 7787    |
+|游戏 |7777 |
+|查询 |27015 |
+|信标 |7787 |

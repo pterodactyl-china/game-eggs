@@ -1,28 +1,28 @@
-# Urban Terror
+# 城市恐怖
 
-## From their [Website](https://www.urbanterror.info/downloads/)
+## 来自他们的 [Website](https://www.urbanterror.info/downloads/)
 
-Urban Terror™ is a free multiplayer first person shooter developed by FrozenSand, that will run on any Quake III Arena compatible engine. It is available for Windows, Linux and Macintosh.
+《Urban Terror™》是一款由FrozenSand开发的免费多人第一人称射击游戏，可在任何兼容《雷神之锤III 竞技场》的引擎上运行。它适用于 Windows、Linux 和 Macintosh。
 
-Urban Terror can be described as a Hollywood tactical shooter; somewhat realism based, but the motto is "fun over realism". This results in a very unique, enjoyable and addictive game.
+《都市恐怖》可以被描述为一款好莱坞战术射击游戏;在某种程度上偏向现实主义，但座右铭是“乐趣胜过现实”。这造就了一款非常独特、有趣且令人上瘾的游戏。
 
-## Installation/System Requirements
-|  | Bare Minimum | Recommended |
+## 安装/系统要求
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Almost any proccessor will work | - |
-| RAM | 256 MiB | 512 MiB |
-| SWAP| 512 MiB | 512 MiB (Swap not needed if RAM is 1024MiB)|
-| Storage | 1500 MiB | 2000 MiB |
-| Network | Any reasonable speed |- |
-| Game Ownership | Not needed | The game is free, and server doesn't need the game to work. |   
+|处理器 |几乎任何程序都能工作 |- |
+|RAM |256 MiB |512 MiB |
+|交换|512 MiB |512 MiB（如果内存为 1024MiB，无需交换）|
+|存储 |1500 MiB |2000 MiB |
+|网络 |任何合理的速度 |- |
+|游戏所有权 |不需要 |游戏是免费的，服务器不需要游戏才能运行。|
 
-## Server Ports
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27960   |
+|游戏 |27960 |
 
 
-## Game Infos
-Gamemodes: 0 = Free For All, 1 = Last Man Standing, 3 = Team DeathMatch, 4 = Team Survivor, 5 = Follow The Leader, 6 = Capture And Hold, 7 = Capture The Flag, 8 = Bomb Mode, 9 = Jump, 10 = Freeze Tag, 11 = Gun Game
-You can edit the Server.cfg in /home/container/q3ut4/server.cfg as you wish after creating the server. 
+## 游戏信息
+游戏模式：0 = 自由混战，1 = 最后生存者，3 = 团队死斗，4 = 团队幸存者，5 = 跟随领袖，6 = 夺旗并据点，7 = 夺旗，8 = 炸弹模式，9 = 跳跃，10 = 冻结捉人，11 = 枪战
+创建服务器后，你可以按意修改 /home/container/q3ut4/server.cfg 中的 Server.cfg。

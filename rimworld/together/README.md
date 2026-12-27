@@ -1,16 +1,16 @@
 # Rimworld Together
 
-## From their [site](https://rimworld-together.fandom.com/wiki/Rimworld_Together_Wiki)
+## 来自他们的 [site](https://rimworld-together.fandom.com/wiki/Rimworld_Together_Wiki)
 
-## From their [Github](https://github.com/Byte-Nova/Rimworld-Together)
+## 来自他们的 [Github](https://github.com/Byte-Nova/Rimworld-Together)
 
-A community driven multiplayer mod, for Rimworld.
+一个由社区驱动的多人游戏模组，适用于《边缘世界》。
 
 [Rimworld Together](https://steamcommunity.com/sharedfiles/filedetails/?id=3005289691)
 
-## Server Ports
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 25555   |
+|游戏 |25555 |
 

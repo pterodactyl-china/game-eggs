@@ -1,41 +1,41 @@
 # Puck
-### Game Description
+### 游戏简介
 
-Hop on your skates and jump into a physics based hockey game. No rules, no timeouts, just get the puck in the goal. May the best team win!
+跳上你的冰鞋，跳进一款基于物理的冰球游戏。没有规则，没有暂停，只要把冰球送进球门。愿最强的队伍获胜！
 
-### Usefull links
+### 有用链接
 
-- Steam: https://steamcommunity.com/app/2994020
+- Steam：https://steamcommunity.com/app/2994020
 
-### Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   Red-Banana-Official  | https://github.com/Red-Banana-Official | / |
-|   Rai68   | https://github.com/rai68 | https://ko-fi.com/rai68 |
+| Red-Banana-官方 |https://github.com/Red-Banana-Official |/ |
+|Rai68 |https://github.com/rai68 |https://ko-fi.com/rai68 |
 
-### Server Ports
+### 服务器端口
 
-By default Puck requires 2 ports.
+默认情况下，Puck需要两个端口。
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-|Game    |     7777     |
-|Query   |     7778     |
+|游戏 |    7777 |
+|查询 |    7778 |
 
 
-## Configuration
+## 配置
 
-### **Where is the Server Configuration Stored?**
-The Puck dedicated server configuration is stored in `server_configuration.json`.
+### **服务器配置存储在哪里？**
+Puck专用服务器配置存储在`server_configuration.json`中。
 
-Instead of manually editing this file, **you can set most key values directly in the Pterodactyl Panel** using environment variables.
+与其手动编辑此文件，**你可以直接在 Pterodactyl 面板中使用环境变量**设置大部分关键值。
 
-Name, game phases, mods and admin lists must be edited manually.
+名称、游戏阶段、模组和管理员列表必须手动编辑。
 
 ---
 
-### **Default Configuration File (`server_configuration.json`)**
-On first startup, the server will generate the following structure:
+### **默认配置文件(`server_configuration.json`)**
+首次启动时，服务器将生成以下结构：
 
 ```json
 {
@@ -78,10 +78,10 @@ On first startup, the server will generate the following structure:
 }
 ```
 
-### Installation/System Requirements
+### 安装/系统要求
 
-|           | Recommended  | Extra info  |
+|          |推荐 |额外信息 |
 |-----------|--------------|-------------|
-| Processor | Recent x86/64 (AMD/Intel) processor. | You need min 1 Core for the Server. |
-| RAM       |  512 MB     |
-| Storage   |  1 GB  | 
+|处理器 |近期的x86/64（AMD/Intel）处理器。|服务器至少需要 1 个核心。|
+|内存 |512 MB |
+|存储 | 1 GB |

@@ -1,18 +1,18 @@
-# Mindustry
+# Mindustry（工业工业）
 
-## About the game
+## 关于这款游戏
 
-Mindustry is a hybrid tower-defense sandbox factory game. Create elaborate supply chains of conveyor belts to feed ammo into your turrets, produce materials to use for building, and defend your structures from waves of enemies. Features include a map editor, 24 built-in maps, cross-platform multiplayer and large-scale PvP unit battles.
+Mindustry是一款混合塔防沙盒工厂游戏。打造复杂的输送带供应链，将弹药输送到炮塔，生产用于建造的材料，并防御敌人的波次袭击。功能包括地图编辑器、24张内置地图、跨平台多人模式以及大规模PvP单位战斗。
 
-You can get it from [Steam](https://store.steampowered.com/app/1127400)
+你可以从 [Steam](https://store.steampowered.com/app/1127400) 获得
 
-## Server Port
+## 服务器端口
 
-Mindustry requires a single port
+Mindustry需要单一端口
 
-| Port    | Default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 6567    |
+|游戏 |6567 |
 
-## Note
-You can't use hostname/alias to connect your mindustry server. IPv4 must be used to connect.
+## 注意
+你不能用主机名/别名连接你的 mindustry 服务器。必须使用 IPv4 才能连接。

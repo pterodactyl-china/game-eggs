@@ -1,23 +1,23 @@
-# Windrose
-Embark on a PvE survival adventure in the Age of Piracy. Fight on land and sea, solo or with friends. Build, craft and explore vast open world filled with dark secrets. Master soulslite combat and take on challenging bosses, command your ship and plunder unspoken treasures!
+# 温德罗斯
+在海盗时代开启一场PvE生存冒险。陆地和海上战斗，无论是单人还是与朋友一起。建造、制作并探索充满黑暗秘密的广阔开放世界。精通魂光战斗，挑战强敌，指挥你的飞船，掠夺无声的宝藏！
 
-## Warning
-- If running in a VM, set the CPU type to host/passthrough (or equivalent) to expose full CPU features and avoid crashes such as:
-Unhandled illegal instruction at address 000000014147C7F8 (thread 0154), starting debugger...
+## 警告
+- 如果在虚拟机中运行，请将 CPU 类型设置为 host/passthrough（或等效），以暴露完整的 CPU 功能，避免以下崩溃：
+地址 000000014147C7F8（线程 0154）处的未处理非法指令，正在启动调试器......
 
-## Server Requirements
-| Players | RAM  | Storage |
+## 服务器要求
+|球员 |RAM |存储 |
 |---------|------|---------|
-| 2       | 8GB  | 32GB SSD   |
-| 4       | 12GB | 32GB SSD   |
-| 10      | 16GB | 32GB  SSD  |
+|2 |8GB |32GB SSD |
+|4 |12GB |32GB SSD |
+|10 |16GB |32GB SSD |
 
-# Connecting to the server
-Players can connect by:
-- Using the Direct Connect feature, allowing you to connect to the server using your servers allocated ip:port
-- Using the Invite Code set by the Invite Code variable (and password if set) the Invite Code does not work when Direct Connect is enabled.
-- The Invite Code can be found in /home/container/R5/ServerDescription.json and changed in your Invite Code variable.
+# 连接到服务器
+玩家可以通过以下方式进行连接：
+- 使用直接连接功能，允许您使用服务器分配的 ip：port 连接到服务器
+- 使用由邀请代码变量设置的邀请代码（以及如果设置了密码），在启用 Direct Connect 时，邀请代码无法使用。
+- 邀请代码可在 /home/container/R5/ServerDescription.json 中找到，并在您的邀请代码变量中进行更改。
 
-## Server Ports
-- With the Invite Code, ports are dynamically assigned via NAT punch-through. Ensure your router supports UPnP. Disable proxy/VPN temporarily if connections fail.
-- With Direct Connect it will use your servers allocated Game Port instead.
+## 服务器端口
+- 通过邀请码，端口通过 NAT 穿透功能动态分配。确保你的路由器支持 UPnP。如果连接失败，请暂时禁用代理/VPN。
+- 直接连接时，它会使用你服务器分配的游戏端口。

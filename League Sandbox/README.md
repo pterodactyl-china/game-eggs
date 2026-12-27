@@ -1,25 +1,25 @@
-# League Sandbox
+# 联盟沙盒
 
-## From their [Github](https://github.com/LeagueSandbox/GameServer)
+## 来自他们的 [Github](https://github.com/LeagueSandbox/GameServer)
 
 [![Build status](https://ci.appveyor.com/api/projects/status/7olahkndcs3r295p/branch/indev?svg=true)](https://ci.appveyor.com/project/MythicManiac/gameserver/branch/indev)
 [![Build Status](https://travis-ci.org/LeagueSandbox/GameServer.svg?branch=indev)](https://travis-ci.org/LeagueSandbox/GameServer)
 
-Project website along with more specifications can be found from: <https://leaguesandbox.github.io/>
+项目网站及更多规格可在 <https://leaguesandbox.github.io/> 找到
 
-Project chat on Discord: <https://discord.gg/Bz3znAM>
+Discord上的项目聊天：<https://discord.gg/Bz3znAM>
 
-## Install notes
+## 安装说明
 
-Post install you are required to set
+安装后您需要设置
 
-- `/home/container/Settings/GameInfo.json` `CONTENT_PATH` to just `Content`
-- `/home/container/Settings/GameServerSettings.json` `autoStartClient` to `false`
+- `/home/container/Settings/GameInfo.json` `CONTENT_PATH` 仅仅 `Content`
+- `/home/container/Settings/GameServerSettings.json` `autoStartClient` 到 `false`
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| Game | 5119    |
+|游戏 |5119 |

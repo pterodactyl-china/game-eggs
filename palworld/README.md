@@ -1,9 +1,9 @@
 # Palworld
 
-### Steam Description
-Fight, farm, build and work alongside mysterious creatures called "Pals" in this completely new multiplayer, open world survival and crafting game!
+### Steam 描述
+在这款全新的多人开放世界生存与制作游戏中，与名为“伙伴”的神秘生物战斗、刷怪、建造并携手合作！
 
-### Authors / Contributors
+### 作者 / 贡献者
 <table>
     <tr>
         <td align="center">
@@ -59,77 +59,77 @@ Fight, farm, build and work alongside mysterious creatures called "Pals" in this
     </tr>
 </table>
 
-## Known Issues / FAQ
+## 已知问题 / 常见问题
 
-1) How do I move my existing co-op world to the dedicated server?<br>
--> Co-op and dedicated servers use different player IDs, so copying the save over resets your character. Use the free [Palworld Save Converter](https://physgun.com/tools/palworld-save-converter/) by [Physgun](https://physgun.com/) - it runs entirely in your browser (nothing uploaded, works with 1.0 saves) and keeps your character, pals, guild, and bases intact.
+1) 我该如何将现有的合作世界迁移到专用服务器？<br>
+-> 合作模式和专用服务器使用不同的玩家ID，所以复制存档会重置你的角色。用 [Physgun](https://physgun.com/) 的免费 [Palworld Save Converter](https://physgun.com/tools/palworld-save-converter/) ——它完全在浏览器里运行（不上传任何文件，支持1.0存档），能完整保留你的角色、伙伴、公会和基地。
 
-2) The server won't show up in the Community-Server tab.<br>
--> This is a known problem and the devs will hopefully fix that asap. Best choice is to connect by IP and Password.
+2) 服务器不会显示在“社区服务器”选项卡中。<br>
+-> 这是一个已知问题，希望开发者能尽快修复。最好的选择是通过IP和密码连接。
 
-3) The server has a memory leak.<br>
--> This is also an issue that they are aware of.<br>
--> The `bEnableInvaderEnemy` option seems to have a huge impact on the current RAM usage. Disabling it might be choice.<br>
--> Tip: Schedule a server restart every 6h. You might adjust the value according to your system!<br>
+3) 服务器存在内存泄漏。<br>
+-> 这也是他们所知道的问题。<br>
+-> `bEnableInvaderEnemy` 选项似乎对当前 RAM 使用量有巨大影响。禁用它可能是 choice.<br>
+->提示：每6小时安排一次服务器重启。你可以根据你的系统调整这个数值！<br>
 
-4) The server does not show up in the steam server list.<br>
--> This is currently and might never be supported.
+4) 服务器未显示在 Steam 服务器列表中。<br>
+-> 目前且可能永远不会支持。
 
-5) The config file gets deleted / reset on server restart.<br>
--> Before editing the config file always make sure to fully stop the server first. Otherwise all changes wont be saved.
-## Recommended server settings
+5) 服务器重启时配置文件会被删除/重置。<br>
+-> 编辑配置文件前务必先完全停止服务器。否则所有更改都不会被保存。
+## 推荐服务器设置
 
 ### RAM
 
-Due to at least one memory leak the server requires about 16-32GB RAM.<br>
-Referring to the [official documentation](https://tech.palworldgame.com/dedicated-server-guide) you can start the server with 8GB but you will run out of memory very quickly.<br>
-The minimum should be 16GB but 32GB are fairly recommended for now.<br>
+由于至少一次内存泄漏，服务器需要大约 16-32GB 内存。<br>
+说到[official documentation](https://tech.palworldgame.com/dedicated-server-guide)，你可以用8GB启动服务器，但内存很快就会耗尽。<br>
+最低应该是 16GB，但目前比较推荐 32GB。<br>
 
 ### CPU
 
-Intel / AMD processor with at least 4 cores.
+Intel / AMD 处理器，至少有 4 核。
 
-### Storage
+### 存储
 
-As of January 19th 2024 the server requires about 5GB of storage capacity. This might extend with further content/updates.
+截至2024年1月19日，服务器需要大约5GB的存储容量。这可能会随着更多内容或更新而延续。
 
-## Server Ports
+## 服务器端口
 
-| Port            | Default |
+|端口 |默认 |
 | --------------- | ------- |
-| Game            | 8211    |
-| RCON (optional) | 25575   |
+|游戏 |8211 |
+|RCON（可选）|25575 |
 
-The RCON port does not need to be allocated.
+RCON 端口无需分配。
 
-### Updating
+### 更新
 
-1. Update your egg
-2. Update the startup of all already made servers to the one that now comes with the egg
-3. Then hit reinstall because the parser application has to be downloaded
-4. Because the Palworld devs forgot with the v0.1.5.0 to add the new `bShowPlayerList` key to the config you will need to add it yourself. This maybe fixt in the future. Its default value is False
+1. 更新你的预设
+2. 将所有已创建服务器的启动更新到现在随预设附带的服务器
+3. 然后点击重新安装，因为解析器应用需要下载
+4. 因为 Palworld 的开发者在 v0.1.5.0 时忘了在配置里添加新的 `bShowPlayerList` 密钥，所以你需要自己添加它。也许以后会修复这个问题。其默认值为 False
 
-Example of the end of the config: `bUseAuth=True,bShowPlayerList=False,BanListURL="https://api.palworldgame.com/api/banlist.txt")`
+配置结束示例：`bUseAuth=True,bShowPlayerList=False,BanListURL="https://api.palworldgame.com/api/banlist.txt")`
 
-### Variable Parsing
+### 变量解析
 
-The parser application that is currently being shipped is capable of editing all variables that are present in the Palworld configuration file as of February 1, 2024.
+目前发布的解析器应用能够编辑截至 2024 年 2 月 1 日 Palworld 配置文件中存在的所有变量。
 
-However, only the most basic and necessary variables are present in the egg.
-Those who need more variables will have to add them themselves.
+然而，预设中只存在最基本且必要的变量。
+需要更多变量的玩家则需要自己添加。
 
-See a list of what key matches with what variable [Here](https://github.com/QuintenQVD0/Palword-server-config-parser?tab=readme-ov-file#key-with-variables)
+查看与哪个变量 [Here](https://github.com/QuintenQVD0/Palword-server-config-parser?tab=readme-ov-file#key-with-variables) 匹配的键列表
 
-**Variables that do not exist will automatically be skipped parsing so you do not have to worry about it emptying your config file**
+**不存在的变量会自动跳过解析，因此您无需担心它会清空配置文件**
 
-### Proton
+### 质子
 
-There is a special egg that uses proton instad of the native linux version what shipes with `winmm.dll` and `RE-UE4SS` so for they who want to run mods then that is possible.
+有一个特殊的预设，使用原生linux版本的Proton，附带`winmm.dll`和`RE-UE4SS`，所以对于想运行模组的人来说是可行的。
 
-Keep in mind this eggs console output is broken (thanks proton / wine) so you will only see the parser output. The RCON console does still work.
+请记住，这个预设控制台输出坏了（多亏了 Proton / WINE），所以你只能看到解析器的输出。RCON 控制台依然能用。
 
 
-### Config
+### 配置
 
-The config is found at the following path: `Pal/Saved/Config/LinuxServer/PalWorldSettings.ini` or if you are running the proton egg `Pal/Saved/Config/WindowsServer/PalWorldSettings.ini`
+配置位于以下路径：`Pal/Saved/Config/LinuxServer/PalWorldSettings.ini`，或者如果您运行的是Proton 预设，则为`Pal/Saved/Config/WindowsServer/PalWorldSettings.ini`
 

@@ -1,14 +1,14 @@
-# Team Fortress 2 Classic
+# 军团要塞2经典版
 
-## From their [Website](https://tf2classic.com)
+## 来自他们的 [Website](https://tf2classic.com)
 
-Team Fortress 2 Classic is a re-imagining of the 2008-2009 era of the original Team Fortress 2, of which is what we consider the "Classic Era", featuring old features that were scrapped and worked upon, or new content such as new weapons and gamemodes.
+《军团要塞2经典版》是对原版《军团要塞2》2008-2009年时期的重新构想，我们称之为“经典时代”，既保留了被废弃又改进的旧功能，或新增了新武器和游戏模式等内容。
 
-## Server Ports
+## 服务器端口
 
-TF2C servers require 1 port to be open, the SourceTV port can also be opened for spectators.
+TF2C服务器需要开启一个端口，SourceTV端口也可以为观众开放。
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
-| SourceTV  | 27020   |
+|游戏/rcon |27015 |
+|SourceTV |27020 |

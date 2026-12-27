@@ -1,22 +1,22 @@
 # [Archean](https://archean.space/) 
 
-Archean invites you to unleash your creativity alone or with friends in a creative sandbox mode. 
-Design and build vehicles, bases, rockets, space stations and much more using customizable modular blocks.Create unique configurations using components, program their behavior and explore an environment free of constraints.
-Test your builds, refine your designs and defy the laws of physics.
-Archean is a game in development focused on engineering and build.
+《Archean》邀请你在创意沙盒模式中独自或与朋友一起释放创造力。
+使用可定制的模块模块设计并建造车辆、基地、火箭、空间站等更多物品。使用组件创建独特的配置，编程其行为，并探索一个不受限制的环境。
+测试你的作品，完善你的设计，挑战物理定律。
+《Archean》是一款专注于工程和建造的开发游戏。
 
-## Installation/System Requirements
-|  | Bare Minimum | Recommended |
+## 安装/系统要求
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Any mid/high-end should work | -|
-| RAM | 2GB | 8 GB |
-| Storage | 700 MB | 2 GB |
-| Network | Depends on your patience :P |- |
+|处理器 |任何中高端设备都应该能用 |-|
+|RAM |2GB |8 GB |
+|存储 |700 MB |2 GB |
+|网络 |这取决于你的耐心:P|- |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 8881    |
+|游戏 |8881 |

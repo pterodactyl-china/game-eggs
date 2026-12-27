@@ -1,20 +1,20 @@
-# SCUM
-SCUM is the hardest and most realistic open world survival game, where every aspect of survival is done in important details. From inventory management, weapon maintenance, stamina management to the most detailed metabolism system ever created in a video game. Think you have what it takes? Deploy on the island and find out!
+# 渣滓
+SCUM 是最难度最高、最真实的开放世界生存游戏，生存的每一个细节都体现在关键细节上。从物品管理、武器维护、耐力管理，到电子游戏中最细致的新陈代谢系统。觉得你有这个本事吗？部署到岛上，亲自看看！
 
 
-## Server Requirements
+## 服务器要求
 
-Minimum RAM: 12-16 GiB
-Minimum Disk: 15GiB
+最低内存：12-16 GiB
+最小磁盘：15GiB
 
 
-## Server Ports
+## 服务器端口
 
-The server requires an allocation for primary port +2
-Users will connect to primary +2
+服务器需要为主端口 +2 分配
+用户将连接到主 +2
 
-| Port            | Default |
+|端口 |默认 |
 | --------------- | ------- |
-| Game            | 7777    |
-| Game +2         | 7779    |
-| Query           | 27015   |
+|游戏 |7777 |
+|游戏 +2 |7779 |
+|查询 |27015 |

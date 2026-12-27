@@ -1,23 +1,23 @@
-# Unturned
+# 未转身
 
-Steam Description
-You're one of the few not yet turned zombie. Keeping it that way will be a challenge.
+Steam 描述
+你是少数还没变成僵尸的人之一。要保持这种状态将是一项挑战。
 
-- Go in guns blazing and attract the attention of everything, living and dead.
-- Take a subtle approach sneaking around and making use of distractions.
-- Confront and learn to counter special abilities ranging from invisibility to fire breathing to lightning attacks.
+- 枪火猛烈冲进去，吸引所有生死之人的注意。
+- 采取一种低调的方式，偷偷摸摸地行动，利用各种分散注意力的手段。
+- 面对并学习如何应对从隐身、喷火到闪电攻击等各种特殊技能。
 
 ## GSLT
 
-You can manually create GSLTs while logged in with your Steam account here: https://steamcommunity.com/dev/managegameservers
+你可以在使用 Steam 账号登录时手动创建 GSLT，链接如下：https://steamcommunity.com/dev/managegameservers
 
-Use Unturned's app ID 304930, and a memo to remind you which server the token is for.
+使用Unturned的应用ID为304930，并附备忘录提醒你该令牌是针对哪个服务器的。
 
-## Server Ports
+## 服务器端口
 
-Unturned requires 2 ports to run properly.
+Unturn需要两个端口才能正常运行。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
-| Game +1 | 27016   |
+|游戏 |27015 |
+|游戏 +1 |27016 |

@@ -1,22 +1,22 @@
-# Necesse
+# 必要
 
-Build, quest, and conquer across an infinite procedurally generated world. Play alone or with friends as you establish a settlement and explore deep dungeons, fight monsters and bosses, mine rare ores, craft magical equipment, recruit specialists for your colony, and more!
+在无限的程序生成世界中建造、完成任务并征服世界。你可以单人或与朋友一起建立定居点，探索深邃的地下城，战斗怪物和Boss，开采稀有矿石，制作魔法装备，招募专家加入你的殖民地，等等！
 
-## Server Configuration
+## 服务器配置
 
-Steam page: [link](https://store.steampowered.com/app/1169040/Necesse/)
-Official Wiki: [link](https://necessewiki.com)
-Server Wiki Page: [link](https://necessewiki.com/Multiplayer) (Linux specifics can be [found here](https://necessewiki.com/Multiplayer-Linux))
+Steam页面：[link](https://store.steampowered.com/app/1169040/Necesse/)
+官方维基：[link](https://necessewiki.com)
+服务器维基页面：[link](https://necessewiki.com/Multiplayer)（Linux 具体文件可为 [found here](https://necessewiki.com/Multiplayer-Linux)）
 
-### Server Ports
+### 服务器端口
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game      | 14159   |
+|游戏 |14159 |
 
-### Configuration files
+### 配置文件
 
-|   File    |   Path  |
+|  文件 |  路径 |
 |-----------|---------|
-| server.cfg | /home/container/cfg/server.cfg |
-| worldSettings.cfg | /home/container/saves/worlds/SAVE_NAME.zip/worldSettings.cfg |
+|server.cfg |/home/container/cfg/server.cfg |
+|worldSettings.cfg |/home/container/saves/worlds/SAVE_NAME.zip/worldSettings.cfg |

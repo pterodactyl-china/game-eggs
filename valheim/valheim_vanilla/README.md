@@ -1,12 +1,12 @@
-# Valheim
+# 瓦尔海姆
 
-A brutal exploration and survival game for 1-10 players, set in a procedurally-generated purgatory inspired by viking culture. Battle, build, and conquer your way to a saga worthy of Odin’s patronage!
+一款残酷的探索与生存游戏，适合1至10名玩家，背景设定在一个受维京文化启发的程序生成炼狱中。战斗、建造、征服，踏上配得上奥丁庇佑的传奇！
 
 <https://store.steampowered.com/app/892970/Valheim/>
 
-## Server Ports
+## 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 2456    |
-| Query | 2457    |
+|游戏 |2456 |
+|查询 |2457 |

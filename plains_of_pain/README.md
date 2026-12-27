@@ -1,21 +1,21 @@
-# Plains of Pain
-Survive a brutal open world alone or with friends. Explore a procedural wasteland scorched by chaos. Build and defend your base, trade for what you need, complete deadly quests, and fight to claim faction outposts before someone else does.
+# 痛苦平原
+独自或与朋友一起在残酷的开放世界中生存。探索一片被混乱灼烧的程序化荒原。建造并防守你的基地，交易你需要的东西，完成致命任务，争夺派系前哨站，抢在别人抢先。
 
 
-## Server Ports
-| Port    | default       |
+## 服务器端口
+|端口 |默认 |
 |---------|---------------|
-| Game    | 7777          |
-| Query Port |  27016 |
+|游戏 |7777 |
+|查询端口 | 27016 |
 
 
-## System Requirements
-The following resources are recommended by the developer
+## 系统要求
+以下资源由开发者推荐
 
-### Performance Recommendation Overview
-| Players | RAM    | CPUs    |
+### 性能建议概述
+|球员 |RAM |CPU |
 |---------|--------|---------|
-| 10      | 4 GB   | 2       |
-| 50      | 8 GB   | 4-6     |
-| 100     | 16 GB  | 8-12    |
-| 200     | 32 GB  | 16      |
+|10 |4 GB |2 |
+|50 |8 GB |4-6 |
+|100 |16 GB |8-12 |
+|200 |32 GB |16 |

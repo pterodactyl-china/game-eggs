@@ -1,9 +1,9 @@
-## Glowstone
-Glowstone is an open-source replacement for CraftBukkit, Spigot, and Paper.
+## 辉石
+Glowstone 是 CraftBukkit、Spigot 和 Paper 的开源替代品。
 
-## Ports
-Similar to CraftBukkit and it's derivatives, it only requires a single port. Other plugins may require more ports.
+## 移植版本
+与 CraftBukkit 及其衍生版本类似，它只需要一个端口。其他插件可能需要更多端口。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

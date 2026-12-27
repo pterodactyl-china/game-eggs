@@ -2,4 +2,4 @@
  
 [PocketMine MP](https://github.com/pmmp/PocketMine-MP)   
 
-A server software for Minecraft: Bedrock Edition in PHP  
+一款用于 Minecraft 的服务器软件：Bedrock 版 PHP 版本

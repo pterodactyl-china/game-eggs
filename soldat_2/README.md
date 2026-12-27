@@ -2,14 +2,14 @@
 
 ## [Website](https://soldat2.com)
 
-Soldat 2 is a 2D deathmatch shooter with real guns, ragdoll violence and physics-based movement. Based on classic Soldat with team game modes, ranked multiplayer, bots and built-in customization and level editing. Made by MM - creator of the original.
+《Soldat 2》是一款2D死亡竞赛射击游戏，拥有真实枪械、布娃娃般的暴力和基于物理的移动。基于经典的《Soldat》，包含团队模式、排位多人模式、机器人以及内置自定义和关卡编辑功能。由原作的创作者MM制作。
 
-## Server Ports
-You can use any available ports, see the examples below:
+## 服务器端口
+您可以使用任何可用的端口，请参见下面的示例：
 
-| Port                            | Default |
+|端口 |默认 |
 | --------------------------------| ------- |
-| Server Port                     | 23000   |
-| WebSockets Port (optional)      | 23001   |
-| WebSocket RCON Port (optional)  | 23002   |
-| RCON (optional)                 | 23003   |
+|服务器端口 |23000 |
+|WebSockets 端口（可选）|23001 |
+|WebSocket RCON 端口（可选）|23002 |
+|RCON（可选）|23003 |

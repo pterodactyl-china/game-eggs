@@ -1,18 +1,18 @@
-# Banana Shooter
+# 香蕉射手
 
 ## [Steam Page](https://store.steampowered.com/app/1949740/Banana_Shooter/)
 
-Banana Shooter is a fast-paced, meme-filled FPS where you battle online or with friends. Collect bananas, play classic and chaotic game modes, and enjoy hilarious shooter action.
+《Banana Shooter》是一款节奏明快、充满梗的FPS，你可以在线或与朋友对战。收集香蕉，体验经典与混乱的游戏模式，享受爆笑的射击动作。
 
-## Requirements
+## 要求
 
-- You must have a Steam account that owns Banana Shooter to run the server.
+- 你必须拥有拥有 Banana Shooter 的 Steam 账号才能运行服务器。
 
-## Server Port
+## 服务器端口
 
-Banana Shooter requires one port.  
-You can use any available port.
+Banana Shooter 需要一个接口。
+你可以使用任何可用的端口。
 
-| Port        | Default (example) |
+|端口 |默认（示例）|
 | ----------- | ----------------- |
-| Server Port | 27015             |
+|服务器端口 |27015 |

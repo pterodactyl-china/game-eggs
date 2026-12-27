@@ -1,15 +1,15 @@
 # Terraria
 
-## Minimum RAM warning
+## 最低内存警告
 
-You may want to assign a minimum of 768 mb of RAM to a server as it will use around 650 mb to generate the world on the first start.
+你可能需要给服务器分配至少768 MB的内存，因为它第一次启动时生成世界大约会占用650 MB。
 
-## Required Server Ports
+## 必需服务器端口
 
-tModloader, like Terraria, only requires a single port to run. The default is 7777
+tModloader 和 Terraria 一样，只需要一个端口就能运行。默认值为 7777
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
+|游戏 |7777 |
 
-### Plugins may require ports to be added to the server
+### 插件可能需要向服务器添加端口

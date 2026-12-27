@@ -1,58 +1,58 @@
-﻿# The Front
+﻿# 前线
 
-## Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+## 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 |:-------------:|:-------------:|:-------------:|
-|   gOOvER   | https://github.com/gOOvER | [Donate](https://www.paypal.com/donate/?hosted_button_id=83JB2X6H7DHXJ) |
+|  gOOvER |https://github.com/gOOvER |[Donate](https://www.paypal.com/donate/?hosted_button_id=83JB2X6H7DHXJ) |
 
-## Special Thanks
-Special thanks to [KRServers](https://krservers.de/) for spending me the Key
+## 特别感谢
+特别感谢 [KRServers](https://krservers.de/) 花了钥匙给我
 
-## The Front
-The Front is a survival open-world crafting shooter. You play the role of a resistance fighter sent back in time to stop the rise of a tyrannical empire.
+## 前线
+《The Front》是一款生存开放世界制作射击游戏。你扮演一名被送回过去阻止暴政帝国崛起的抵抗战士。
 
-Steam: https://store.steampowered.com/app/2285150/The_Front/
+Steam：https://store.steampowered.com/app/2285150/The_Front/
 
-## Server Ports
-The Server needs 4 Ports. You can choose every Port you want
+## 服务器端口
+服务器需要4个端口。您可以选择所有想要的端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 27015    |
-| Beacon | 27016    |
-| Query | 27017 |
-| ShutDownService | 27018 |
+|游戏 |27015 |
+|Beacon |27016 |
+|查询 |27017 |
+|ShutDownService |27018 |
 
-## Updating the Server
-Until the devs fix their linux server, you must reinstall the server on every update. Autoupdate is disabled and should NOT activated, because it can break your installation. 
+## 更新服务器
+在开发者修复他们的 linux 服务器之前，你每次更新都必须重新安装服务器。自动更新已被禁用，不应启用，因为它可能会破坏你的安装。
 
-## Hardware
-You need a min of 10GB for the Server.
+## 硬件
+服务器至少需要10GB内存。
 
-## Special Note
-> [!WARNING]
-> DO NOT ADD STARTUP FLAGS AFTER THE SERVER PASSWORD FLAG, else you are not longer able to login into your server. The Passwort Flag MUST be everytime the LAST flag
+## 特别说明
+> [!警告]
+> 请勿在服务器密码标志之后添加启动标志，否则您将无法登录您的服务器。Passwort旗必须是每一次的最后一面旗
 
 
-## Server Tags
-You can use Server Tags with this Egg. But max is 5
+## 服务器标签
+你可以在这个预设中使用服务器标签。但最多是5
 
-To be used in the variable as follows: `0,1,2,3,4`
+在变量中按以下方式使用：`0,1,2,3,4`
 
-Available Server Tags
+可用服务器标签
 
 0 = PVP
 1 = PVE
-2 = EXP Multiplikator
-3 = GatheringRate
+2 = 经验乘数器
+3 = 采集率
 4 = KeepInventory
-5 = 45d wipe
-6 = 15d wipe
-7 = 30d wipe
-8 = 60d wipe
+5 = 45d 擦除
+6 = 15d 擦拭
+7 = 30 D 擦拭
+8 = 60 日擦除
 
-## Troubleshooting
+## 故障排除
 
-- I get the error "**Server Connection has expired!**"
-    - Allocate and open all ports in your Firewall.
+- 我收到错误：“**服务器连接已过期！**”
+    - 分配并打开防火墙中的所有端口。
 

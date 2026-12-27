@@ -1,51 +1,51 @@
-# Core Keeper
+# 核心守护者
 
-## Game Info
+## 游戏信息
 
-[Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/) is a sandbox survival game.
+[Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/)是一款沙盒生存游戏。
 
-Explore an endless cavern of creatures, relics and resources in a mining sandbox adventure for 1-8 players. Mine, build, fight, craft and farm to unravel the mystery of the ancient Core.
+在适合1-8人玩家的采矿沙盒冒险中，探索无尽的生物、遗物和资源洞穴。开采、建造、战斗、制作和耕种，以解开古老核心的谜团。
 
-## Dedicated Server
+## 专用服务器
 
 [Steam DB](https://steamdb.info/app/1963720/info/)
 
-## Parameters
+## 参数
 
-| <img width="120">Parameter    | <img width="300">Default | Description |
+|<img width="120">参数 |<img width="300">默认 |描述 |
 |----------------------|--------------------------|---------------------------------------------------|
-| World Index    | 0 | Which world index to use. Default: 0. |
-| World Name | Core Keeper Server | The name to use for the server. Defaul: Core Keeper Server. |
-| World Seed | 0 | The seed to use for a new world. Set to 0 to generate random seed. Default: 0. |
-| Game ID |  | Game ID to use for the server. Needs to be at least 28 characters and alphanumeric, excluding Y,y,x,0,O. Empty or not valid means a new ID will be generated at start. Default: EMPTY. |
-| Max Players | 100 | Maximum number of players that will be allowed to connect to server. Maximum is 100. Default: 100, |
-| World Mode | 0 | Whether to use normal (0) or hard (1) mode for world. Default: 0. |
-| Auto Update | 1 | Enable automatic updates on boot: Default: true |
+|世界指数 |0 |使用哪个世界索引。默认值：0. |
+|世界名称 |核心 Keeper 服务器 |服务器所使用的名称。Defaul：核心守护者服务器。|
+|世界种子 |0 |为新世界所用的种子。设置为 0 以生成随机种子。默认值：0. |
+|游戏ID | |用于服务器的游戏ID。需要至少 28 个字符，且为字母数字，不包括 Y、Y、X、0、O 。空或无效表示将在开始时生成一个新的 ID。默认值：EMPTY。|
+|满分球员 |100 |允许连接到服务器的最大玩家人数。最高限额为100。默认值：100，|
+|世界模式 |0 |世界模式是使用普通（0）还是困难（1）模式。默认值：0. |
+|自动更新 |1 |启用启动时的自动更新：默认：true |
 
-## Game Ports
+## 游戏移植
 
-| Port | Default | Protocol | Description |
+|端口 |默认 |协议 |描述 |
 |---------|---------|----------|---------------------------------------------|
-| Server | 27015 | UDP | |
-| Query | 27016 | UDP | Automaticaly bind by the game server (Game port + 1) |
+|服务器 |27015 |UDP | |
+|查询 |27016 |UDP |游戏服务器自动绑定（游戏端口 + 1）|
 
-Example:\
-Server Port = 4711\
-Make sure you open UDP ports 4711-4712 in your firewall and bind the allocations to the Core Keeper Server.
+示例：\
+服务器端口 = 4711\
+确保在防火墙中打开 UDP 端口 4711-4712，并将分配绑定到 Core Keeper 服务器。
 
-## Requirements of RAM and storage
+## 内存和存储需求
 
-| Req | Minimum | Recommend |
+|需求 |最低 |推荐 |
 |---------|---------|---------|
-| RAM | 1.0GB | 1.5GB |
-| Storage | 1.0GB | 1.5GB |
+|RAM |1.0GB |1.5GB |
+|存储 |1.0GB |1.5GB |
 
-## Important directories
+## 重要目录
 
-| Directory | Description |
+|目录 |描述 |
 |---------|---------|
-| World Saves | /home/container/.config/unity3d/Pugstorm/Core Keeper/DedicatedServer/worlds |
-| Server Settings | /home/container/.config/unity3d/Pugstorm/Core Keeper/DedicatedServer |
+|世界存档 |/home/container/.config/unity3d/Pugstorm/Core Keeper/DedicatedServer/worlds |
+|服务器设置 |/home/container/.config/unity3d/Pugstorm/Core Keeper/DedicatedServer |
 
 
 

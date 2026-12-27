@@ -1,10 +1,10 @@
-# Velocity Minecraft Proxy
-Velocity is a Minecraft server proxy with unparalleled server support, scalability, and flexibility.
+# Velocity Minecraft 代理
+Velocity 是一款拥有无与伦比的服务器支持、可扩展性和灵活性的 Minecraft 服务器代理。
 
-## Server Ports
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+## 服务器端口
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

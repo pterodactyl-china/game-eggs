@@ -1,13 +1,13 @@
-# alt:v
+# Alt：V
 
-## From the [alt:V](https://altv.mp) Site
+## 来自 [alt:V](https://altv.mp) 网站
 
-alt:V Multiplayer a third-party multiplayer modification for Grand Theft Auto: V.
+alt：V 多人模式，是《侠盗猎车手：V》的第三方多人模式修改版。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7788    |
+|游戏 |7788 |

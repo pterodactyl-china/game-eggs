@@ -1,18 +1,18 @@
-# Quake Live
+# 雷神之锤现场
 
-A first-person shooter video game by id Software. It is an updated version of Quake III Arena that was originally designed
-as a free-to-play game launched via a web browser plug-in. On September 17, 2014, the game was re-launched as a standalone
-title on Steam.
+id Software 出品的第一人称射击游戏。它是最初设计的《雷神之锤III竞技场》的升级版
+作为一款免费游戏，通过网页浏览器插件发布。2014年9月17日，该游戏作为独立游戏重新上线
+Steam上的标题。
 
-Quake Live was previously a free-to-play game, with subscription options offering additional arenas, game types and game
-server options. As of October 27, 2015, the game is no longer free and must be purchased, and the subscription options
-were dropped.
+《雷神之锤现场》此前是免费游玩游戏，订阅选项提供更多竞技场、游戏类型和游戏内容
+服务器选项。截至2015年10月27日，游戏不再免费，必须购买，订阅选项也已取消
+被抛弃了。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default   |
+|端口 |默认 |
 |---------|-----------|
-| Game    | 27960 UDP |
-| Stats   | 27960 TCP |
+|游戏 |27960 UDP |
+|统计数据 |27960 TCP |

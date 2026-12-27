@@ -1,12 +1,12 @@
 # VIAaaS
-VIAaaS is the Minecraft plugin ViaVersion made standalone as a proxy.
+VIAaaS 是 Minecraft 插件 ViaVersion 的独立代理版本。
 
-More information is available here: https://github.com/ViaVersion/VIAaaS
+更多信息请见：https://github.com/ViaVersion/VIAaaS
 
-## Server Ports
-The minecraft server requires a single port for access (default 25565), and one TCP port 25543, to be used for HTTPS and WebSocket connections.
+## 服务器端口
+Minecraft 服务器需要一个端口用于访问（默认端口为 25565），以及一个 TCP 端口 25543，用于 HTTPS 和 WebSocket 连接。
 
-| Port       | default |
+|端口 |默认 |
 |------------|---------|
-| Game       | 25565   |
-| WS & HTTPS | 25543   |
+|游戏 |25565 |
+|WS & HTTPS |25543 |

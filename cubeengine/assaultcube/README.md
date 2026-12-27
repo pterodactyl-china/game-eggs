@@ -1,30 +1,30 @@
 # AssaultCube
 [assault.cubers.net](https://assault.cubers.net/)
 
-AssaultCube is a FREE, multiplayer, first-person shooter game, based on the CUBE engine.
+AssaultCube 是一款基于 CUBE 引擎的免费多人第一人称射击游戏。
 
-Taking place in realistic environments, with fast, arcade gameplay, it's addictive and fun!
+游戏发生在逼真环境中，节奏快且街机式的玩法，令人上瘾且充满乐趣！
 
-With efficient bandwidth usage, it's low-latency and can even run over a 56 Kbps connection.
-It's tiny too, weighing in at a lightweight about 50 MB package available for Windows, Mac and Linux.
-On the correct settings, it can even run on old hardware (Pentium III and above).
+凭借高效的带宽使用，它低延迟，甚至可以在56 Kbps的连接上运行。
+它也很小，体积轻巧，约 50 MB 的包，适用于 Windows、Mac 和 Linux。
+在正确的设置下，它甚至可以在旧硬件（奔腾III及以上版本）上运行。
 
 ---
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server.
+运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 28763   |
-| Game +1 | 28764   |
+|游戏 |28763 |
+|游戏 +1 |28764 |
 
-The second port is only used for the server master list to be able to update the server info. (Description, player count, etc.)
+第二个端口仅用于服务器主列表，以便更新服务器信息。（描述、玩家数量等）
 
-**Must be Game +1!**
+**一定是游戏+1！**
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-28763 & 28764 is the default ports, but any port can be used.
+28763 和 28764 是默认端口，但可以使用任何端口。

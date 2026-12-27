@@ -2,29 +2,29 @@
 
 ## [Steam](https://store.steampowered.com/app/366220/Wurm_Unlimited/)
 
-## [Documentation](https://www.wurmpedia.com/index.php/Server_administration_(Wurm_Unlimited))
+## [Documentation](https://www.wurmpedia.com/index.php/Server_administration_(Wurm_Unlimited)）
 
-## Install notes
+## 安装说明
 
 <!--Make a note if the user needs to get any keys or other items to run/use the server-->
-On first install the backup command will error as nothing was created yet. This can safly be ignored
+第一次安装时，备份命令会出错，因为还没有创建任何文件。这一点可以被忽略
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | *Any AMD64 will work* | ** |
-| RAM | *2 GiB* | *4 GiB* |
-| Storage | *2 GiB* | *3 GiB* |
-| Network | *Anything will work* | ** |
-| Game Ownership | *not needed* | ** |
+|处理器 |*任何 AMD 64 都可以使用* |** |
+|RAM |*2 GiB* |*4 GiB* |
+|存储 |*2 GiB* |*3 GiB* |
+|网络 |*什么都行* |** |
+|游戏所有权 |*不需要* |** |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 3724 TCP   |
-| Query    | 27016-27030 UDP   |
+|游戏 |3724 TCP |
+|查询 |27016-27030 UDP |
 

@@ -1,16 +1,16 @@
-# Left 4 Dead
+# 《求生之路》
 
-## From their [Website](https://www.l4d.com/)
+## 来自他们的 [Website](https://www.l4d.com/)
 
-Set in the immediate aftermath of the zombie apocalypse, L4D's survival co-op mode lets you blast a path through the infected in four unique “movies,” guiding your survivors across the rooftops of an abandoned metropolis, through rural ghost towns and pitch-black forests in your quest to escape a devastated Ground Zero crawling with infected enemies. Each "movie" is comprised of five large maps, and can be played by one to four human players, with an emphasis on team-based strategy and objectives.
+游戏设定在僵尸末日刚结束后，《求生之路》的生存合作模式让你在四部独特的“电影”中穿越感染者，带领幸存者穿越废弃大都市的屋顶，穿越乡村鬼城和漆黑森林，逃离被感染敌人占满的废墟。每部“电影”由五张大型地图组成，玩家可由一到四名玩家游玩，重点在于团队策略和目标。
 
-### Server Ports
+### 服务器端口
 
-L4D servers require 1 port to be open. The port can be safely changed to any other.
+L4D 服务器需要开启一个端口。端口可以安全地更改为任何其他端口。
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
+|游戏/rcon |27015 |
 
-## Steam Download [SteamStore](https://store.steampowered.com/app/500/Left_4_Dead/)
+## Steam 下载 [SteamStore](https://store.steampowered.com/app/500/Left_4_Dead/)
 

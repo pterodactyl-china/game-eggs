@@ -1,20 +1,20 @@
 # Assetto Corsa
 
-Assetto Corsa is a sim racing video game developed by the Italian video game developer Kunos Simulazioni. It is designed with an emphasis on a realistic racing experience with support for extensive customization and moddability.
+《Assetto Corsa》是一款由意大利游戏开发商Kunos Simulazioni开发的模拟赛车电子游戏。游戏设计注重真实的赛车体验，支持广泛的自定义和可模组性。
 
-## Server Ports
+## 服务器端口
 
-Asseto Corsa requires two ports, game port is UDP and WEB HTTP port is TCP.
+Asseto Corsa 需要两个端口，游戏端口是 UDP，WEB HTTP 端口是 TCP。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 9600    |
-| HTTP        | 8081    |
+|游戏 |9600 |
+|HTTP |8081 |
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-9600 is the default port, but any port can be used.
+9600 是默认端口，但任何端口都可以使用。
 
-## Freeroam + AI
-This egg uses: [GitHub](https://github.com/compujuckel/AssettoServer) [Website](https://assettoserver.org/)
+## 自由漫游 + AI
+此预设使用：[GitHub](https://github.com/compujuckel/AssettoServer) [Website](https://assettoserver.org/)

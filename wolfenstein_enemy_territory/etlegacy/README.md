@@ -1,22 +1,22 @@
-# ET: Legacy
+# ET：遗产
 
-## The ET: Legacy Server
+## The ET：遗留服务器
 
-## from the developers
+## 来自开发者
 
-Wolfenstein: Enemy Territory is a free multiplayer first-person shooter. Set during World War II and heavily focused on team work, it was initially released in 2003 by Splash Damage and id Software. More than a decade after its release, after spending countless hours of escorting tanks and trucks, stealing gold and radar parts
-and transmitting confidential documents, it was time to dust off the game which consistently refused to go down.
+《德军总部：敌方领地》是一款免费的多人第一人称射击游戏。故事背景设定在二战期间，高度强调团队合作，最初于2003年由Splash Damage和id Software发行。在它发布十多年后，在无数小时护送坦克和卡车、偷取黄金和雷达零件之后
+同时传递机密文件，是时候重新激活这场始终拒绝进行的游戏了。
 
-Enemy Territory: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of GPLv3 license. The main goal of this project is to fix bugs, remove old dependencies and make it playable on all major operating systems while still remaining compatible with the ET 2.60b version and as many of its mods as possible. We do appreciate any contribution to the project such as patches, suggestions or comments.
+《敌方领地：传承》是一个基于《德军总部：敌方领地》代码的开源项目，该代码于2010年根据GPLv3许可条款发布。该项目的主要目标是修复漏洞、移除旧依赖，并使其在所有主流操作系统上都能运行，同时仍能兼容ET 2.60b版本及其尽可能多的模组。我们非常感谢对项目的任何贡献，比如补丁、建议或评论。
 
-Make sure to checkout their [Home Page](https://www.etlegacy.com/).
+一定要去看看他们的 [Home Page](https://www.etlegacy.com/)。
 
-## Server Ports
+## 服务器端口
 
-ET: Legacy requires a single port
+ET：旧版需要单一端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27960   |
+|游戏 |27960 |
 |---------|---------|
-| Server  | 27950   |
+|服务器 |27950 |

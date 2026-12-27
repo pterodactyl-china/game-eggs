@@ -1,17 +1,17 @@
 # DDNet
 
-Want to play the hardest cooperative 2D platformer ever? Want to finish no map ever? Want to be in pain for hours and cry, getting nothing in return? Come play DDNet with a large community of other sufferers!
+想玩史上最难的合作2D平台游戏吗？想永远不通关地图吗？想忍受疼痛数小时、哭泣，却得不到任何回报吗？来和一大群其他患者一起玩 DDNet！
 
-This game does not have a Anonymous Server Comp for the Server Files. To pull this you need to own the game on Steam and fill both the STEAM_USER and STEAM_PASS variables prior to installation as it packages the Server Executable into the base games files
+本游戏没有服务器文件的匿名服务器合成。要拉出这个，你需要先在 Steam 上拥有游戏，并在安装前填好 STEAM_USER 和 STEAM_PASS 变量，因为它会把服务器可执行文件打包进基础游戏文件里
 
-For all added edits, these are found under **ddnet/data/autoexec_server.cfg**
+所有新增编辑内容可在 **ddnet/data/autoexec_server.cfg** 下找到。
 
-## Server Port
-| Port    | default |
+## 服务器端口
+|端口 |默认 |
 |---------|---------|
-| Game    | 8303    |
+|游戏 |8303 |
 
-## Hardware Requirements
-| Storage | RAM     | CPU |
+## 硬件要求
+|存储 |RAM |CPU |
 |---------|---------|-----|
-| 2.0GiB  | 250MiB  | 🥔  |
+|2.0GiB |250MiB |🥔 |

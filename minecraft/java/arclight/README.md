@@ -1,13 +1,13 @@
 # Arclight
 
-A Bukkit server implementation on common mod loaders.
+一个基于常见模组加载器的 Bukkit 服务器实现。
 
-Check out the [Github](https://github.com/IzzelAliz/Arclight) for more information.
+想了解更多信息，可以查看 [Github](https://github.com/IzzelAliz/Arclight)。
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

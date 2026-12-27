@@ -1,23 +1,23 @@
-# Don't Starve Together
+# 别一起饿死
 
-## From their [site](https://www.klei.com/games/dont-starve)
+## 来自他们的 [site](https://www.klei.com/games/dont-starve)
 
-Don’t Starve is an uncompromising wilderness survival game full of science and magic.
+《饥荒》是一款毫不妥协的荒野生存游戏，充满了科学与魔法。
 
-You play as Wilson, an intrepid Gentleman Scientist who has been trapped by a demon and transported to a mysterious wilderness world. Wilson must learn to exploit his environment and its inhabitants if he ever hopes to escape and find his way back home.
+你扮演的是威尔逊，一位勇敢的绅士科学家，被恶魔困住，被传送到一个神秘的荒野世界。如果威尔逊想要逃脱并找到回家的路，就必须学会利用他的环境和居民。
 
-Enter a strange and unexplored world full of strange creatures, dangers, and surprises. Gather resources to craft items and structures that match your survival style. Play your way as you unravel the mysteries of this strange land.
+进入一个奇异且未被探索的世界，充满了奇异的生物、危险和惊喜。收集资源，打造符合你生存风格的物品和建筑。按照你的方式玩，一起解开这片奇异土地的谜团。
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server is around 512mb for a single user..
+运行服务器所需的最低内存大约是单个用户的 512MB。
 
-## Server Ports
+## 服务器端口
 
-Don't Starve Together only requires a single port to run. All network communications are proxied through the master. The default is 10999
+《Don't Starve Together》只需要一个端口就能运行。所有网络通信都通过主站代理进行。默认值为 10999
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 10999   |
+|游戏 |10999 |
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

@@ -5,24 +5,25 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "FTB Server",
+    "name": "FTB 服务器",
+    "name_en": "FTB Server",
     "author": "runemaster580@gmail.com",
-    "description": "FTB modpacks are now distributed through their own API. This egg was developed for support for modpacks that are distributed through this.",
+    "description": "FTB 模组包现通过其自有 API 分发。此 Egg 是为了支持通过此方式分发的模组包而开发的。",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "Java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "Java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 23": "ghcr.io\/pterodactyl\/yolks:java_23",
-        "Java 24": "ghcr.io\/pterodactyl\/yolks:java_24",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "Java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "Java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 23": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_23",
+        "Java 24": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_24",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java $( [[ -f log4jfix\/Log4jPatcher.jar ]] && printf %s \"-javaagent:log4jfix\/Log4jPatcher.jar \" ) -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true $( [[ ! -f unix_args.txt ]] && printf %s \"-jar start-server.jar\" || printf %s \"@unix_args.txt\" )",
@@ -41,8 +42,8 @@
     },
     "variables": [
         {
-            "name": "FTB Pack search term",
-            "description": "the search term for finding the modpack. needs to be at least 4 characters long.\r\nFind out what term is needed by using the ftb app and searching with the term. make sure it only returns 1 result.\r\ncan also be searched for via: https:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/search\/8?term={SEARCHTERM}\r\n\r\nonly needed if the modpack id and modpack version id is unknown.",
+            "name": "FTB Pack 搜索词",
+            "description": "用于查找模组包的搜索词。需要至少4个字符。\r\n通过使用 ftb 应用并用该词搜索，了解需要哪个词。确保它只返回 1 个结果。\r\n也可以通过以下方式搜索：https:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/search\/8?term={SEARCHTERM}\r\n\r\n只有当 modpack ID 和版本 ID 未知时才需要。",
             "env_variable": "FTB_SEARCH_TERM",
             "default_value": "",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "FTB modpack ID",
-            "description": "The FTB Api modpack ID.\r\nNeeded if not using the search variable\r\n\r\nExample: FTB Interactions ID is 5.\r\nhttps:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/5",
+            "name": "FTB 模组包 ID",
+            "description": "FTB API 模组包 ID。\r\n如果不使用搜索变量，则需要\r\n\r\n示例：FTB 交互 ID 为 5。\r\nhttps:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/5",
             "env_variable": "FTB_MODPACK_ID",
             "default_value": "",
             "user_viewable": true,
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "FTB Pack Version",
-            "description": "what version of the modpack to install. leave empty if using the modpack version id variable.",
+            "name": "FTB 包版本",
+            "description": "该安装哪个版本的模组包。如果使用 modpack 版本 ID 变量，请保持空置。",
             "env_variable": "FTB_VERSION_STRING",
             "default_value": "",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "FTB Pack Version ID",
-            "description": "The modpack api version ID.\r\nLeave this and FTB Pack Version empty to install latest.\r\n\r\nExample FTB Revelations version id for version \"2.0.2\" is 86.\r\nwhich would come out as: https:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/5\/86",
+            "name": "FTB 包版本编号",
+            "description": "modpack api 版本 ID。\r\n请保持此和FTB包版本空启以安装最新版。\r\n\r\n示例FTB Revelations版本编号为“2.0.2”为86。\r\n结果会是：https:\/\/api.feed-the-beast.com\/v1\/modpacks\/public\/modpack\/5\/86",
             "env_variable": "FTB_MODPACK_VERSION_ID",
             "default_value": "",
             "user_viewable": true,

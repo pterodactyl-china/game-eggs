@@ -1,6 +1,6 @@
-# Mineraft Bedrock Proxies
+# 矿物基岩代理
 
 ## Waterdog PE
 
 [Waterdog PE](https://github.com/WaterdogPE/WaterdogPE)
-WaterdogPE is a brand new Minecraft: Bedrock Edition proxy software developed by the developers of the old Waterdog Proxy.
+WaterdogPE是一款全新的Minecraft： Bedrock版代理软件，由旧版Waterdog Proxy的开发者开发。

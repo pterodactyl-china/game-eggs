@@ -1,17 +1,17 @@
-# Aska
+# 阿斯卡
 
-Lay claim to unspoiled lands and pave the way for a fierce Viking tribe. Craft the ultimate settlement solo or together with up to x3 friends. Trust in the Gods and the power of the Eye of Odin and summon intelligent NPC villagers to provide camaraderie and relief from the toils of survival
+宣称未受破坏的土地，为凶猛的维京部落铺平道路。单人打造终极定居点，或与最多3个朋友一起打造。信任诸神和奥丁之眼的力量，召唤聪明的NPC村民，提供友情和解脱生存的艰辛
 
-## Server Ports
+## 服务器端口
 
-Aska makes use of a relay service provided by the Photon Fusion middleware. Therefore it doesn't request any ports.
+Aska 利用了由 Photon Fusion 中间件提供的中继服务。因此它不会请求任何端口。
 
-At the time of writing, there were two ports configurable in the server's config file.
-- A "steam game port" that the server ignores and doesn't listen on at all.
-- A "steam query port" that listens but doesn't appear to respond to any type of traffic.
+撰写本文时，服务器配置文件中有两个可配置端口。
+- 一个服务器完全无视、完全不监听的“Steam 游戏端口”。
+- 一个“Steam 查询端口”，它会监听但似乎对任何类型的流量都没有响应。
 
-### Notes
+### 注释
 
-A GSLT (Game Server Login Token) is required for the server to authenticate with the network.
-The token needed for authentication is requested here https://steamcommunity.com/dev/managegameservers
-For the Aska game (App ID: 1898300)
+服务器需要 GSLT（游戏服务器登录令牌）才能与网络进行身份验证。
+此处请求用于身份验证的令牌 https://steamcommunity.com/dev/managegameservers
+针对 Aska 游戏（应用 ID：1898300）

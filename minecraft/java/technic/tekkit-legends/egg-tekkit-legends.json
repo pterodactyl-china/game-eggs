@@ -5,16 +5,17 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:40:18+00:00",
-    "name": "Tekkit Legends",
+    "name": "Tekkit Legends（我的世界整合包）",
+    "name_en": "Tekkit Legends",
     "author": "aevum@decess.us",
-    "description": "The ancient power of Tekkits past return in this legendary pack! Wield the philosopher's stone, ride the rails, breed the bees, and much, much more! This pack will remind you of what you've always loved about Tekkit, while bringing you new mods to discover and enjoy!\r\n\r\nhttps://www.technicpack.net/modpack/tekkit-legends.735902",
+    "description": "Tekkits 过去的古老力量在这个传奇整合包中回归！使用贤者之石，乘坐轨道，繁殖蜜蜂，还有更多精彩内容！这个整合包会让你回想起你一直以来对Tekkit的喜爱，同时为你带来新的模组供你探索和享受！\r\n\r\nhttps:\/\/www.technicpack.net\/modpack\/tekkit-legends.735902",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:java_8": "ghcr.io/pterodactyl/yolks:java_8"
+        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar TekkitLegends.jar",
@@ -26,15 +27,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:alpine",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:alpine",
             "entrypoint": "ash",
             "script": "#!/bin/ash\r\n# Forge Installation Script\r\n#\r\n# Server Files: /mnt/server\r\n\r\ncd /mnt/server\r\n\r\ncurl -sS https://servers.technicpack.net/Technic/servers/tekkit-legends/Tekkit_Legends_Server_v$MODPACK_VERSION.zip -o TekkitLegends_$MODPACK_VERSION.zip\r\n\r\nunzip TekkitLegends_$MODPACK_VERSION.zip\r\n\r\nrm -rf TekkitLegends_$MODPACK_VERSION.zip\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
-            "name": "Modpack Version",
-            "description": "Version of the modpack to use",
+            "name": "模组包版本",
+            "description": "可以使用的模组包版本",
             "env_variable": "MODPACK_VERSION",
             "default_value": "1.1.1",
             "user_viewable": true,

@@ -6,11 +6,12 @@
     },
     "exported_at": "2023-10-19T18:53:04+02:00",
     "name": "SA-MP",
+    "name_en": "SA-MP",
     "author": "bl4ckspr4y@protonmail.com",
-    "description": "SA-MP is a free Massively Multiplayer Online game mod for the PC version of Rockstar Games Grand Theft Auto: San Andreas (tm).",
+    "description": "SA-MP是Rockstar Games的《侠盗猎车手：圣安地列斯》（tm） PC版的免费大型多人在线游戏模组。",
     "features": null,
     "docker_images": {
-        "Samp": "ghcr.io\/pterodactyl\/games:samp"
+        "Samp": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/games:samp"
     },
     "file_denylist": [],
     "startup": ".\/samp03svr",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\n# Check if VERSION is set and starts with an uppercase \"R\"\r\nif [[ -n \"$VERSION\" && \"$VERSION\" == R* ]]; then\r\n    VERSION=\"0.3.7\"\r\n    echo \"Updated VERSION: $VERSION\"\r\nfi\r\n\r\ncd \/tmp || exit\r\necho \"running: curl -sSL -o samp.tar.gz https:\/\/sampcenter.com\/download\/server\/linux\/${VERSION}.tar.gz\"\r\ncurl -sSL -o samp.tar.gz https:\/\/sampcenter.com\/download\/server\/linux\/${VERSION}.tar.gz\r\n\r\nmkdir -p \/mnt\/server\r\ntar -xzvf samp.tar.gz --strip-components=1 -C \/mnt\/server\/\r\n\r\ncd \/mnt\/server || exit\r\n\r\nsed -i '3d' \/mnt\/server\/server.cfg\r\necho \"rcon_password ${RCON_PASS}\" >> \/mnt\/server\/server.cfg\r\n\r\nchown -R root:root \/mnt\r\n\r\nexport HOME=\/mnt\/server\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Version",
-            "description": "Example: if the download url is https:\/\/sampcenter.com\/download\/server\/linux\/0.3.7.tar.gz then the variable should be: `0.3.7`",
+            "name": "版本",
+            "description": "示例：如果下载 URL https:\/\/sampcenter.com\/download\/server\/linux\/0.3.7.tar.gz，则变量应为：'0.3.7'",
             "env_variable": "Version",
             "default_value": "0.3.7",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Rcon password",
-            "description": "The password used for rcon",
+            "name": "Rcon 密码",
+            "description": "用于 rcon 的密码",
             "env_variable": "RCON_PASS",
             "default_value": "",
             "user_viewable": true,

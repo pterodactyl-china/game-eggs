@@ -1,26 +1,26 @@
-# Portal Knights
+# 传送门骑士
 
-The world of Elysia needs YOU! Join this cooperative, 3D sandbox action RPG to level up your character, craft epic weapons, conquer enemies in real-time, and build almost anything! Craft your adventure. Forge your hero. Become the ultimate Portal Knight!
+伊莉西亚的世界需要你！加入这款合作的3D沙盒动作角色扮演游戏，提升角色等级，打造史诗级武器，实时击败敌人，建造几乎任何东西！打造你的冒险。锻造你的英雄。成为终极传送门骑士！
 
-## Server
+## 服务器
 
-Because the server files are not in a dedicated Steam app id this egg installs the whole game and then unpacks the .zip with the dedicated server files.
+因为服务器文件不在专用的 Steam 应用 ID 里，这个预设会先安装整个游戏，然后再解包.zip并使用专用服务器文件。
 
-**Because of this a steam account is required that own the game and has Steam guard off**
+**因此需要拥有拥有游戏且关闭Steam防御的Steam账号**
 
 ## WineHQ
 
-The server is running with wine. So the console output can be a litte strange but it does work.
+服务器运行的是 Wine 版本。所以主机输出可能有点奇怪，但确实能用。
 
-## Storage
+## 存储
 
-This server will at least needs 12GB of storage allocated to be able to start
+这台服务器至少需要分配 12GB 存储空间才能启动
 
-## Server Ports
+## 服务器端口
 
-Portal Knights requires 1 port
+《传送门骑士》需要1个端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 16365   |
+|游戏 |16365 |
 

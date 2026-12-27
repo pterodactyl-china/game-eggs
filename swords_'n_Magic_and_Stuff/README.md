@@ -1,23 +1,23 @@
-# Swords 'n Magic and Stuff
+# 剑与魔法及诸多东西
 
-Grab your friends and set out for adventure in a world of swords, magic, and stuff. Discover tons of cool loot, uncover hidden secrets, and meet new friends and foes along the way. Make your mark and find a place to call home in this cute, multiplayer, open world RPG. 
+带上你的朋友，踏上充满剑、魔法和各种元素的世界冒险之旅吧。发现大量酷炫战利品，揭开隐藏的秘密，并在旅途中结识新朋友和敌人。在这款可爱的多人开放世界角色扮演游戏中留下你的印记，找到一个可以称之为家的地方吧。
 
-## Console
-Swords 'n Magic and Stuff uses a wrapper to stream the server's log file to the console in real-time, input is not supported.
+## 控制台
+《Swords 'n Magic and Stuff》使用封装器实时将服务器日志文件流向控制台，不支持输入。
 
-## Important Information
-The `Server name` variable is very strict, If this isn't set correctly, the server will fail to start.
-You must pick between 2 and 5 UNIQUE words (no duplicate words).
-The words are case insensitive.
-The list of approved words changes can be found in: `SNM2020/Saved/Logs/Allowed-Words.txt`
-An working example would be: `Scarecrow Chicken` 
+## 重要信息
+`Server name` 变量非常严格，如果设置不正确，服务器将无法启动。
+你必须在2到5个独特单词之间选择（不能重复）。
+这些词不区分大小写。
+已批准的词语更改列表可在 `SNM2020/Saved/Logs/Allowed-Words.txt` 中找到
+一个可行的例子是：`Scarecrow Chicken`
 
-## Server Ports
+## 服务器端口
 
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game      | 7777    |
-| Query     | 27015   |
+|游戏 |7777 |
+|查询 |27015 |
 
 

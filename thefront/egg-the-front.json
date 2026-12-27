@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2023-10-18T15:46:21+02:00",
-    "name": "The Front",
+    "name": "前方",
+    "name_en": "The Front",
     "author": "eggs@goover.dev",
-    "description": "The Front is a survival open-world crafting shooter. You play the role of a resistance fighter sent back in time to stop the rise of a tyrannical empire.",
+    "description": "《前线》是一款生存类开放世界建造射击游戏。你扮演一名被送回过去的抵抗战士，任务是阻止一个暴虐帝国的崛起。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/ProjectWar\/Binaries\/Linux\/TheFrontServer  ProjectWar_Start?DedicatedServer -server -game -log -ServerTags=\"{{SRV_TAGS}}\" -UseSteamSocket={{STEAMSOCKET}} -Port=\"{{SERVER_PORT}}\" -BeaconPort=\"{{BEACON_PORT}}\" -ShutDownServicePort=\"{{SHUTDOWN_PORT}}\" -QueryPort=\"{{QUERY_PORT}}\" -ConfigServerName=\"{{CFG_NAME}}\" -OutIPAddress={{SERVER_IP}} -UserDir=\"\/home\/container\/TheFrontManager\/{{CFG_NAME}}\/\" -ServerName=\"{{SRV_NAME}}\" -EnableParallelCharacterMovementTickFunction -EnableParallelCharacterTickFunction -UseDynamicPhysicsScene -Game.PhysicsVehicle=false -ansimalloc -Game.MaxFrameRate=35 -MaxQueueSize=50 -QueueValidTime=120 -QueueThreshold={{MAX_PLAYERS}} -ServerFightModeType={{GAMEMODE}} -IsCanSelfDamage={{SELFDMG}} -IsCanFriendDamage={{DMGALLIES}} -SaveWorldInterval={{SRV_SAVETIME}} -GMOverlapRatio=2 -GreenHand={{GREENHAND}} -SensitiveWords={{SENSITIVE_WORDS}} -UseACE={{ANTI_CHEAT}} -ServerAdminAccounts={{SRV_ADMIN}} -IsShowGmTitle={{ADMIN_LABEL}} -ServerPassword={{SRV_PW}}",
@@ -25,14 +26,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\nclear\r\nRED='\\033[0;31m'\r\nGREEN='\\033[0;32m'\r\nYELLOW='\\033[1;33m'\r\nBLUE='\\033[0;34m'\r\nNC='\\033[0m'\r\n\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${YELLOW}The Front  Installscript${NC}\"\r\necho -e \"${YELLOW}Egg by gOOvER | https:\/\/goover.dev${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\n\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates jq dos2unix\r\n\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${YELLOW}download and install steamcmd. please wait...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\necho -e \"${GREEN}..done..${NC}\"\r\n\r\n## install game using steamcmd\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${YELLOW}install game using steamcmd. please wait...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\n\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update 1007 +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\necho -e \"${GREEN}..done..${NC}\"\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## install end\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"\r\necho -e \"${GREEN}Installation completed...${NC}\"\r\necho -e \"${BLUE}-------------------------------------------------${NC}\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "[SERVER] Server Name",
-            "description": "no spaces und special signs",
+            "name": "[服务器]服务器名称",
+            "description": "无空格和特殊标志",
             "env_variable": "SRV_NAME",
             "default_value": "Pterodactyl hosted Server",
             "user_viewable": true,
@@ -41,8 +42,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Max Players",
-            "description": "The max number of players on your server.",
+            "name": "[服务器]最大球员数",
+            "description": "你服务器上的最大玩家人数。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "10",
             "user_viewable": true,
@@ -51,8 +52,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Config Name",
-            "description": "Name of the savefile. NO SPACE or SPECIAL signs",
+            "name": "[服务器]配置名称",
+            "description": "保存文件的名称。无空位或特殊标识",
             "env_variable": "CFG_NAME",
             "default_value": "new",
             "user_viewable": true,
@@ -61,7 +62,7 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Server Password",
+            "name": "[服务器]服务器密码",
             "description": "",
             "env_variable": "SRV_PW",
             "default_value": "",
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] PvE",
-            "description": "off = PvP; on = PvE",
+            "name": "[服务器]PvE",
+            "description": "off=玩家对战（PvP）;on=玩家对环境（PvE）",
             "env_variable": "GAMEMODE",
             "default_value": "0",
             "user_viewable": true,
@@ -81,8 +82,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Use Steam Socket",
-            "description": "Use Steam servers for network penetration. Enable this if you don't have a public IP but you want to allow players from outside your network to join your server. If disabled, only you and other players on your LAN can join. If you have a public IP, you do not need to enable this. Enabling this feature will affect latency. When Steam servers are busy, you may not be able to join this server.",
+            "name": "[服务器]使用 Steam Socket",
+            "description": "利用 Steam 服务器进行网络渗透。如果你没有公共 IP，但想允许网络外的玩家加入你的服务器，请启用这个功能。如果禁用，只有你和局域网内的其他玩家可以加入。如果你有公共 IP，则无需启用此功能。启用此功能会影响延迟。当 Steam 服务器忙碌时，您可能无法加入此服务器。",
             "env_variable": "STEAMSOCKET",
             "default_value": "0",
             "user_viewable": true,
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Damage self?",
-            "description": "Allows players to damage themselves.",
+            "name": "[服务器]自我伤害？",
+            "description": "允许玩家自我伤害。",
             "env_variable": "SELFDMG",
             "default_value": "true",
             "user_viewable": true,
@@ -101,8 +102,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Damage allies?",
-            "description": "Allows squadmates to damage each other.",
+            "name": "[服务器]伤害盟友？",
+            "description": "允许队友互相伤害。",
             "env_variable": "DMGALLIES",
             "default_value": "true",
             "user_viewable": true,
@@ -111,8 +112,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Server Admins",
-            "description": "Enter a 17-digit Steam ID. Use semicolons between each ID. GM level defaults to highest level (Lv. 25)",
+            "name": "[服务器]服务器管理员",
+            "description": "输入一个 17 位数的 Steam ID。每个 ID 之间使用分号。GM 等级默认为最高等级（Lv.25）",
             "env_variable": "SRV_ADMIN",
             "default_value": "",
             "user_viewable": true,
@@ -121,8 +122,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Label admin",
-            "description": "Toggles special admin icon.",
+            "name": "[高级]标签管理员",
+            "description": "切换特殊管理员图标。",
             "env_variable": "ADMIN_LABEL",
             "default_value": "false",
             "user_viewable": true,
@@ -131,8 +132,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Server save interval",
-            "description": "Server archive interval (in seconds)",
+            "name": "[高级]服务器保存间隔",
+            "description": "服务器归档间隔（秒）",
             "env_variable": "SRV_SAVETIME",
             "default_value": "300",
             "user_viewable": true,
@@ -141,8 +142,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Enable novice protection?",
-            "description": "When enabled, new characters will receive novice protection.",
+            "name": "[高级]启用新手保护？",
+            "description": "启用后，新角色将获得新手保护。",
             "env_variable": "GREENHAND",
             "default_value": "true",
             "user_viewable": true,
@@ -151,8 +152,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Server Tags",
-            "description": "MAX 5 -> \r\n\r\n0= PVP |   \r\n1= PVE | \r\n2= EXP Multiplikator |  \r\n3= GatheringRate |  \r\n4= KeepInventory |  \r\n5= 45d wipe |  \r\n6= 15d wipe |  \r\n7= 30d wipe |  \r\n8= 60d wipe |",
+            "name": "[高级]服务器标签",
+            "description": "MAX 5 ->\r\n\r\n0= PVP | \r\n1= PVE |\r\n2= EXP Multiplikator |\r\n3= GatheringRate |\r\n4= KeepInventory |\r\n5= 45D 擦拭 |\r\n6= 15D 擦拭 |\r\n7= 30D 擦拭 |\r\n8= 60D 擦拭 |",
             "env_variable": "SRV_TAGS",
             "default_value": "",
             "user_viewable": true,
@@ -161,8 +162,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Enable anticheat?",
-            "description": "Toggles anticheat.",
+            "name": "[高级]启用反作弊？",
+            "description": "切换防作弊。",
             "env_variable": "ANTI_CHEAT",
             "default_value": "true",
             "user_viewable": true,
@@ -171,8 +172,8 @@
             "field_type": "text"
         },
         {
-            "name": "[ADVANCED] Enable profanity?",
-            "description": "When disable, profanity will be blocked.",
+            "name": "[高级]开启脏话？",
+            "description": "禁用后，脏话将被屏蔽。",
             "env_variable": "SENSITIVE_WORDS",
             "default_value": "true",
             "user_viewable": true,
@@ -181,8 +182,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Auto Update",
-            "description": "Autoupdate your Server on start\/restart",
+            "name": "[服务器]自动更新",
+            "description": "启动\/重启时自动更新服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "0",
             "user_viewable": true,
@@ -191,7 +192,7 @@
             "field_type": "text"
         },
         {
-            "name": "[SYSTEM] SRCDS_APPID",
+            "name": "[系统]SRCDS_APPID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "2334200",
@@ -201,8 +202,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] BeaconPort",
-            "description": "port+1",
+            "name": "[服务器]BeaconPort",
+            "description": "端口 +1",
             "env_variable": "BEACON_PORT",
             "default_value": "27016",
             "user_viewable": true,
@@ -211,8 +212,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] QueryPort",
-            "description": "port+2",
+            "name": "[服务器]QueryPort",
+            "description": "端口 +2",
             "env_variable": "QUERY_PORT",
             "default_value": "27017",
             "user_viewable": true,
@@ -221,8 +222,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] ShutDownServicePort",
-            "description": "port +3",
+            "name": "[服务器]ShutDownServicePort",
+            "description": "端口 +3",
             "env_variable": "SHUTDOWN_PORT",
             "default_value": "27017",
             "user_viewable": true,
@@ -231,8 +232,8 @@
             "field_type": "text"
         },
         {
-            "name": "WINDOWS_INSTALL",
-            "description": "DO NOT REMOVE !!!",
+            "name": "安装 Windows 版",
+            "description": "不要移除!!",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
             "user_viewable": false,

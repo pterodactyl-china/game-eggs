@@ -1,11 +1,11 @@
 # V Rising BepInEx
 
-**_NOTE: Server version currently marked as Early Access by the V Rising developers. Your mileage may vary as updates are released._**
+**_NOTE：目前由 V Rising 开发者标记为抢先体验版本。随着更新released._，你的体验可能会有所不同**
 
-**_NOTE: Serverstart can take up to 15mins on first start!!!**
+**_NOTE：服务器启动首次启动可能需要长达15分钟!!**
 ---
 
-### Authors / Contributors
+### 作者 / 贡献者
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -50,73 +50,73 @@
 
 ---
 
-### Game Description
+### 游戏简介
 
-From Stunlock Studios's [Website](https://playvrising.com/):
+摘自Stunlock Studios的[Website](https://playvrising.com/)：
 
-> Awaken as a vampire. Hunt for blood in nearby settlements to regain your strength and evade the scorching sun to survive. Raise your castle and thrive in an ever-changing open world full of mystery. Gain allies online and conquer the land of the living.
-
----
-
-### Egg Capabilities
-
-- Currently runs the Windows build of the server via Wine. This egg will be updated when a proper, native Linux server binary is released.
-- Configurable to automatically check for server updates on start via SteamCMD. Forcing validation is also configurable.
-- All `ServerHostSettings.json` settings can be automatically configured via Startup variables.
-  - This includes: Server name, game settings preset, password, max players, auto save settings, and more...
-- RCON ready (\*requires extra port – see [Server Ports](#server-ports)). See the RCON section under [Manual Configuration Topics](#manual-configuration-topics) for more info.
-- Load BepInEx so you can install mod on your server
+> 醒来时变成吸血鬼。在附近的定居点寻找鲜血以恢复体力，并躲避炽热的阳光以求生存。筑起你的城堡，在充满神秘感的不断变化的开放世界中茁壮成长。在线结交盟友，征服生者之地。
 
 ---
 
-### Server Ports
+### 预设功能
 
-- Default server ports are listed below, but all three ports can be changed freely.
-- The only _required_ port is the Game port, but the Query port is needed for the server to appear in the server list (Direct connect is still possible without the Query port). There have also been reports that servers only appear in the server list if they are popular, so consider this when troubleshooting.
-- Clients connect via the Game port.
-- The RCON port is optional and only required if the server owner enables/uses RCON.
+- 目前通过 Wine 运行服务器的 Windows 版本。当正式的原生 Linux 服务器二进制文件发布时，该预设将被更新。
+- 可配置为通过 SteamCMD 在启动时自动检查服务器更新。强制验证也可以配置。
+- 所有 `ServerHostSettings.json` 设置都可以通过启动变量自动配置。
+  - 这包括：服务器名称、游戏设置预设、密码、最大玩家人数、自动存档设置等......
+- RCON 就绪（\*需要额外端口——参见 [Server Ports](#server-ports)）。更多信息请参见 [Manual Configuration Topics](#manual-configuration-topics) 下的 RCON 部分。
+- 加载 BepInEx，这样你就能在服务器上安装模组了
 
-| Port                                   | Default | Protocol |
+---
+
+### 服务器端口
+
+- 默认服务器端口如下所示，但这三个端口都可以自由更改。
+- 唯一的 _required_ 端口是游戏端口，但需要查询端口才能让服务器出现在服务器列表中（即使没有 Query 端口，直接连接仍然可行）。还有报告指出，只有当服务器很受欢迎时才会出现在服务器列表中，所以在排查时请考虑这一点。
+- 客户端通过 Game 端口连接。
+- RCON 端口为可选，仅在服务器所有者启用/使用 RCON 时才需要。
+
+|端口 |默认 |协议 |
 | -------------------------------------- | ------- | -------- |
-| **Game (Primary Port in Pterodactyl)** | 9876    | UDP      |
-| Query                                  | 9877    | UDP      |
-| RCON                                   | 25575   | TCP      |
+|**游戏（Pterodactyl主端口）** |9876 |UDP |
+|查询 |9877 |UDP |
+|RCON |25575 |TCP |
 
 ---
 
-### Installation/System Requirements
+### 安装/系统要求
 
-|                | Bare Minimum                                                   | Recommended                                                                                                                   |
+|               |最低限度 |推荐 |
 | -------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Processor      | Recent x86/64 (AMD/Intel) processor. No 32 bit or ARM support. | Unsubstantiated reports say that RCON uses significantly more CPU when enabled, but I have not been able to replicate myself. |
-| RAM            | 3072 MiB                                                       | 4096-6144 MiB                                                                                                                 |
-| Storage        | 3.5 GB                                                         | 5-10 GB (or more, depending on save size or frequency)                                                                        |
-| Game Ownership | Not required at all.                                           | ----                                                                                                                          |
+|处理器 |近期的x86/64（AMD/Intel）处理器。不支持 32 位或 ARM。|未经证实的报告说，启用后 RCON 会占用更多 CPU，但我自己还没能复制。|
+|RAM |3072 MiB |4096-6144 MiB |
+|存储 |3.5 GB |5-10 GB（或更大，视存档大小或频率而定）|
+|游戏所有权 |完全不是必须的。                                          |----                                                                                                                          |
 
 ---
 
-### Manual Configuration Topics
+### 手动配置主题
 
-The following are various topics covering manual configuration procedures the egg does not handle automatically that may be useful to server owners:
+以下是涵盖预设不自动处理的手动配置操作的多个主题，这些步骤可能对服务器所有者有用：
 
-#### Save File and Custom Settings Location
+#### 保存文件和自定义设置位置
 
-You can find the game settings and saves in the `~/save-data/` directory.
+你可以在 `~/save-data/` 目录中找到游戏设置和存档。
 
-#### Server Game Settings
+#### 服务器游戏设置
 
-Standardized game settings can be applied via the "Game Settings Preset" startup parameter. If you would like a more custom array of settings to adjust, you can copy the `ServerGameSettings.json` file located in `~/VRisingServer_Data/StreamingAssets/Settings/` to `~/save-data/Settings/` and adjust as needed. Also, ensure "Game Settings Preset" is set to empty/null. A list of settings, with a description of what each setting does and the min/max values where applicable, [can be found here](https://cdn.stunlock.com/blog/2022/05/25083113/Game-Server-Settings.pdf).
+通过“游戏设置预设”启动参数应用标准化游戏设置。如果你想调整更自定义的设置阵列，可以将 `~/VRisingServer_Data/StreamingAssets/Settings/` 中的 `ServerGameSettings.json` 文件复制到 `~/save-data/Settings/` 中，并根据需要进行调整。另外，确保“游戏设置预设”设置为空/空。设置列表，包含每个设置的功能描述以及适用的最小值/最大值，[can be found here](https://cdn.stunlock.com/blog/2022/05/25083113/Game-Server-Settings.pdf)。
 
-#### Becoming an Administrator
+#### 成为管理员
 
-To become an administrator in the game you will first need to open the `adminlist.txt` file under `~/VRisingServer_Data/StreamingAssets/Settings/` and add your [steamID64](https://steamid.io/) (one steamID64 per line). This can be done without restarting your server. To become an administrator in the game you need to enable the console in the options menu, bring it down with `~` and authenticate using the `adminauth` console command. Once an administrator you can use a number of administrative commands like `banuser`, `bancharacter`, `banned`, `unban` and `kick`.
+要成为游戏管理员，首先需要在 `~/VRisingServer_Data/StreamingAssets/Settings/` 下打开 `adminlist.txt` 文件，并添加你的 [steamID64](https://steamid.io/)（每行一个 steamID64）。这可以在不重启服务器的情况下完成。要成为游戏管理员，你需要在选项菜单中启用控制台，使用 `~` 将其关闭，并使用 `adminauth` console 命令进行身份验证。一旦成为管理员，你就可以使用诸如 `banuser`、`bancharacter`、`banned`、`unban` 和 `kick` 等多种管理命令。
 
-If you ban users through the in-game console the server will automatically modify the `banlist.txt` file, but you can also modify this manually (one steamID64 per line).
+如果你通过游戏内控制台封禁用户，服务器会自动修改 `banlist.txt` 文件，但你也可以手动修改（每行一个 steamID64）。
 
-#### Transfer Local/Client Save to the Server
+#### 将本地/客户端保存数据传输到服务器
 
-[Follow these instructions by the developer very carefully](https://github.com/StunlockStudios/vrising-dedicated-server-instructions#transfer-localclient-save-to-a-dedicated-server). Note: The `-saveName <name>` command line parameter and `GameSettingsPreset` setting are handled automatically by the Egg's "Save Name" and "Game Settings Preset" startup parameters, respectively. Also, if a custom `ServerGameSettings.json` file exists for any reason in the `~/save-data/Settings` directory, delete it.
+[Follow these instructions by the developer very carefully](https://github.com/StunlockStudios/vrising-dedicated-server-instructions#transfer-localclient-save-to-a-dedicated-server)。注意：`-saveName <name>` 命令行参数和 `GameSettingsPreset` 设置分别由预设的“保存名”和“游戏设置预设”启动参数自动处理。另外，如果 `~/save-data/Settings` 目录中存在自定义 `ServerGameSettings.json` 文件，请将其删除。
 
 #### RCON
 
-RCON can allow general and restart announcements to be made to the server remotely (functions which are not currently supported by the console command line). You can enable RCON by properly configuring the relevant variables under the Startup tab of your Pterodactyl server. The RCON port must be allocated to the server. [Click here for list of valid commands and recommended RCON client](https://github.com/StunlockStudios/vrising-dedicated-server-instructions#rcon).
+RCON 可以允许远程向服务器发送通用和重启公告（这些功能目前控制台命令行不支持）。您可以通过在 Pterodactyl 服务器的“启动”选项卡下正确配置相关变量来启用 RCON。必须将 RCON 端口 分配给服务器。[Click here for list of valid commands and recommended RCON client](https://github.com/StunlockStudios/vrising-dedicated-server-instructions#rcon)。

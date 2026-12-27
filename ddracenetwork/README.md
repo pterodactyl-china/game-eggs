@@ -1,20 +1,20 @@
 # DDRaceNetwork
 
-## From their [Website](https://ddnet.org/downloads/)
+## 来自他们的 [Website](https://ddnet.org/downloads/)
 
-DDraceNetwork (DDNet) is an actively maintained version of DDRace, a Teeworlds modification with a unique cooperative gameplay..
+DDraceNetwork（DDNet）是DDRace的积极维护版本，DDRace是Teeworlds的一种修改版，拥有独特的合作玩法。
 
-## Installation/System Requirements
-|  | Bare Minimum | Recommended |
+## 安装/系统要求
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Almost any proccessor will work | -|
-| RAM | 100 MiB | 256 MiB |
-| Storage | 70 MiB | 1024 MiB |
-| Network | Any reasonable speed |- |
-| Game Ownership | Not needed | The game is free, and server doesn't need the game to work. |   
+|处理器 |几乎任何程序都能工作 |-|
+|RAM |100 MiB |256 MiB |
+|存储 |70 MiB |1024 MiB |
+|网络 |任何合理的速度 |- |
+|游戏所有权 |不需要 |游戏是免费的，服务器不需要游戏才能运行。|
 
-## Server Ports
+## 服务器端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 8303    |
+|游戏 |8303 |

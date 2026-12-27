@@ -1,17 +1,17 @@
-# Krypton
+# 氪星
 
-A fast, lightweight Minecraft server written in Kotlin
+一个用Kotlin编写的快速、轻量级的Minecraft服务器
 
 [Krypton GitHub](https://github.com/KryptonMC/Krypton)
 
-## Server Ports
+## 服务器端口
 
-Krypton only requires a single port to run, just like vanilla, though plugins may need extra ports.
+Krypton 只需要一个端口就能运行，就像原版一样，不过插件可能需要额外的端口。
 
-## Notes
+## 注释
 
-Please note that the server will not function correctly unless a pre-generated world is provided.
+请注意，除非提供预生成的世界，否则服务器将无法正常运行。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

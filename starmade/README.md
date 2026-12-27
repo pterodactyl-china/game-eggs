@@ -1,13 +1,13 @@
-# Starmade Server
+# Starmade 服务器
 
-## From their [Homepage](https://starmadedock.net/) - [Guide](https://www.star-made.org/help/setting_up_a_server)
+## 从他们的 [Homepage](https://starmadedock.net/) - [Guide](https://www.star-made.org/help/setting_up_a_server) 出发
 
-The ultimate space sandbox. Participate in epic fleet battles, form alliances, strive to dominate entire galaxies and harness the universe’s resources for your industrious empire or the destruction of others. Customise your experience, the universe is yours!
+终极太空沙盒。参与史诗级舰队战，结盟，争取统治整个星系，利用宇宙资源打造你勤奋的帝国或毁灭其他星系。自定义你的体验，宇宙是你的！
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server
+运行服务器所需的端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 4242    |
+|游戏 |4242 |

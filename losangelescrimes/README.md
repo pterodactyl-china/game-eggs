@@ -1,33 +1,33 @@
-# Los Angeles Crimes
-This egg makes it easy for you to create a public server in the game [Los Angeles Crimes](https://play.google.com/store/apps/details?id=com.MA.LAC&hl=in&gl=US).
+# 洛杉矶犯罪
+这个预设让你可以轻松地在游戏 [Los Angeles Crimes](https://play.google.com/store/apps/details?id=com.MA.LAC&hl=in&gl=US) 中创建公共服务器。
 
-I made it because I was confused about how to create a server manually which requires using a vpn and so on... But here such a method is not needed. This egg uses a Linux Server that has been provided by the Game Developer.
+我之所以这么做，是因为我对如何手动创建服务器感到困惑，而服务器需要使用VPN之类的......但在这里并不需要这种方法。这款预设使用由游戏开发者提供的 Linux 服务器。
 
-## Game Description
-Los Angeles Crimes lets you play, create, and discover a variety of immersive worlds created by a global community!
+## 游戏简介
+《洛杉矶犯罪》让你在由全球社区打造的各种沉浸式世界中游玩、创造并发现它！
 
-Features:
-- Free roam, team death-match, zombie survival, car race & soccer
-- Third-person & first-person view
-- Active-ragdoll and realistic physics
-- LAN support
-- PS4 controller support (Bluetooth)
+特色：
+- 自由漫游、团队死斗、僵尸生存、赛车和足球
+- 第三人称与第一人称视角
+- 主动布偶与真实物理
+- 局域网支持
+- PS4手柄支持（蓝牙）
 
-Website: https://lacrimesonline.com/
+网站：https://lacrimesonline.com/
 
-## Minimum Requirement
-1024MB Ram and 1024MB Disk is enough to run the server. Better to add ram & disk as this is a public server and dozens of people can join.
+## 最低要求
+1024MB 内存和 1024MB 磁盘足以运行服务器。最好还是加内存和磁盘，因为这是公共服务器，可以有几十个人加入。
 
-## Server Port
+## 服务器端口
 
-> **The LAC server can only run on port 7777. So the server port in the pterodactyl panel that you will use must be 7777.**
+> **LAC 服务器只能在端口 7777 上运行。所以你要用的 pterodactyl 面板里的服务器端口必须是 7777。**
 
-| Port | Default |
+|端口 |默认 |
 |---|---|
-| Public Server | 7777 |
+|公共服务器 |7777 |
 
-## To Do
-- [ ] Can change version.
+## 待办事项
+- [ ] 可以更改版本。
 
-# Contributors
+# 撰稿人
 - [JastinXyz](https://github.com/JastinXyz)

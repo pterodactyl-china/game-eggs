@@ -1,16 +1,16 @@
-# Killing Floor 2
+# 杀戮地带2
 
-## From their [Site](https://killingfloor2.com/)
+## 来自他们的 [Site](https://killingfloor2.com/)
 
-In KILLING FLOOR 2, players descend into continental Europe after it has been overrun by horrific, murderous clones called Zeds that were created by the corporation Horzine. The Zed outbreak caused by Horzine Biotech’s failed experiments has quickly spread with unstoppable momentum, paralyzing the European Union. Only a month ago, the first Zed outbreak from the original KILLING FLOOR ripped through London; now the specimen clones are everywhere.
+在《杀戮地带2》中，玩家在欧洲大陆被由霍尔津公司制造的恐怖、杀人克隆体“泽德”占领后降临。由霍尔津生物科技失败实验引发的Zed疫情迅速蔓延，势头势不可挡，瘫痪了整个欧盟。就在一个月前，原版《杀戮之地》中的第一次Zed疫情席卷伦敦;现在标本克隆体无处不在。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port       | default |
+|端口 |默认 |
 |------------|---------|
-| Game Port  | 7777    |
-| Query Port | 27015   |
-|Extra Ports |---------|
-| Web Admin  | 8080    |
+|游戏移植版 |7777 |
+|查询端口 |27015 |
+|额外端口 |---------|
+|网站管理员 |8080 |

@@ -1,16 +1,16 @@
-# Fistful of Frags
+# 一把碎片
 
-## From their steamstore [Website](https://store.steampowered.com/app/265630/Fistful_of_Frags/)
+## 来自他们的 Steamstore [Website](https://store.steampowered.com/app/265630/Fistful_of_Frags/)
 
-Multiplayer based, first person enabled, action packed and skill demanding shooter set in the Wild West times. A unique combination of non stop action and slow but powerful weaponry.
+基于多人模式，支持第一人称视角，充满动作且要求技巧的射击游戏，背景设定在狂野西部时代。一种独特的连绵不绝的动作与慢但强力的武器组合。
 
-## Server Ports
+## 服务器端口
 
-FOF servers require 1 port to be open, the SourceTV port can also be opened for spectators.
+FOF 服务器需要开启一个端口，也可以为观众打开 SourceTV 端口。
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
-| SourceTV  | 27020   |
+|游戏/rcon |27015 |
+|SourceTV |27020 |
 
-## Steam Download [SteamStore](https://store.steampowered.com/app/265630/Fistful_of_Frags/)
+## Steam 下载 [SteamStore](https://store.steampowered.com/app/265630/Fistful_of_Frags/)

@@ -1,12 +1,12 @@
-# Kerbal Space Program
+# 克尔巴尔航天计划
 
 [Dark Multiplayer](https://d-mp.org/)   
-Dark Multiplayer is an up-to-date mod adding the long awaited multiplayer feature to Kerbal Space Program while including support for other mods!
+Dark Multiplayer 是一款最新的模组，为 Kerbal Space Program 加入了期待已久的多人模式功能，同时还支持其他模组！
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 6702    |
+|游戏 |6702 |

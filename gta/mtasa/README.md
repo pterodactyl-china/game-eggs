@@ -1,15 +1,15 @@
-# Multi Theft Auto
+# 多重盗车
 
-[Multi Theft Auto](https://mtasa.com/) is a Open Source Grand Theft Auto: San Andreas Multiplayer modification.
+[Multi Theft Auto](https://mtasa.com/) 是一款开源的《侠盗猎车手：圣安地列斯》多人模式修改版。
 
-## Server Ports
+## 服务器端口
 
-Multi Theft Auto requires 3 ports.
+《多重盗车手》需要3个接口。
 
-| Port | Default |
+|端口 |默认 |
 -------|----------
-| Game | 22003   |
-| http | 22005   |
-| ASE  | 22126   |
+|游戏 |22003 |
+|http |22005 |
+|ASE |22126 |
 
-The ASE port is required to announce the server to the mta server list, this port is always the Game port (22003) +123.
+将服务器告知 mta 服务器列表需要 ASE 端口，该端口始终为游戏端口（22003）+123。

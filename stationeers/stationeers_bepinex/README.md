@@ -1,31 +1,31 @@
-# Stationeers
+# 文具匠
 
-Steam Description
-Construct and manage your own space station either by yourself in singleplayer or with friends online! Fully functioning atmospherics, science, power, engineering, medical, logic, and agricultural systems. Explore to find asteroids and construct elaborate factories to harvest your resources!
+Steam 描述
+无论是单人模式，还是与朋友在线合作，都可以自行建造和管理自己的太空站！功能齐全的大气系统、科学、动力、工程、医疗、逻辑和农业系统。探索小行星，建造精美工厂以采集资源！
 
-## SPECIAL NOTE 
+## 特别说明
 
-The console output does not work properly with the new server. THIS IS NOT AN ERROR IN THIS EGG !!!!
+控制台输出在新服务器上无法正常工作。这不是这个预设!!! 中的错误
 
 ## BepInEx
 
-BepInEx is a general purpose framework for Unity modding. BepInEx includes tools and libraries to
-- load custom code (hereafter plugins) into the game on launch;
-- patch in-game methods, classes and even entire assemblies without touching original game files;
-- configure plugins and log game to desired outputs like console or file;
-- manage plugin dependencies.
+BepInEx 是一个用于 Unity 模组的通用框架。BepInEx 包含工具和库
+- 在游戏启动时将自定义代码（以下插件）加载到游戏中;
+- 在不触及原始游戏文件的情况下，修补游戏内的方法、类甚至整个程序集;
+- 配置插件并将游戏记录到想要的输出，比如控制台或文件;
+- 管理插件依赖关系。
 
-BepInEx is currently one of the most popular modding tools for Unity on GitHub.
+BepInEx 目前是 GitHub 上 Unity 上最受欢迎的模组工具之一。
 
-**Notice:**
-- This egg is using the latest Unix version of BepInEx available, no extra libraries added.
-- This egg is also using latest version of "[StationeersMods](https://github.com/jixxed/StationeersMods)"
+**通知：**
+- 本预设使用的是最新的 Unix 版本 BepInEx，没有添加额外的库。
+- 这个预设也使用了最新版本的“[StationeersMods](https://github.com/jixxed/StationeersMods)”
 
-## Server Ports
+## 服务器端口
 
-Stationeers requires up to 2 ports
+Stationeers 最多需要 2 个接口
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 27500   |
-| Steam Query | 27015   |
+|游戏 |27500 |
+|Steam 查询 |27015 |

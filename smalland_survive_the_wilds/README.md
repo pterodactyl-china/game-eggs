@@ -1,11 +1,11 @@
-### Smalland: Survive the Wilds
+### 斯莫兰德：在荒野中生存
 
-Experience a big adventure on a tiny scale! Enjoy multiplayer survival in a vast, hazardous world. Preparation is key when you're this small & at the bottom of the food chain. Craft weapons & armour, tame & ride creatures, build encampments & explore a strange new land.
+在微小的尺度上体验一场宏大的冒险！在广阔而危险的世界中享受多人生存体验。当你这么小、处于食物链的最底层时，准备工作至关重要。制作武器和盔甲，驯服和骑乘生物，建造营地，探索一片陌生的新土地。
 
-Steam page: [link](https://store.steampowered.com/app/768200/Smalland_Survive_the_Wilds/)
+Steam页面：[link](https://store.steampowered.com/app/768200/Smalland_Survive_the_Wilds/)
 
-### Server Ports
+### 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 7777   |
+|游戏 |7777 |

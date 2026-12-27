@@ -1,15 +1,15 @@
 # [Astro Colony](https://astrocolony.com/)
 
-Explore endless Universe and create the most efficient constellation of colonies. Build conveyor systems to automate production. Take care of Astronauts and their needs! Establish new colonies as part of intergalactic simulation.
+探索无尽宇宙，打造最高效的殖民地星座。构建输送系统以实现生产自动化。照顾好宇航员及其需求！建立新的殖民地，作为星际模拟的一部分。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-> [!IMPORTANT]
-> It’s possible to change the query port but changing the game port from **7777** will result in not being able to join the server!
+> [!重要]
+> 可以更改查询端口，但如果把游戏端口从 **7777** 更改，就无法加入服务器！
 
-| Port    | Default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
-| Query   | 27015   |
+|游戏 |7777 |
+|查询 |27015 |

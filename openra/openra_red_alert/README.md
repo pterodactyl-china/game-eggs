@@ -1,21 +1,21 @@
 # OpenRA
 
-## The classic command & conquer Server
+## 经典的命令与征服服务器
 
-## from the developers
+## 来自开发者
 
-OpenRA is a project that recreates and modernizes the classic Command & Conquer real time strategy games. We have developed a flexible open source game engine (the OpenRA engine) that provides a common platform for rebuilding and reimagining classic 2D and 2.5D RTS games (the OpenRA mods).
+OpenRA 是一个项目，旨在重现并现代化经典的《命令与征服》即时战略游戏。我们开发了一个灵活的开源游戏引擎（OpenRA 引擎），为重建和重新构想经典 2D 和 2.5D RTS 游戏（即 OpenRA 模组）提供了一个通用平台。
 
-This means that OpenRA is not restricted by the technical limitations of the original closed-source games: it includes native support for modern operating systems and screen resolutions (including Windows 10, macOS, and most Linux distros) without relying on emulation or binary hacks, and features integrated online multiplayer.
+这意味着 OpenRA 不受原始闭源游戏技术限制：它原生支持现代操作系统和屏幕分辨率（包括 Windows 10、macOS 及大多数 Linux 发行版），无需依赖模拟或二进制破解，并集成在线多人游戏。
 
-Make sure to checkout their [Home Page](https://openra.net).
+一定要去看看他们的 [Home Page](https://openra.net)。
 
-## Server Ports
+## 服务器端口
 
-OpenRA requires a single port
+OpenRA 需要单一端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 5500    |
+|游戏 |5500 |
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

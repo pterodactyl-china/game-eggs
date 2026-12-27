@@ -1,21 +1,21 @@
-# Renown
-Renown is an intense medieval multiplayer survival experience set in a vast, ever-evolving world. Whether alone or rallying allies, gather resources, build powerful strongholds, and engage in brutal battles for dominance.
+# 声望
+《Renown》是一款紧张刺激的中世纪多人生存体验，背景设定在一个广阔且不断演变的世界里。无论是独自一人还是召集盟友，收集资源、建设坚固据点，并参与残酷的争夺霸权之战。
 
-> [!WARNING]
-> The "Direct" connection option is currently broken with no ETA for a fix. You will need to enable public listing and connect via the server list. Set a password to keep it secure.
+> [!警告]
+> “直接”连接选项目前坏了，也没有修复时间。你需要启用公开列表，并通过服务器列表进行连接。设置密码以保证安全。
 
 
-## System Requirements
+## 系统要求
 | | |
 | --- | --- |
-| RAM | 5GB+ |
-| Storage | 15 GB |
+|内存 |5GB+ |
+|存储 |15 GB |
 
-## Server Ports
+## 服务器端口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 7777 |
-| Query Port    | 27015   |
-| Beacon Port | 9999 |
-| RCON Port | 25575 |
+|游戏 |7777 |
+|查询端口 |27015 |
+|灯塔港 |9999 |
+|RCON 端口 |25575 |

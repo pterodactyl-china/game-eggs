@@ -1,14 +1,14 @@
-# NanoLimbo
+# 纳米中境
 
-A lightweight minecraft limbo server, written on Java with Netty. The main goal of the project is maximum simplicity with a minimum number of sent and processed packets. This limbo is empty, there are no ability to set schematic building since this is not necessary. You can send useful information in chat or BossBar.
-No plugins, no logs. The server is fully clear. It only able keep a lot of players while the main server is down.
+一个轻量级的 Minecraft Limbo 服务器，用 Java 和 Netty 一起编写。该项目的主要目标是实现最大简化，同时减少发送和处理的数据包数量。这个中间地带是空的，无法设置示意图建筑，因为这并非必要。你可以在聊天或BossBar中发送有用的信息。
+没有插件，没有日志。服务器完全清空。它只能在主服务器宕机时保留大量玩家。
 
 [NanoLimbo Github](https://github.com/Nan1t/NanoLimbo)
 
-## Server Ports
+## 服务器端口
 
-The nanolimbo server requires a single port for access (default 25565).
+nanolimbo服务器需要单端口进行访问（默认端口25565）。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

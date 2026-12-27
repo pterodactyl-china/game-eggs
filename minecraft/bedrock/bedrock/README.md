@@ -1,24 +1,24 @@
-# Minecraft Bedrock
+# Minecraft 基岩
 
-The official Minecraft Bedrock (Formerly Minecraft Pocket Edition) server.
+官方的 Minecraft Bedrock（前身为 Minecraft Pocket Edition）服务器。
 
-This is an alpha release server from the mojang team.
+这是 mojang 团队发布的 alpha 版本服务器。
 
-### Server Ports
+### 服务器端口
 
-Bedrock requires a single port (default 19132)
+Bedrock 需要单端口（默认 19132）
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 19132    |
+|游戏 |19132 |
 
-### Known Issues
-Also see the [Mojang Issue tracker](https://bugs.mojang.com/projects/BDS/issues/)
+### 已知问题
+另见 [Mojang Issue tracker](https://bugs.mojang.com/projects/BDS/issues/)
 
-* On start the server will report is is listening on port 19132 but is listening on the correct port
-* Constant `NO LOG FILE` in the console before every log line.
-* Server chat is not printed to the console.
-* when you set ops in game they do not get saved.
+* 启动时，服务器会报告正在监听端口19132，但监听的是正确的端口
+* 控制台中每条日志行前持续显示 `NO LOG FILE`。
+* 服务器聊天未打印到控制台。
+* 当你在游戏里设置行动者时，他们不会被保存。
 
 ### arm64
-* The arm64 may not perform as expected due to the amd64 to arm emulaton.
+* 由于 AMD64 用于 Arm Emulaton，arm64 可能表现不如预期。

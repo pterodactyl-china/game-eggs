@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-01-25T15:56:40+00:00",
-    "name": "Empyrion: Galactic Survival",
+    "name": "银河帝国：星系生存",
+    "name_en": "Empyrion: Galactic Survival",
     "author": "eggs@purpleflaghosting.com",
-    "description": "Build and explore in a true space sandbox survival adventure. Construct mighty capital vessels, sprawling planetary settlements, and vast space stations in your galactic journey to discover the mysteries of Empyrion!",
+    "description": "在真正的太空沙盒生存冒险中建造和探索。在银河之旅中建造强大的旗舰、广阔的行星定居点和庞大的太空站，探索《Empyrion》的奥秘！",
     "features": [],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "cd DedicatedServer ; wine EmpyrionDedicated.exe -batchmode -nographics -logFile ..\/Logs\/server\/server.log & PID=$! ; tail -c0 -F ..\/Logs\/server\/server.log & until nc -z 127.0.0.1 {{TELNET_PORT}}; do sleep 1;done ; telnet -E 127.0.0.1 {{TELNET_PORT}} ; wait $PID",
@@ -22,14 +23,14 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Steam App ID",
+            "name": "Steam 应用 ID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "530870",
@@ -39,7 +40,7 @@
             "field_type": "text"
         },
         {
-            "name": "Windows Install",
+            "name": "安装 Windows 版",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -49,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "Wine Debug",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Telnet Port",
-            "description": "DO NOT expose to the internet. Used internally for console connection.",
+            "name": "Telnet 端口",
+            "description": "千万不要让自己暴露在互联网上。用于主机连接的内部使用。",
             "env_variable": "TELNET_PORT",
             "default_value": "1030",
             "user_viewable": false,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Server name to show in the server list.",
+            "name": "服务器名称",
+            "description": "在服务器列表中显示的服务器名称。",
             "env_variable": "SERVER_NAME",
             "default_value": "A Pterodactyl Server",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Description",
-            "description": "Server info, can contain [b]bold[\/b] text or a [u][url=empyriongame.com]link[\/url][\/u].",
+            "name": "服务器描述",
+            "description": "服务器信息可以包含 [b]bold[\/b] 文本或 [u][url=empyriongame.com]link[\/url][\/u]。",
             "env_variable": "SERVER_DESCRIPTION",
             "default_value": "An Empyrion Galactic Survival server hosted on Pterodactyl.",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Seed",
-            "description": "The seed determines how the world is procedurally generated - the same seed means the same world",
+            "name": "世界种子",
+            "description": "种子决定了世界如何程序生成——同一个种子意味着同一个世界",
             "env_variable": "GAME_SEED",
             "default_value": "1011345",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "Max number of players",
+            "name": "最大玩家数",
+            "description": "最大玩家人数",
             "env_variable": "MAX_PLAYERS",
             "default_value": "8",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Public",
-            "description": "Disable if you want to hide your server in the Server Browser. If server is not visible you can connect via IP or via joining a friend's game.",
+            "name": "公众",
+            "description": "如果你想在服务器浏览器中隐藏服务器，请禁用。如果服务器不可见，你可以通过IP连接，或者加入朋友的游戏。",
             "env_variable": "SERVER_PUBLIC",
             "default_value": "true",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "Password required to enter the server.",
+            "name": "服务器密码",
+            "description": "进入服务器需要密码。",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam Beta ID",
-            "description": "Installs beta branch if specified.",
+            "name": "Steam 测试分支 ID",
+            "description": "如指定，安装测试版分支。",
             "env_variable": "SRCDS_BETAID",
             "default_value": "",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "Allowed Blueprints",
-            "description": "None = Blueprint system completely disabled, StockOnly = only stock blueprints can be produced, All = all types allowed (default)",
+            "name": "允许的蓝图",
+            "description": "None = 完全禁用蓝图系统，StockOnly = 只能生成原版蓝图，All = 允许的所有类型（默认）",
             "env_variable": "ALLOWED_BLUEPRINTS",
             "default_value": "All",
             "user_viewable": true,
@@ -149,8 +150,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Heartbeat",
-            "description": "Timeout in seconds after which a playfield server process will be killed (and all players on it disconnected) if it does no longer send heartbeat messages to the dedi. Set 0 to disable this feature",
+            "name": "服务器心跳",
+            "description": "超时时间为秒数，之后如果游戏场服务器进程不再向 dedi 发送心跳消息，服务器进程将被终止（所有玩家断开连接）。设置为 0 以禁用此功能",
             "env_variable": "SERVER_HEARTBEAT",
             "default_value": "15",
             "user_viewable": true,
@@ -159,8 +160,8 @@
             "field_type": "text"
         },
         {
-            "name": "Timeout Booting PfServer",
-            "description": "Monitors booting playfield server processes, kills them if they time out (time in seconds, 0 = disabled). This is a conservative default, for faster servers 60 seconds should be ok",
+            "name": "超时启动 PfServer",
+            "description": "监控启动 Playfield 服务器进程，如果它们超时（时间以秒为单位，0 = 禁用）则关闭进程。这是保守的默认值，对于速度较快的服务器来说，60秒应该没问题",
             "env_variable": "TIMEOUT_BOOTING_PF_SERVER",
             "default_value": "90",
             "user_viewable": true,
@@ -169,8 +170,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Mode",
-            "description": "Survival or Creative.",
+            "name": "游戏模式",
+            "description": "生存还是创造力。",
             "env_variable": "GAME_MODE",
             "default_value": "Survival",
             "user_viewable": true,
@@ -179,7 +180,7 @@
             "field_type": "text"
         },
         {
-            "name": "EAC Active",
+            "name": "启用 EAC 反作弊",
             "description": "",
             "env_variable": "EAC_ACTIVE",
             "default_value": "true",
@@ -189,8 +190,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Allowed Size Class",
-            "description": "Restrict allowed Blueprint size class: restricted types are not allowed to be produced or spawned 1 = allow only small blueprints, ... , 10 = allow very large blueprints, ..., 50 = allow gigantic blueprints, ... , 0 = no limits. Warning: large blueprints can have very strong performance impact!",
+            "name": "最大允许尺寸类别",
+            "description": "限制允许的蓝图尺寸等级：不允许生产或生成受限类型 1 = 只允许小型蓝图，...， 10 = 允许非常大的蓝图， ...， 50 = 允许巨型蓝图， ...， 0 = 无限制。警告：大型蓝图可能对性能产生非常强的影响！",
             "env_variable": "MAX_ALLOWED_SIZE_CLASS",
             "default_value": "10",
             "user_viewable": true,
@@ -199,8 +200,8 @@
             "field_type": "text"
         },
         {
-            "name": "Custom Scenario",
-            "description": "Enable custom scenario. Name of custom scenario from folder Content\\Scenarios.",
+            "name": "自定义场景",
+            "description": "启用自定义场景。来自 Content\\Scenarios 文件夹中的自定义场景名称。",
             "env_variable": "CUSTOM_SCENARIO",
             "default_value": "Default Multiplayer",
             "user_viewable": true,
@@ -209,8 +210,8 @@
             "field_type": "text"
         },
         {
-            "name": "Save Name",
-            "description": "Determines name of the save game.",
+            "name": "存档名称",
+            "description": "决定存档名称。",
             "env_variable": "GAME_NAME",
             "default_value": "DediGame",
             "user_viewable": true,

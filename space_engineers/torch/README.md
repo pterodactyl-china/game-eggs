@@ -1,53 +1,53 @@
-# Space Engineers Torch Server
+# Space Engineers 火炬服务器
 
-### Author & Contributers
-| Name        | Github Profile  |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |
 | ------------- |-------------|
-|   gOOvER   | https://github.com/gOOvER |
+|gOOvER |https://github.com/gOOvER |
 
 
-## Description
-Torch is the successor to SE Server Extender and gives server admins the tools they need to keep their Space Engineers servers running smoothly. It features a user interface with live management tools and a plugin system so you can run your server exactly how you'd like. Torch is still in early development so there may be bugs and incomplete features.
+## 描述
+Torch 是 SE Server Extender 的继任者，为服务器管理员提供了保持 Space Engineers 服务器顺畅运行所需的工具。它配备了带有实时管理工具的用户界面和插件系统，让你能完全按照自己的喜好运行服务器。Torch 还处于早期开发阶段，所以可能会有 bug 和不完整的功能。
 
-**NOTE**
-Because of the winetricks installation, the install process could take some time. Likewise, the first start of the server takes its time.
+**注意**
+由于安装 winetricks，安装过程可能会花费一些时间。同样，服务器的第一次启动也需要时间。
 
-**SPECIAL NOTE**
-When installed, the Server loads a base World and config from this repo. ONLY THIS WORLD IS SUPPORTED.
-Everything which is not defined in a variable could be edited directy in the config file /config/SpaceEngineers-Dedicated.cfg and config/Saves/World/Sandbox.sbc
+**特别说明**
+安装后，服务器会从该仓库加载基础世界和配置。只有这个世界被支持。
+所有未定义在变量中的内容都可以直接编辑到配置文件 /config/SpaceEngineers-Dedicated.cfg 和 config/Saves/World/Sandbox.sbc 里。
 
-## Server Ports
+## 服务器端口
 
-Default server ports are listed below, but the Main, STEAM and API port can be any port. 
+默认服务器端口如下所示，但主端口、Steam 和 API 端口可以是任意端口。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 27016   |
-| Steam | 8766    |
-| API   | 8081    |
+|游戏 |27016 |
+|Steam |8766 |
+|API |8081 |
 
-## Minumum server settings
+## 最小服务器设置
 
 ### RAM
 
-This server requires about 6GB.
+这台服务器大约需要 6GB。
 
-Based on the information provided by the developer: [See here](https://www.spaceengineersgame.com/dedicated-servers/)
+根据开发者提供的信息：[See here](https://www.spaceengineersgame.com/dedicated-servers/)
 
-### Disk
+### 磁盘
 
-This server uses about 7GB of diskspace.
+此服务器约占用 7GB 磁盘空间。
 
-### Updating
+### 更新
 
-Because some logic in this egg changed. Already made servers will manualy have to be updated.
+因为这个预设里的一些逻辑发生了变化。已经建好的服务器需要手动更新。
 
-**This has to be done manual for every server!!**
+**这必须为每个服务器手动完成！！**
 
-1. Stop the server.
-2. Update the already impored egg to the newer version.
-3. Change the startup (on the startup tab on the admin side) of the already made server's to: `export WINEDLLOVERRIDES="mscoree=n,b;mshtml=n,b"; wine /home/container/Torch.Server.exe -noupdate -nogui -console`
-4. Change on the same tab (bottom left) the docker image to: `ghcr.io/Ptero-Eggs/yolks:wine_latest`
-5. Change the contence of the variable `WINETRICKS_RUN` to: `vcrun2022 corefonts dotnet48`
-6. Remove the `.wine` and `.cache` folder.
-7. Start the server again.
+1. 停止服务器。
+2. 把已经要求的预设更新到新版。
+3. 将已创建服务器的启动时间（在管理员侧的启动选项卡中）更改为：`export WINEDLLOVERRIDES="mscoree=n,b;mshtml=n,b"; wine /home/container/Torch.Server.exe -noupdate -nogui -console`
+4. 在同一标签页（左下角）将 Docker 图像更改为：`ghcr.io/Ptero-Eggs/yolks:wine_latest`
+5. 将变量 `WINETRICKS_RUN` 的相关条件更改为：`vcrun2022 corefonts dotnet48`
+6. 删除 `.wine` 和 `.cache` 文件夹。
+7. 重新启动服务器。

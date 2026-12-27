@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2024-04-01T12:29:54+02:00",
-    "name": "starmade",
+    "name": "星际制造",
+    "name_en": "starmade",
     "author": "contact@hunters-tavern.de",
-    "description": "starmade",
+    "description": "星际制造",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:java_16": "ghcr.io\/pterodactyl\/yolks:java_16"
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16"
     },
     "file_denylist": [],
     "startup": "java -Xms128m -Xmx{{SERVER_MEMORY}}m -jar {{SERVER_JARFILE}} -server -port:{{SERVER_PORT}}",
@@ -29,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "Server Jarfile",
+            "name": "服务器 Jarfile",
             "description": "",
             "env_variable": "SERVER_JARFILE",
             "default_value": "StarMade.jar",

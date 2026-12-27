@@ -1,11 +1,11 @@
-# gomint
+# Gomint
 
-Easy-to-use, highly configurable Minecraft Bedrock Edition  server software with the ability to sustain in a low-resource environment.
+易于使用、高度可配置的 Minecraft Bedrock Edition 服务器软件，具备在低资源环境中的可持续发展能力。
 
-### Server Ports
+### 服务器端口
 
-Bedrock server require a single port (default 19132)
+Bedrock 服务器需要单端口（默认端口 19132）
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 19132    |
+|游戏 |19132 |

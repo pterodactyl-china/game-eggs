@@ -1,16 +1,16 @@
-# Left 4 Dead 2
+# 求生之路2
 
-## From their [Website](https://www.l4d.com/)
+## 来自他们的 [Website](https://www.l4d.com/)
 
-Set in the zombie apocalypse, Left 4 Dead 2 (L4D2) is the highly anticipated sequel to the award-winning Left 4 Dead, the #1 co-op game of 2008.
+故事背景设定在丧尸末日，《求生之路2》（L4D2）是备受期待的续作，继2008年获奖的#1合作游戏《求生之路》之后。
 
-### Server Ports
+### 服务器端口
 
-L4D 2 servers require 1 port to be open. The port can be safely changed to any other.
+L4D 2 服务器需要开启 1 个端口。端口可以安全地更改为任何其他端口。
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
+|游戏/rcon |27015 |
 
-## Steam Download [SteamStore](https://store.steampowered.com/app/550/Left_4_Dead_2/)
+## Steam 下载 [SteamStore](https://store.steampowered.com/app/550/Left_4_Dead_2/)
 

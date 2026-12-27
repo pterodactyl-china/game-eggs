@@ -1,27 +1,27 @@
-# No One Survived
+# 无人幸存
 
 [STEAM](https://store.steampowered.com/app/1963370/No_One_Survived/)
 
-This is a multiplayer cooperative open world construction survival sandbox game, where you and your friends must find supplies and build shelters in this world. You have to keep an eye on your character's needs state at all times, a bad state is likely to lead to death.
+这是一款多人合作开放世界建造生存沙盒游戏，你和朋友们必须在这个世界中寻找补给并建造避难所。你必须时刻关注角色的需求状态，糟糕的状态很可能导致死亡。
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum required memory to run the server.
-2GB is recommended. 4GB+ is preferred
+运行服务器所需的最小内存。
+推荐2GB。4GB+ 优先
 
-## Minimum Sorage warning
+## 最低同志警告
 
-Minimum required storage to run the server.
-3GB is recommended.
+运行服务器所需的最低存储空间。
+建议3GB。
 
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 5761    |
-| Query   | 27015   |
+|游戏 |5761 |
+|查询 |27015 |
 
-Both TCP and UDP
+TCP 和 UDP 都支持

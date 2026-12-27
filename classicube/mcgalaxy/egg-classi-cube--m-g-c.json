@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-01-25T22:40:58+00:00",
-    "name": "ClassiCube(MGC)",
+    "name": "ClassiCube（MGC 我的世界经典版服务端）",
+    "name_en": "ClassiCube(MGC)",
     "author": "panel@qoutsy.33mail.com",
-    "description": "Debian based MCGalaxy Egg.",
+    "description": "基于 Debian 的 MCGalaxy Egg。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:mono_latest": "ghcr.io\/pterodactyl\/yolks:mono_latest"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono MCGalaxyCLI.exe",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nDOWNLOAD_URL=\"https:\/\/cdn.classicube.net\/client\/mcg\/release\/MCGalaxy.zip\"\r\n\r\necho -e \"Downloading MCGalaxy from ${DOWNLOAD_URL}...\"\r\ncurl -ssL -o mcgalaxy.zip \"${DOWNLOAD_URL}\"\r\n\r\nif [ $? -ne 0 ]; then\r\n    echo \"Failed to download the file. Exiting.\"\r\n    exit 1\r\nfi\r\n\r\necho \"Extracting MCGalaxy...\"\r\nunzip -j mcgalaxy.zip\r\nrm mcgalaxy.zip\r\nchmod +x *.dll *.exe\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server Name",
-            "description": "Specify the server name",
+            "name": "服务器名称",
+            "description": "指定服务器名称",
             "env_variable": "HOSTNAME",
             "default_value": "Pterodactyl Server",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "MOTD",
-            "description": "Specify the message of the day",
+            "name": "服务器 MOTD",
+            "description": "指定当天消息",
             "env_variable": "MOTD",
             "default_value": "Welcome to the server",
             "user_viewable": true,

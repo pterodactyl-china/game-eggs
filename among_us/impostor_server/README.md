@@ -1,18 +1,18 @@
-# Among Us - Impostor Server
+# Among Us - 冒名顶替服务器
 
-## From their [Github](https://github.com/AeonLucid/Impostor)
+## 来自他们的 [Github](https://github.com/AeonLucid/Impostor)
 
-Impostor is one of the first Among Us private servers, written in C#.
-There are no special features at this moment, the goal is aiming to be as close as possible to the real server, for now. In a later stage, making modifications to game logic by modifying GameData packets can be looked at.
+Impostor 是最早使用 C# 编写的 Among Us 私有服务器之一。
+目前没有特别功能，目前的目标是尽可能接近真实服务器。在后续阶段，可以通过修改 GameData 数据包来对游戏逻辑进行修改。
 
-## Install notes
+## 安装说明
 
-You MUST use Port 22023 for the Master Server. To host multiple servers, please read [Impostor Multiple Servers Documentation](https://github.com/Impostor/Impostor/blob/master/docs/Running-the-server.md#multiple-servers).
+您必须为主服务器使用端口22023。如需托管多台服务器，请阅读 [Impostor Multiple Servers Documentation](https://github.com/Impostor/Impostor/blob/master/docs/Running-the-server.md#multiple-servers)。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 22023   |
+|游戏 |22023 |

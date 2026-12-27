@@ -1,19 +1,19 @@
-# HLDS Servers
+# HLDS服务器
 
-This is for older games like CS 1.6 (default game) and other servers that still run on the older HLDS server under id 90
+这是针对较老的游戏，比如 CS 1.6（默认游戏）以及其他仍在旧 HLDS 服务器上运行、ID 90 的服务器
 
 # ReHLDS
 
-ReHLDS is a reverse engineered build of the original HLDS (build 6152/6153), and provides a number of fixes and improvements over the vanilla engine files, while remaining compatible with vanilla clients.
+ReHLDS 是对原始 HLDS（构建 6152/6153）的逆向工程版本，在与原版客户端兼容的同时，提供了多项修复和改进，相较于原版引擎文件。
 
-Github: https://github.com/dreamstalker/rehlds
+GitHub：https://github.com/dreamstalker/rehlds
 
-## Server Ports
+## 服务器端口
 
-HLDS servers require up to 6 ports
+HLDS 服务器最多需要 6 个端口
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game/rcon | 27015   |
-| HLTV      | 27020   |
-| VAC       | 26900   |
+|游戏/rcon |27015 |
+|HLTV |27020 |
+|VAC |26900 |

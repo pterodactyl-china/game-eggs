@@ -1,26 +1,26 @@
 # Automobilista 2
 
-Steam description :  Automobilista 2 is all the racing simulators you ever wanted - in just one. An incredibly diverse collection of cars and tracks cohesively simulated, featuring incredible graphics and audio quality, dynamic weather and track conditions and the best VR support for a racing experience like no other.
+Steam 简介：Automobilista 2 集了你梦寐以求的所有赛车模拟游戏——仅限一款。极其多样化的车辆和赛道集合，完整模拟，拥有出色的画面和音频质量、动态天气和赛道状况，以及最强的VR支持，带来无与伦比的竞速体验。
 
-## Minimum RAM warning
+## 最低内存警告
 
-Minimum RAM requirement of 512MB, with 1GB+ being recommended
+最低内存需求为 512MB，建议 1GB+
 
-## Minimum Storage warning
+## 最低存储警告
 
-Automobilista 2 required at least 2GiB.
+Automobilista 2 至少需要 2GiB。
 
-## Server Ports
+## 服务器端口
 
-Automobilista 2 requires three ports to run. Hostport is always the default Allocation Port!
+Automobilista 2需要三个端口才能运行。主机端口始终是默认的分配端口！
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| SteamPort   | 8766   |
-| Hostport(Default Allocation Port)    | 27015   |
-| queryPort   | 27016   |
+|SteamPort |8766 |
+|Hostport（默认分配端口）|27015 |
+|查询端口 |27016 |
 
 
-### Notes
+### 注释
 
-All Ports can be changed
+所有端口均可更改

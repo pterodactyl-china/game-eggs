@@ -1,12 +1,12 @@
-# The Isle Evrima
+# 埃夫里玛岛
 
-The Isle is an open beta with an open-world survival game where players choose from three factions in an attempt to survive a fierce island. Hunt. Prey. Survive.
+《The Isle》是一个开放测试版，游戏中开放世界生存游戏，玩家从三个阵营中选择，试图在这座凶猛的岛屿上生存。狩猎。猎物。活下去。
 
-### Server Ports
-The Isle requires 3 ports
+### 服务器端口
+岛需要3个端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 7777    |
-| Rcon  | 9999    |
-| Queue | 10000   |
+|游戏 |7777 |
+|Rcon |9999 |
+|排队 |10000 |

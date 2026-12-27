@@ -1,27 +1,27 @@
-# Foundry
+# 铸造厂
 
-### Game Description
+### 游戏简介
 
-Build a factory optimized to perfection or an artistic masterpiece in an infinite voxel world. Mine and harvest resources, automate your ever-growing production lines and manage complex systems while researching your way to mechanical mastery in FOUNDRY.
+建造一座完美优化的工厂，或者在无限体素世界中打造一件艺术杰作。在《FOUNDRY》中开采和收割资源，自动化不断扩展的生产线，管理复杂系统，同时通过研究迈向机械精通。
 
-### Useful links
+### 有用链接
 
-Steam: https://store.steampowered.com/app/983870/FOUNDRY/
-Homepage: https://www.paradoxinteractive.com/games/foundry/about
-More server info: https://dedicated.foundry-game.com/
+Steam：https://store.steampowered.com/app/983870/FOUNDRY/
+主页：https://www.paradoxinteractive.com/games/foundry/about
+更多服务器信息：https://dedicated.foundry-game.com/
 
-### Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   gOOvER   | https://github.com/gOOvER | [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
+|gOOvER |https://github.com/gOOvER |[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
 
 
-### Server Ports
+### 服务器端口
 
-Foundry requires up to 2 ports. You can choose every port you want.
+Foundry最多需要两个端口。你可以选择所有你想要的端口。
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    |     3724     |
-| Query     |     27015     |
+|游戏 |    3724 |
+|查询 |    27015 |
 

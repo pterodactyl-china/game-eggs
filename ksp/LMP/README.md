@@ -1,26 +1,26 @@
 # Kerbal Space Program - LunaMultiplayer
 
-### Game Description
-[LunaMultiplayer (LMP)](https://github.com/LunaMultiplayer/LunaMultiplayer) is a multiplayer mod for **Kerbal Space Program** that allows multiple players to explore the same universe together.  
-This egg provides an easy way to deploy the **LunaMultiplayer dedicated server** using Pterodactyl.
+### 游戏简介
+[LunaMultiplayer (LMP)](https://github.com/LunaMultiplayer/LunaMultiplayer) 是一个针对《Kerbal Space Program》的多人模组，允许多名玩家一起探索同一个宇宙。
+这个预设提供了使用 Pterodactyl 部署 **LunaMultiplayer 专用服务器**的简便方式。
 
 ---
 
-## Server Ports
-| Port | Default | Description |
+## 服务器端口
+|端口 |默认 |描述 |
 |------|----------|-------------|
-| Game | 8800 | LMP game communication |
+|游戏 |8800 |LMP比赛沟通 |
 
-> [!IMPORTANT]
+> [!重要]
 > 
->When Changing difficulty you get the message :
+>更改难度时，你会收到提示：
 >
->"Your GameplaySettings file is different than your GeneralSettings - Difficulty value.
+>“你的 GameplaySettings 文件和你的 GeneralSettings - Difficulty 值不同。
 >  
->So the difficulty setting will be set as "Custom".
+>所以难度设置会被设置为“自定义”。
 > 
->In case you want to use the default setting values for the difficulty you have chosen.
+>如果你想使用所选难度的默认设置值。
 > 
->Remove the GameplaySettings.xml file so it's recreated again."
+>删除GameplaySettings.xml文件，这样才能重新创建。”
 >
-Other settings can be changed inside the LMPServer/Config directory.
+其他设置可以在 LMPServer/Config 目录内更改。

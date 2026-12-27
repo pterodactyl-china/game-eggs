@@ -1,15 +1,15 @@
-# Medal of Honor: Allied Assault
+# 荣誉勋章：盟军突击
 
-Medal of Honor: Allied Assault is a first-person shooter video game developed by 2015, Inc.
+《荣誉勋章：盟军突击》是一款由2015公司开发的第一人称射击游戏。
 
-### Server Ports
+### 服务器端口
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| Game | 12203   |
+|游戏 |12203 |
 
-This egg uses the Unofficial MoH:AA 1.12 Patch that addes several features and security updates to allow a fair multiplayer experience.
+本预设使用了非官方 MoH：AA 1.12 补丁，增加了多项功能和安全更新，以提供公平的多人游戏体验。
 
-Ones the server is installed you can check the File Manager for `Medal of Honor Reborn Patch Documentation RC3.5.1.pdf` for more information.
+服务器安装完成后，你可以查看 `Medal of Honor Reborn Patch Documentation RC3.5.1.pdf` 的文件管理器以获取更多信息。
 
-Check the `main/server.cfg` in the File Manager for more configuration options.
+在文件管理器中检查 `main/server.cfg` 以获取更多配置选项。

@@ -1,32 +1,32 @@
-# BATTALION: Legacy
+# BATTALION：遗产
 
-## From their [Steam Depot](https://steamdb.info/app/805140)
+## 来自他们的 [Steam Depot](https://steamdb.info/app/805140)
 
-## Documentation
+## 文档
 
-BATTALION: Legacy recaptures the core of classic shooters in the final iteration of Battalion 1944. Return to the simple days of playing first person shooters with your friends. Grab your bolt action rifle in 'rifles only' mode or compete in 5v5 Search and Destroy.
-## Install notes
+《BATTALION： Legacy》在《Battalion 1944》的最终版本中重新捕捉了经典射击游戏的核心。回到和朋友一起玩第一人称射击游戏的简单日子吧。在“仅限步枪”模式中拿起你的栓动步枪，或者参加5v5搜索与摧毁模式。
+## 安装说明
 
-The only issue with this egg is that server name appears with a ] in the end, for example: if you set the name to "Test", in the game it'll display as "Test]", the reason for this in unknown. 
-## Installation/System Requirements
+这个预设唯一的问题是服务器名最后会显示一个 ]，比如：如果你把名称设为“Test”，游戏里会显示为“Test]”，原因不明。
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | No ARM support(?) | |
-| RAM | 1GiB | 2GiB |
-| Storage | 2GB | - |
-| Network | 1Mbit/s | 3Mbit/s |
-| Game Ownership | No | - |
+|处理器 |不支持 ARM | | |
+|RAM |1GiB |2GiB |
+|存储 |2GB |- |
+|网络 |1Mbit/s |3Mbit/s |
+|游戏所有权 |不 |- |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
-| Query   | 27016   |
+|游戏 |27015 |
+|查询 |27016 |
 
-### Notes
+### 注释
 
-Game and Query port can be anything, but they're both required.
+游戏和查询移植可以是任何东西，但它们都是必填的。

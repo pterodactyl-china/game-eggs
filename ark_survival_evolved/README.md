@@ -1,25 +1,25 @@
-# Ark: Survival Evolved
+# 方舟：生存进化
 
-Steam Description :
-As a man or woman stranded naked, freezing and starving on the shores of a mysterious island called ARK, you must hunt, harvest resources, craft items, grow crops, research technologies, and build shelters to withstand the elements. Use your cunning and resources to kill or tame & breed the leviathan dinosaurs and other primeval creatures roaming the land, and team up with or prey on hundreds of other players to survive, dominate... and escape!
+Steam 描述：
+作为一个赤裸裸地困在名为ARK的神秘岛屿海岸上、冻得发抖又挨饿的男人或女人，你必须狩猎、采集资源、制作物品、种植农作物、研究科技，并建造避难所以抵御恶劣天气。利用你的智慧和资源去杀死、驯服并繁殖游荡在大地上的巨兽恐龙和其他原始生物，并与数百名玩家结盟或猎食，以求生存、统治......逃跑！
 
-## Recommended server settings
+## 推荐服务器设置
 
-### Minimum RAM
+### 最小内存
 
-This server requires about 4096M to run with no players on a default map. Although it is recommended to run 6144M by the ARK creators, specific DLC maps will increase this requirement, such as Genesis 2 requiring over 13,440M to start.
+这个服务器在默认地图上无玩家的情况下运行大约需要 4096M 码。虽然ARK的创作者建议运行6144M，但某些DLC地图会提高这一要求，比如Genesis 2起始需要超过13,440M。
 
-See the following - <https://ark.gamepedia.com/Dedicated_Server_Setup#Hardware>
+参见以下内容 - <https://ark.gamepedia.com/Dedicated_Server_Setup#Hardware>
 
 ### RCON
 
-The server requires a local RCON connection to function. You will see RCON connection refused messages until the server has successfully started and connects to the RCON, which can take anywhere from 10 to 20 minutes. The RCON Port is only required for external RCON connections.
+服务器需要本地 RCON 连接才能正常运行。在服务器成功启动并连接到 RCON 之前，您将看到 RCON 连接被拒绝的消息，这可能需要 10 到 20 分钟不等。RCON 端口仅用于外部 RCON 连接。
 
-## Server Ports
+## 服务器端口
 
-| Port            | Default |
+|端口 |默认 |
 | --------------- | ------- |
-| Game            | 7777    |
-| Raw UDP         | 7778    |
-| Query           | 27015   |
-| RCON (optional) | 27020   |
+|游戏 |7777 |
+|原始 UDP |7778 |
+|查询 |27015 |
+|RCON（可选）|27020 |

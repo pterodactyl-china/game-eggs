@@ -1,15 +1,15 @@
-# Among Us - BetterCrewLink Server
+# Among Us - BetterCrewLink 服务器
 
-## From their [Github](https://github.com/OhMyGuus/BetterCrewLink)
+## 来自他们的 [Github](https://github.com/OhMyGuus/BetterCrewLink)
 
-This project implements proximity voice chat in Among Us. Everyone in an Among Us lobby with this program running will be able to communicate over voice in-game, with no third-party programs required. Spatial audio ensures that you can only hear people close to you.
+本项目在《Among Us》中实现了近距离语音聊天功能。在运行此程序的《Among Us》大厅中，所有玩家都能通过游戏内语音进行交流，无需第三方程序。空间音频确保你只能听到身边的人。
 
-## Server Port
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default (HTTPS enabled) | default (HTTPS disabled) |
+|端口 |默认（启用 HTTPS）|默认（禁用 HTTPS）|
 |---------|---------|---------|
-| Game    | 443    | 9736    |
+|游戏 |443 |9736 |
 
-Default port is 443 if HTTPS is enabled, and 9736 if not. But you can change to any port or domain/ip in the egg
+如果启用了 HTTPS，默认端口为 443，未启用则为 9736。但你可以在预设里切换到任何端口或域/IP

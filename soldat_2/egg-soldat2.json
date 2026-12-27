@@ -6,11 +6,12 @@
     },
     "exported_at": "2025-06-16T15:45:13+02:00",
     "name": "Soldat 2",
+    "name_en": "Soldat 2",
     "author": "ptero@redbananaofficial.com",
-    "description": "Soldat 2 is a 2D deathmatch shooter with real guns, ragdoll violence and physics-based movement.",
+    "description": "Soldat 2是一款2D死亡竞赛射击游戏，有真实的枪支、布娃娃暴力和基于物理的动作。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/soldat2 Name={{SERVER_NAME}} Port={{SERVER_PORT}} WebSocketsPort={{WEBSOCKETS_PORT}} WebSocketsRconPort={{RCON_PORT}} MaxPlayers={{MAX_PLAYERS}} ServerPassword={{SERVER_PASSWORD}} RconPassword={{RCON_PASSWORD}}",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\n# download & extract server files\r\nwget -O soldat2-linuxserver-release.tar.gz \"https:\/\/dl.thd.vg\/soldat2-linuxserver-release.tar.gz\"\r\ntar -zxf soldat2-linuxserver-release.tar.gz\r\nrm soldat2-linuxserver-release.tar.gz\r\n\r\n# move content to \/mnt\/server\r\nmv soldat2-linuxserver-release\/* soldat2-linuxserver-release\/.* \/mnt\/server 2>\/dev\/null || true\r\nrm -r soldat2-linuxserver-release\r\n\r\ncd \/mnt\/server\r\nchmod +x .\/soldat2\r\n\r\necho -e \"-------------------------------------------------\"\r\necho -e \"Installation completed\"\r\necho -e \"-------------------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server name",
-            "description": "The name of your server (this will show in the master list) Do not include spaces",
+            "name": "服务器名称",
+            "description": "您的服务器名称（将在主列表中显示）不要包含空格",
             "env_variable": "SERVER_NAME",
             "default_value": "PterodactylServer",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "The amount of players that can join your server at once. Maximum is 12.",
+            "name": "最大玩家数",
+            "description": "一次可以加入你服务器的玩家数量。最多是12。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "12",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "WebSockets Port",
-            "description": "WebSockets port (optional). Use 0 to disable.",
+            "name": "WebSockets 端口",
+            "description": "WebSockets 端口（可选）。使用0来禁用。",
             "env_variable": "WEBSOCKETS_PORT",
             "default_value": "0",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "RCON WebSockets Port",
-            "description": "RCON WebSocket port (optional). Use 0 to disable.",
+            "name": "RCON WebSockets 端口",
+            "description": "RCON WebSocket 端口（可选）。使用0来禁用。",
             "env_variable": "RCON_PORT",
             "default_value": "0",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "RCON Password",
-            "description": "The password for RCON access.",
+            "name": "RCON 密码",
+            "description": "RCON 访问的密码。",
             "env_variable": "RCON_PASSWORD",
             "default_value": "RconPassword",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Greet Message",
-            "description": "This message is shown to players when they join.",
+            "name": "问候留言",
+            "description": "玩家加入时会显示此信息。",
             "env_variable": "GREET_MESSAGE",
             "default_value": "Welcome! Be friendly and have fun!",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Admin PlayFab ID",
-            "description": "Your Playfab ID will show up in the server logs as 1 YOUR_NAME joined the server [YOUR_PLAYFAB_ID])",
+            "name": "管理员 PlayFab ID",
+            "description": "你的 Playfab ID 会显示在服务器日志中，显示为 1 YOUR_NAME 加入服务器 [YOUR_PLAYFAB_ID]）",
             "env_variable": "ADMIN_PLAYFAB_ID",
             "default_value": "IDHere",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "If set, players must enter this password to join.",
+            "name": "服务器密码",
+            "description": "如果设置了，玩家必须输入此密码才能加入。",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "ServerPassword",
             "user_viewable": true,

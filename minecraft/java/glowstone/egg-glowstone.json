@@ -5,18 +5,19 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "Glowstone",
+    "name": "萤石",
+    "name_en": "Glowstone",
     "author": "support@pterodactyl.io",
-    "description": "Glowstone is an open-source server implementation for Minecraft: Java Edition 1.12.2 and up.",
+    "description": "Glowstone是适用于Minecraft：Java版1.12.2及更高版本的开源服务器实现。",
     "features": null,
     "docker_images": {
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 25": "ghcr.io\/pterodactyl\/yolks:java_25"
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25"
     },
     "file_denylist": [],
     "startup": "java -Xms768M -Xmx{{SERVER_MEMORY}}M -XX:+UseG1GC -jar {{SERVER_JARFILE}}",
@@ -35,8 +36,8 @@
     },
     "variables": [
         {
-            "name": "Server Jar File",
-            "description": "The name of the server jarfile to run the server with.",
+            "name": "服务器 Jar 文件",
+            "description": "用于运行服务器的服务器jar文件名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "glowstone.jar",
             "user_viewable": true,
@@ -45,8 +46,8 @@
             "field_type": "text"
         },
         {
-            "name": "Glowstone Version",
-            "description": "The version of Glowstone to download. If it ends in SNAPSHOT, it will attempt to download from the maven repository.",
+            "name": "Glowstone版本",
+            "description": "Glowstone的下载版本。如果以 SNAPSHOT 结尾，它将尝试从 maven 仓库下载。",
             "env_variable": "VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -55,8 +56,8 @@
             "field_type": "text"
         },
         {
-            "name": "GitHub User",
-            "description": "GitHub user to use for api calls.\r\n\r\nThis only needs to be set if you hit the GitHub API too often across multiple servers.",
+            "name": "GitHub用户",
+            "description": "用于 API 调用的 GitHub 用户。\r\n\r\n只有在你频繁访问多个服务器的 GitHub API 时，才需要设置这个设置。",
             "env_variable": "GITHUB_USER",
             "default_value": "",
             "user_viewable": false,
@@ -65,8 +66,8 @@
             "field_type": "text"
         },
         {
-            "name": "GitHub OAuth Token",
-            "description": "This can be either an OAuth or a Personal Access Token.\r\n\r\nThis is required for the install is you set a user.",
+            "name": "GitHub OAuth 令牌",
+            "description": "这可以是 OAuth 或个人访问令牌。\r\n\r\n这是安装时必须的，如果你设置了一个用户。",
             "env_variable": "GITHUB_OAUTH_TOKEN",
             "default_value": "",
             "user_viewable": false,
@@ -75,8 +76,8 @@
             "field_type": "text"
         },
         {
-            "name": "GitHub Package",
-            "description": "The repository to download from.",
+            "name": "GitHub 套件",
+            "description": "要下载的存储库。",
             "env_variable": "GITHUB_PACKAGE",
             "default_value": "GlowstoneMC\/Glowstone",
             "user_viewable": true,
@@ -85,7 +86,7 @@
             "field_type": "text"
         },
         {
-            "name": "Match",
+            "name": "比赛",
             "description": "",
             "env_variable": "MATCH",
             "default_value": "glowstone.jar",

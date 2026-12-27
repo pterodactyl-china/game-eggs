@@ -1,34 +1,34 @@
-# Counter-Strike 2
+# 反恐精英2
 
-Steam Description :
-For over two decades, Counter-Strike has offered an elite competitive experience, one shaped by millions of players from across the globe. And now the next chapter in the CS story is about to begin. This is Counter-Strike 2.
+Steam 描述：
+二十多年来，《反恐精英》一直为玩家带来了顶级的竞技体验，这一体验由来自全球数百万玩家共同塑造。现在，CS故事的下一章即将开始。这就是《反恐精英2》。
 
-## Install notes
+## 安装说明
 
-For CS2 Valve has decided to merge the game and server files. There will not be standalone dedicated server files.<br>
+对于CS2，Valve决定将游戏文件和服务器文件合并。不会有独立的专用服务器文件。<br>
 
-## Installation/System Requirements
+## 安装/系统要求
 
-|  | Minimum | Recommended |
+| |最低 |推荐 |
 |---------|---------|---------|
-| Processor | minim x86-64-v2 (with popcnt) | --- |
-| RAM | 2 GB | --- |
-| Storage | 33 GB | --- |
+|处理器 |Minim x86-64-v2（含 popcnt ） |--- |
+|RAM |2 GB |--- |
+|存储 |33 GB |--- |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
-| Source TV (Optional) | 27020 |
+|游戏 |27015 |
+|Source TV（可选）|27020 |
 
 ## RCON
 
-RCON is only accessible from external apps, NOT from the game client itself. It's broken in CS2.<br>
-If possible always use the Pterodactyl console to use your commands like ``map de_nuke`` or ``mp_restartgame 3``.<br>
+RCON 只能通过外部应用访问，不能直接通过游戏客户端访问。在 CS2.<br> 里它坏了
+如果可能的话，一定要用Pterodactyl控制台来使用你的命令，比如``map de_nuke``或者``mp_restartgame 3``.<br>
 
-## Notes
+## 注释
 
-Further install instructions can be found at the official [Documentation](https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers).
+更多安装说明可在官方 [Documentation](https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers) 上找到。

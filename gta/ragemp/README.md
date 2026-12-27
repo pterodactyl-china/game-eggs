@@ -1,13 +1,13 @@
 # Rage-MP
 
-The [Rage-MP](https://rage.mp/) GTA 5 dedicated server
-RAGE Multiplayer is an multiplayer modification for Grand Theft Auto V that is alternative to GTA Online.
+[Rage-MP](https://rage.mp/) GTA 5专用服务器
+RAGE 多人模式是《侠盗猎车手 V》的多人模式，作为《GTA Online》的替代选择。
 
-## Server Ports
+## 服务器端口
 
-Warband requires a 2 ports (default 22005, 22006)
+Warband需要2个端口（默认22005、22006）
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 22005    |
-| http    | 22006    |
+|游戏 |22005 |
+|http |22006 |

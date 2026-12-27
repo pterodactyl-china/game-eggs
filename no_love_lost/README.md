@@ -1,16 +1,16 @@
-# No Love Lost
+# 无爱之失
 
-Grab your ragtag crew & take up the Nectar Raiding trade on a dangerous planet that’s become all the rage! 
-In this PvPvE extraction game for 1-10 players, compete against enemy crews to harvest as much Nectar as possible before night falls. 
-But watch out, you're not the only one roaming this planet!
+带上你那支杂牌小队，在这颗如今风靡一时的危险星球上，开始从事蜜露掠夺的职业吧！
+在这款适合1-10名玩家的PvPvE提取游戏中，你要与敌方队伍竞争，在夜幕降临前尽可能多地采集甘露。
+但要小心，你并不是这个星球上唯一游荡的人！
 
-## Server Port
-| Port    | default |
+## 服务器端口
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
-| Query   | 27015   |
+|游戏 |7777 |
+|查询 |27015 |
 
-## Hardware Requirements
-| Storage | RAM     |
+## 硬件要求
+|存储 |RAM |
 |---------|---------|
-| 6.0GB   | 6.0GB   |
+|6.0GB |6.0GB |

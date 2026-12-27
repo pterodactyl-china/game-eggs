@@ -1,36 +1,36 @@
-# Longvinter
-Longvinter is a multiplayer, third-person sandbox game that implements Crafting, Farming, Building, Trading, and PVP.
+# 朗文特
+Longvinter 是一款多人、第三人称沙盒游戏，包含制作、农耕、建造、交易和 PVP 等功能。
 ___
 
-### Server Ports
+### 服务器端口
 
-- Default server ports are listed below, but all three ports can be changed freely.
-- **Note:** The query ports does not seem to be used at all at the moment (at least on the linux server).
+- 默认服务器端口如下所示，但这三个端口都可以自由更改。
+- **注意：** 查询端口目前似乎完全没有被使用（至少在 linux 服务器上是这样）。
 
-| Port | Default |
+|端口 |默认 |
 |---------|---------|
-| **Game (Primary Port in Pterodactyl)** | 7777 (UDP) |
-| Query | 27015 (UDP/TCP) |
-| Query +1 | 27016 (UDP/TCP) |
+|**游戏（Pterodactyl主端口）** |7777 （UDP） |
+|查询 |27015（UDP/TCP）|
+|查询 +1 |27016（UDP/TCP）|
 
 ___
 
-### Installation/System Requirements
+### 安装/系统要求
 
-|  | Minimum | 
+| |最低 |
 |---------|---------|
-| RAM | 2048 MiB |
-| Storage | 2 GB |
+|RAM |2048 MiB |
+|存储 |2 GB |
 
 ___
 
-### Known Errors/Warnings
+### 已知错误/警告
 
-The following errors or warnings you see in the console can safely be ignored:
+您在控制台中看到的以下错误或警告可以安全忽略：
 
 ```log
 [2022.05.15-00.07.35:353][508]LogEOS: Error: UpdateSession: 
 Successfully updated session 'Test' with ID '18exxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 ```
 
-↑ This error is displayed regularly, but does not affect the server functions. An  [open issue](https://github.com/Uuvana-Studios/longvinter-linux-server/issues/40) already exists in the developers repository.
+↑ 此错误会定期显示，但不会影响服务器功能。开发者仓库中已经存在一个 [open issue](https://github.com/Uuvana-Studios/longvinter-linux-server/issues/40)。

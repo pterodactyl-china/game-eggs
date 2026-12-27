@@ -1,33 +1,33 @@
 # tModLoader
 
-## From their [GitHub](https://github.com/tModLoader/tModLoader)
+## 来自他们的 [GitHub](https://github.com/tModLoader/tModLoader)
 
-tModLoader is essentially a mod that provides a way to load your own mods without having to work directly with Terraria's source code itself. This means you can easily make mods that are compatible with other people's mods, save yourself the trouble of having to decompile and recompile Terraria.exe, and escape from having to understand all of the obscure "intricacies" of Terraria's source code. It is made to work for Terraria 1.3+.
+tModLoader 本质上是一个模组，提供一种无需直接操作 Terraria 源代码即可加载自己模组的方式。这意味着你可以轻松制作与他人模组兼容的模组，省去反编译和重编译Terraria.exe的麻烦，也免于去理解《泰拉瑞亚》源代码中那些晦涩“复杂”的细节。它专为 Terraria 1.3+ 设计。
 
-## Install notes
+## 安装说明
 
-Due to rate limiting the console on the panel cannot keep up with the game console and the build will complete before the panel console may show it. Reloading the console will load it to the latest part of the log.
+由于速率限制，面板上的主机无法跟上游戏主机的进度，构建完成后面板控制台可能还没显示。重新加载控制台会加载到日志的最新部分。
 
-## Minimum RAM warning
+## 最低内存警告
 
-You may want to assign a minimum of 768 mb of RAM to a server as it will use around 650 mb to generate the world on the first start.
+你可能需要给服务器分配至少768 MB的内存，因为它第一次启动时生成世界大约会占用650 MB。
 
-## Server Ports
+## 服务器端口
 
-tModloader, like Terraria, only requires a single port to run. The default is 7777
+tModloader 和 Terraria 一样，只需要一个端口就能运行。默认值为 7777
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
+|游戏 |7777 |
 
-### Plugins may require ports to be added to the server.
+### 插件可能需要向服务器添加端口。
 
-## Extra Information
+## 额外信息
 
-If you want to download mods in the console, the startup command has to be changed.
+如果你想在控制台下载模组，必须更改启动命令。
 
-New startup:
+新创业公司：
 `./tModLoaderServer -ip 0.0.0.0 -port ${SERVER_PORT} -maxplayers ${MAX_PLAYERS} -savedirectory ~/ -tmlsavedirectory ~/saves -modpath ~/mods`
 
-This will remove the autocreate function, and will thus allow you to download mods and generate world.
-Afterwards, you can change it back with the correct world name to start automatic. Word name is set in the configuration panel.
+这样会移除自动创建功能，从而允许你下载模组并生成世界。
+之后，你可以用正确的世界名把它改回来，这样就能自动启动。Word 名称在配置面板中设置。

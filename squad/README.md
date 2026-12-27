@@ -1,15 +1,15 @@
-# Squad
+# 阵容
 
-Squad is an online multiplayer first-person shooter that aims to capture combat realism through communication and teamplay.
+《小队》是一款在线多人第一人称射击游戏，旨在通过沟通和团队合作来捕捉战斗的真实感。
 
-## Server Ports
+## 服务器端口
 
-Squad requires 5 ports
+小队需要5个端口
 
-| Port     | default |
+|端口 |默认 |
 |----------|---------|
-| Game     | 7787    |
-| game +1  | 7788    |
-| Query    | 27165   |
-| Query +1 | 27166   |
-| Beacon   | 15000   |
+|游戏 |7787 |
+|游戏 +1 |7788 |
+|查询 |27165 |
+|查询 +1 |27166 |
+|Beacon |15000 |

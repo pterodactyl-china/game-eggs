@@ -5,15 +5,16 @@
         "update_url": null
     },
     "exported_at": "2024-08-02T10:52:39-07:00",
-    "name": "V Rising",
+    "name": "夜族崛起",
+    "name_en": "V Rising",
     "author": "red_thirten@yahoo.com",
-    "description": "Awaken as a vampire. Hunt for blood in nearby settlements to regain your strength and evade the scorching sun to survive. Raise your castle and thrive in an ever-changing open world full of mystery. Gain allies online and conquer the land of the living.",
+    "description": "以吸血鬼身份苏醒，在附近村落猎血恢复力量、躲避烈日，建造城堡并在瞬息万变的开放世界中发展，结盟并征服生者之地。",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "Wine (Latest)": "ghcr.io\/pterodactyl\/yolks:wine_latest",
-        "Wine (Staging)": "ghcr.io\/pterodactyl\/yolks:wine_staging"
+        "Wine (Latest)": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest",
+        "Wine (Staging)": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging"
     },
     "file_denylist": [],
     "startup": "wine .\/VRisingServer.exe -address 0.0.0.0 -gamePort {{SERVER_PORT}} -persistentDataPath save-data",
@@ -25,15 +26,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n\r\n## File: V Rising Egg - egg-v-rising.json\r\n## Authors: David Wolfe (Red-Thirten), Kapatheus\r\n## Date: 2024\/08\/02\r\n## License: MIT License\r\n## Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n# Download and install SteamCMD\r\nexport HOME=\/mnt\/server\r\ncd \/tmp\r\nmkdir -p $HOME\/steamcmd $HOME\/steamapps\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C $HOME\/steamcmd\r\ncd $HOME\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\n\r\n# Install\/Verify game server using SteamCMD\r\n.\/steamcmd.sh +force_install_dir $HOME +login anonymous $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} validate +quit\r\n\r\n# Set up 32 and 64 bit libraries\r\nmkdir -p $HOME\/.steam\/sdk{32,64}\r\ncp -v linux32\/steamclient.so $HOME\/.steam\/sdk32\/steamclient.so\r\ncp -v linux64\/steamclient.so $HOME\/.steam\/sdk64\/steamclient.so\r\n\r\n## V Rising Setup\r\nmkdir -p $HOME\/save-data\/Settings\r\n# Check for successful installation.\r\ncd $HOME\/VRisingServer_Data\/StreamingAssets\/Settings\r\nif [[ -f ServerHostSettings.json ]]; then\r\n    echo -e \"\\nV Rising Dedicated Server successfully installed!\\n\"\r\nelse\r\n    echo -e \"\\n\\nSteamCMD failed to install the V Rising Dedicated Server!\"\r\n    echo -e \"\\tTry reinstalling the server again.\\n\"\r\n    exit 1\r\nfi",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n\r\n## File: V Rising Egg - egg-v-rising.json\r\n## Authors: David Wolfe (Red-Thirten), Kapatheus\r\n## Date: 2024\/08\/02\r\n## License: MIT License\r\n## Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n# Download and install SteamCMD\r\nexport HOME=\/mnt\/server\r\ncd \/tmp\r\nmkdir -p $HOME\/steamcmd $HOME\/steamapps\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C $HOME\/steamcmd\r\ncd $HOME\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\n\r\n# Install\/Verify game server using SteamCMD\r\n.\/steamcmd.sh +force_install_dir $HOME +login anonymous $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} validate +quit\r\n\r\n# Set up 32 and 64 bit libraries\r\nmkdir -p $HOME\/.steam\/sdk{32,64}\r\ncp -v linux32\/steamclient.so $HOME\/.steam\/sdk32\/steamclient.so\r\ncp -v linux64\/steamclient.so $HOME\/.steam\/sdk64\/steamclient.so\r\n\r\n## V Rising Setup\r\nmkdir -p $HOME\/save-data\/Settings\r\n# Check for successful installation.\r\ncd $HOME\/VRisingServer_Data\/StreamingAssets\/Settings\r\nif [[ -f ServerHostSettings.json ]]; then\r\n    echo -e \"\\nV Rising Dedicated Server successfully installed!\\n\"\r\nelse\r\n    echo -e \"\\n\\nSteamCMD failed to install the V Rising Dedicated Server!\"\r\n    echo -e \"\\tTry reinstalling the server again.\\n\"\r\n    exit 1\r\nfi",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "\/bin\/bash"
         }
     },
     "variables": [
         {
-            "name": "[Host] Server Query Port",
-            "description": "UDP port for Steam server list features.",
+            "name": "[主持人]服务器查询端口",
+            "description": "Steam服务器列表的UDP端口功能。",
             "env_variable": "VR_QUERY_PORT",
             "default_value": "9877",
             "user_viewable": true,
@@ -42,8 +43,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Host] Hide IP Address",
-            "description": "When listing server on EOS server list, the IP address will not be shown\/advertised. Players will connect via relay servers.",
+            "name": "[主持人]隐藏 IP 地址",
+            "description": "在 EOS 服务器列表中列出服务器时，该 IP 地址不会显示或公告。玩家将通过中继服务器进行连接。",
             "env_variable": "VR_HIDEIPADDRESS",
             "default_value": "false",
             "user_viewable": false,
@@ -52,8 +53,8 @@
             "field_type": "text"
         },
         {
-            "name": "Automatic Updates",
-            "description": "Quickly checks for any server updates on startup, and updates if necessary.",
+            "name": "自动更新",
+            "description": "启动时快速检查服务器更新，必要时检查更新。",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -62,8 +63,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Settings Preset",
-            "description": "What preset of game settings the server should run. Some settings may not apply after the save file is first created. Leave empty\/null if you are using a single-player uploaded save or a custom ServerGameSettings.json file in the `~\/save-data\/Settings\/` directory.",
+            "name": "游戏设置预设",
+            "description": "服务器应该运行什么游戏设置的预设。有些设置在存档首次创建后可能不会生效。如果你使用的是单人上传的存档或在'~\/save-data\/Settings\/'目录下的自定义ServerGameSettings.json文件，请保持空\/空。",
             "env_variable": "VR_PRESET",
             "default_value": "",
             "user_viewable": true,
@@ -72,8 +73,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Difficulty Preset",
-            "description": "What preset of game difficulty the server should run. Some settings may not apply after the save file is first created. Leave empty\/null if you are using a single-player uploaded save or a custom ServerGameSettings.json file in the `~\/save-data\/Settings\/` directory.",
+            "name": "游戏难度预设",
+            "description": "服务器应该运行什么预设的游戏难度。有些设置在存档首次创建后可能不会生效。如果你使用的是单人上传的存档或在'~\/save-data\/Settings\/'目录下的自定义ServerGameSettings.json文件，请保持空\/空。",
             "env_variable": "VR_DIFFICULTY_PRESET",
             "default_value": "Difficulty_Normal",
             "user_viewable": true,
@@ -82,8 +83,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Name of the server. The name that shows up in server list.",
+            "name": "服务器名称",
+            "description": "服务器名称。显示在服务器列表中的名称。",
             "env_variable": "VR_NAME",
             "default_value": "V Rising Dedicated Server",
             "user_viewable": true,
@@ -92,8 +93,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Description",
-            "description": "Short server description. Shows up in details panel of server list when entry is selected. Also printed in chat when connecting to server.",
+            "name": "服务器描述",
+            "description": "简短的服务器描述。当选择条目时，会显示在服务器列表的详细信息面板中。连接服务器时聊天中也会打印出来。",
             "env_variable": "VR_DESCRIPTION",
             "default_value": "Welcome to the server!",
             "user_viewable": true,
@@ -102,8 +103,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Connected Users",
-            "description": "Max number of concurrent players on server. The maximum number technically supported is 128.",
+            "name": "最大连接用户数",
+            "description": "服务器上最大同时在线玩家数。技术上支持的最大数量为128。",
             "env_variable": "VR_MAX_USERS",
             "default_value": "40",
             "user_viewable": true,
@@ -112,8 +113,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Connected Admins",
-            "description": "Max number of admins to allow connection even when the server is full.",
+            "name": "最大连接管理员数",
+            "description": "允许即使服务器已满时也允许连接的最大管理员数。",
             "env_variable": "VR_MAX_ADMINS",
             "default_value": "4",
             "user_viewable": true,
@@ -122,8 +123,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "Password required to join the server. Leave blank to have no password.",
+            "name": "服务器密码",
+            "description": "加入服务器需要密码。留空则无密码。",
             "env_variable": "VR_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -132,8 +133,8 @@
             "field_type": "text"
         },
         {
-            "name": "Secure Server",
-            "description": "Enable VAC protection on server. VAC banned clients will not be able to connect. (true | false)",
+            "name": "安全服务器",
+            "description": "在服务器上启用VAC保护。被 VAC 封禁的客户端将无法连接。（真实 |错误）",
             "env_variable": "VR_SECURE",
             "default_value": "true",
             "user_viewable": true,
@@ -142,8 +143,8 @@
             "field_type": "text"
         },
         {
-            "name": "Save Name",
-            "description": "Name of save file \/ directory.",
+            "name": "存档名称",
+            "description": "存档文件\/目录名称。",
             "env_variable": "VR_SAVE_NAME",
             "default_value": "world1",
             "user_viewable": true,
@@ -152,8 +153,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Save Count",
-            "description": "Number of autosaves to keep.",
+            "name": "自动保存次数",
+            "description": "需要保留的自动存档数量。",
             "env_variable": "VR_SAVE_COUNT",
             "default_value": "20",
             "user_viewable": true,
@@ -162,8 +163,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Save Interval",
-            "description": "Interval in seconds between each autosave.",
+            "name": "自动保存间隔",
+            "description": "每次自动保存之间的间隔（秒数）。",
             "env_variable": "VR_SAVE_INTERVAL",
             "default_value": "120",
             "user_viewable": true,
@@ -172,8 +173,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Advanced] Server FPS",
-            "description": "Target FPS for server.",
+            "name": "[高级]服务器帧数",
+            "description": "服务器的目标帧率。",
             "env_variable": "VR_FPS",
             "default_value": "30",
             "user_viewable": true,
@@ -182,8 +183,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Advanced] Lower FPS When Empty",
-            "description": "Run the server at a lower framerate target when no players are logged in. (true | false)",
+            "name": "[高级]空机时帧率较低",
+            "description": "当没有玩家登录时，以较低的帧率目标运行服务器。（真实 |错误）",
             "env_variable": "VR_LOWER_FPS_WHEN_EMPTY",
             "default_value": "false",
             "user_viewable": true,
@@ -192,8 +193,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Advanced] Lower FPS When Empty Value",
-            "description": "Set the framerate target for when \"[Advanced] Lower FPS When Empty\" is active.",
+            "name": "[高级]空值时较低的帧率",
+            "description": "设置“[高级] 空时降低帧数”时的帧率目标。",
             "env_variable": "VR_LOWER_FPS_WHEN_EMPTY_VALUE",
             "default_value": "10",
             "user_viewable": true,
@@ -202,8 +203,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Advanced] List On Epic",
-            "description": "Register on EOS list server or not. The client looks for servers here by default, due to additional features available. (true | false)",
+            "name": "[高级]Epic 列表",
+            "description": "是否在 EOS 列表服务器上注册。由于有额外功能，客户端默认会在这里查找服务器。（真实 |错误）",
             "env_variable": "VR_LIST_ON_EOS",
             "default_value": "true",
             "user_viewable": true,
@@ -212,8 +213,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Advanced] List On Steam",
-            "description": "Register on Steam list server or not. (true | false)",
+            "name": "[高级]Steam上的列表",
+            "description": "是否在 Steam 列表服务器注册。（真实 |错误）",
             "env_variable": "VR_LIST_ON_STEAM",
             "default_value": "true",
             "user_viewable": true,
@@ -222,8 +223,8 @@
             "field_type": "text"
         },
         {
-            "name": "[RCON] Enable RCON",
-            "description": "Enable or disable RCON functionality. (true | false) See the following link for info on how to connect and use RCON: https:\/\/github.com\/StunlockStudios\/vrising-dedicated-server-instructions\/blob\/master\/1.0.x\/INSTRUCTIONS.md#rcon-1",
+            "name": "[RCON]启用RCON",
+            "description": "启用或禁用 RCON 功能。（真实 |false）请参见以下链接了解如何连接并使用 RCON：https：\/\/github.com\/StunlockStudios\/vrising-dedicated-server-instructions\/blob\/master\/1.0.x\/INSTRUCTIONS.md#rcon-1",
             "env_variable": "VR_RCON_ENABLED",
             "default_value": "false",
             "user_viewable": true,
@@ -232,8 +233,8 @@
             "field_type": "text"
         },
         {
-            "name": "[RCON] RCON Password",
-            "description": "Password required to connect to RCON if it is enabled.",
+            "name": "[RCON]RCON 密码",
+            "description": "如果启用了 RCON 连接需要密码。",
             "env_variable": "VR_RCON_PASSWORD",
             "default_value": "somepassword",
             "user_viewable": true,
@@ -242,8 +243,8 @@
             "field_type": "text"
         },
         {
-            "name": "[RCON] RCON Port",
-            "description": "TCP Port used to connect to RCON. Must be allocated to the server for RCON to work.",
+            "name": "[RCON]RCON 端口",
+            "description": "用于连接 RCON 的 TCP 端口。必须分配给服务器，RCON 才能正常工作。",
             "env_variable": "VR_RCON_PORT",
             "default_value": "25575",
             "user_viewable": true,
@@ -252,8 +253,8 @@
             "field_type": "text"
         },
         {
-            "name": "[Repair] Validate Server Files",
-            "description": "Leave empty (no value) for OFF or set to \"true\" for ON. Validates all server files when Automatic Updates is enabled. Note: This will significantly increase server startup times, so it is recommended to only enable this when needed.",
+            "name": "[修复]验证服务器文件",
+            "description": "关闭时保持空（无值），开时设为“true”。启用自动更新时验证所有服务器文件。注意：这将显著增加服务器启动时间，因此建议仅在需要时启用此功能。",
             "env_variable": "VALIDATE",
             "default_value": "",
             "user_viewable": true,
@@ -262,8 +263,8 @@
             "field_type": "text"
         },
         {
-            "name": "[System] V Rising Dedicated Server App ID",
-            "description": "Used for installation and updates. Rarely needs to be changed.",
+            "name": "[系统]V Rising 专用服务器应用 ID",
+            "description": "用于安装和更新。很少需要更换。",
             "env_variable": "SRCDS_APPID",
             "default_value": "1829350",
             "user_viewable": false,
@@ -272,8 +273,8 @@
             "field_type": "text"
         },
         {
-            "name": "[System] Use Windows Branch",
-            "description": "Tells the installer\/updater to only download the Windows branch of the server (the only branch currently available) so that it can run on Wine. Cannot be changed.",
+            "name": "[系统]使用 Windows 分支",
+            "description": "告诉安装程序\/更新程序只下载服务器的 Windows 分支（目前唯一可用的分支），以便能在 Wine 上运行。无法更改。",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
             "user_viewable": false,
@@ -282,8 +283,8 @@
             "field_type": "text"
         },
         {
-            "name": "[System] WINEDEBUG",
-            "description": "Used to suppress WINE FIXME messages. Rarely needs to be changed.",
+            "name": "[系统]WINEDEBUG",
+            "description": "用于抑制 WINE FIXME 消息。很少需要更换。",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",
             "user_viewable": false,
@@ -292,8 +293,8 @@
             "field_type": "text"
         },
         {
-            "name": "[System] WINEARCH",
-            "description": "Used for compatibility. Cannot be changed.",
+            "name": "[系统]WINEARCH",
+            "description": "用于兼容性。无法更改。",
             "env_variable": "WINEARCH",
             "default_value": "win64",
             "user_viewable": false,
@@ -302,8 +303,8 @@
             "field_type": "text"
         },
         {
-            "name": "[System] WINEPATH",
-            "description": "Used for compatibility. Cannot be changed.",
+            "name": "[系统]WINEPATH",
+            "description": "用于兼容性。无法更改。",
             "env_variable": "WINEPATH",
             "default_value": "\/home\/container",
             "user_viewable": false,

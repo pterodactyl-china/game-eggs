@@ -1,25 +1,25 @@
-# Myth of Empires
+# 帝国神话
 
 ## [Steam](https://store.steampowered.com/app/1371580/Myth_of_Empires/)
 
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | *AMD64 only* | *-* |
-| RAM | *9 GiB* | *12 GiB* |
-| Storage | *10 GiB* | *15 GiB* |
-| Network | *-* | *-* |
-| Game Ownership | *Not needed* | *-* |
+|处理器 |*仅限AMD64* |*-* |
+|RAM |*9 GiB* |*12 GiB* |
+|存储 |*10 GiB* |*15 GiB* |
+|网络 |*-* |*-* |
+|游戏所有权 |*不需要* |*-* |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server
+运行服务器所需的端口
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    |  11888  |
-| Query   |  12888  |
-| RCON    |  13888  |
+|游戏 | 11888 |
+|查询 | 12888 |
+|RCON |13888 |
 

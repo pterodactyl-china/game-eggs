@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2023-09-22T19:54:35+02:00",
-    "name": "KSP DMP",
+    "name": "坎巴拉太空计划（DMP 多人）",
+    "name_en": "KSP DMP",
     "author": "rufanyin29@gmail.com",
-    "description": "Dark Multiplayer mod server for Kerbal Space Program",
+    "description": "Kerbal Space Program 的 Dark Multiplayer 模组服务器",
     "features": null,
     "docker_images": {
-        "Mono": "ghcr.io\/pterodactyl\/yolks:mono_latest"
+        "Mono": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono DMPServer.exe",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nV=$(curl -s https:\/\/d-mp.org\/downloads | grep \"DMP Server\" | awk -F 'href=\"' 'NR==2 {print $2}' | awk -F '\"' '{print $1}') # \/builds\/release\/v0.3.8.3\/DMPServer.zip\r\n\r\necho \"Download link: https:\/\/d-mp.org${V}\"\r\ncurl -sSL -o DMPServer.zip https:\/\/d-mp.org${V}\r\n\r\nunzip -o DMPServer.zip\r\nmv DMPServer\/* .\/\r\n\r\nrm -rf DMPServer\r\nrm DMPServer.zip\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Mod Pack Mode",
-            "description": "Specify the modpack type.",
+            "name": "模组包模式",
+            "description": "指定模组包类型。",
             "env_variable": "MODPACKMODE",
             "default_value": "NONE",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Warp Mode",
-            "description": "Specify the warp type.",
+            "name": "曲速模式",
+            "description": "指定变形类型。",
             "env_variable": "WARPMODE",
             "default_value": "SUBSPACE",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Mode",
-            "description": "Specify the game type.",
+            "name": "游戏模式",
+            "description": "请指定游戏类型。",
             "env_variable": "GAMEMODE",
             "default_value": "SANDBOX",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Game Difficulty",
-            "description": "Specify the gameplay difficulty of the server.",
+            "name": "游戏难度",
+            "description": "指定服务器的游戏难度。",
             "env_variable": "DIFFICULTY",
             "default_value": "NORMAL",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Whitelisted",
-            "description": "Enable white-listing.",
+            "name": "已列入白名单",
+            "description": "启用白名单。",
             "env_variable": "WHITELIST",
             "default_value": "False",
             "user_viewable": false,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "Name of the server.",
+            "name": "服务器名称",
+            "description": "服务器名称。",
             "env_variable": "SERVERNAME",
             "default_value": "DMP Server",
             "user_viewable": true,

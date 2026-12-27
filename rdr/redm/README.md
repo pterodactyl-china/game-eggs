@@ -1,19 +1,19 @@
-# Red M
+# 红色M
 
-## From the [RedM](https://redm.gg/) Site
+## 来自 [RedM](https://redm.gg/) 网站
 
-RedM, for Red Dead Redemption 2 on PC. Launching now, based on the CitizenFX framework and Cfx.re technology.
+RedM，适用于PC版《荒野大镖客2》。现已发布，基于 CitizenFX 框架和 Cfx.re 技术。
 
-## Install notes
+## 安装说明
 
-- Only installs latest version versions are not selectable.
+- 只有安装的最新版本版本无法选择。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 30120   |
-| ServerListing  | 30110   |
-| cfx join links  | 30130   |
+|游戏 |30120 |
+|ServerListing |30110 |
+|CFX 连接链接 |30130 |

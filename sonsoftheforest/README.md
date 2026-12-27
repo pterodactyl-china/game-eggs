@@ -1,29 +1,29 @@
-# Sons of the Forest
+# 森林之子
 
-### Game Description
+### 游戏简介
 
-Sons of the Forest is a horror survival game and sequel to The Forest by Endnight Games, Ltd.. Sent to find a missing billionaire on a remote island, you find yourself in a cannibal-infested hellscape. Craft, build, and struggle to survive, alone or with friends.
+《森林之子》是一款恐怖生存游戏，由Endnight Games， Ltd.开发，是《森林》的续作。你被派去寻找一位在偏远岛屿上失踪的亿万富翁，结果发现自己身处一个食人族横行的地狱景象。制作、建造，奋力求生，无论是独自还是与朋友一起。
 
-### Useful links
+### 有用链接
 
-Steam: https://store.steampowered.com/app/1326470/Sons_Of_The_Forest/
+Steam：https://store.steampowered.com/app/1326470/Sons_Of_The_Forest/
 
-### Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+### 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   gOOvER   | https://github.com/gOOvER | [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
+|gOOvER |https://github.com/gOOvER |[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
 
 
-### Server Ports
+### 服务器端口
 
-Sons of the Forest requires up to 3 ports. You can choose every port you want.
+《森林之子》最多需要3个端口。你可以选择所有你想要的端口。
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    |     8766     |
-| Query     |     27016     |
-| BlobSyncPort | 9700       |
+|游戏 |    8766 |
+|查询 |    27016 |
+|BlobSyncPort |9700 |
 
-## Special Note
+## 特别说明
 
-you need a minimum of 8GB RAM for the Server to run
+服务器运行需要至少 8GB 内存

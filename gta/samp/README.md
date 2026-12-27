@@ -1,3 +1,3 @@
-# SA:MP
+# SA：MP
 
-The [SA:MP](https://www.sa-mp.mp/) GTA San Andreas dedicated server
+[SA:MP](https://www.sa-mp.mp/) GTA 圣安地列斯专用服务器

@@ -1,9 +1,9 @@
 # Arma 3
 
-***Updating your Egg? Please see [How to Update Egg](#how-to-update-egg) to avoid any issues!***
+更新你的预设？请查看 [How to Update Egg](#how-to-update-egg) 以避免任何问题！***
 ___
 
-## Authors / Contributors
+## 作者 / 贡献者
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -48,69 +48,69 @@ ___
 
 ___
 
-### Game Description
+### 游戏简介
 
-From Bohemia Interactive's [Website](https://arma3.com/):
-> Experience true combat gameplay in a massive military sandbox. Deploying a wide variety of single and multiplayer content, over 20 vehicles and 40 weapons, and limitless opportunities for content creation, this is the PC’s premier military game. Authentic, diverse, open - Arma 3 sends you to war.
+摘自Bohemia Interactive的[Website](https://arma3.com/)：
+> 在庞大的军事沙盒中体验真正的战斗体验。它部署了种类繁多的单人和多人内容，超过20种载具和40种武器，以及无限的内容创作机会，是PC平台上的顶级军事游戏。真实、多元、开放——《Arma 3》让你直奔战场。
 ___
 
-### Egg Capabilities
+### 预设功能
 
-- Configurable to run 32 or 64-bit versions of the server
-- Max Players is configurable and able to be host enforced (\*see [Recommended Egg Modifications](#recommended-egg-modifications))
-- Able to download server updates on startup
-- Able to download, update, and load Steam Workshop mods on startup (\*see [Installation Requirements](#installation-requirements))
-  - Accepts uploaded HTML modlist files exported from the Arma 3 Launcher to define mods to load on the server.
-  - Also accepts manually listed mods, CDLCs, and server-side only mods.
-  - Checks for mod updates against their Steam Workshop page's last update for quick and efficient update checks.
-  - Automatically moves mod `.bikey`'s to the `/keys/` directory.
-- Configurable to download Creator DLCs
-- Configurable to run Beta/Performance binaries of the server (if desired; advanced users only)
-- Additional [Arma 3 startup parameters](https://community.bistudio.com/wiki/Arma_3_Startup_Parameters) can be added to fine-tune performance
-- Configurable to run up to 5 Headless Clients in parallel with the main server (may require additional performance overhead)
-- [WHMCS](https://www.whmcs.com/) compatible (\*see [Recommended Egg Modifications](#recommended-egg-modifications))
+- 可配置运行服务器的32位或64位版本
+- Max Players 可配置，并且可以强制主机（\*参见 [Recommended Egg Modifications](#recommended-egg-modifications)）
+- 能够在启动时下载服务器更新
+- 能够在启动时下载、更新和加载Steam创意工坊模组（见[Installation Requirements](#installation-requirements)）
+  - 接受从 Arma 3 启动器导出的上传 HTML 模组列表文件，用于定义要加载到服务器上的模组。
+  - 也接受手动列出的模组、CDLC以及仅限服务器端的模组。
+  - 会根据他们 Steam 创意工坊页面的最后更新进行模组更新检查，以便快速高效地进行更新检查。
+  - 自动将 mod `.bikey` 移到 `/keys/` 目录。
+- 可配置以下载 Creator DLC
+- 可配置运行服务器的 Beta/性能二进制文件（如有需要;仅限高级用户）
+- 还可以添加额外的 [Arma 3 startup parameters](https://community.bistudio.com/wiki/Arma_3_Startup_Parameters) 以微调性能
+- 可配置为与主服务器并行运行最多 5 个无头客户端（可能需要额外的性能开销）
+- 支持[WHMCS](https://www.whmcs.com/)（参见[Recommended Egg Modifications](#recommended-egg-modifications)）
 
 ___
 
-### Installation Requirements
+### 安装要求
 
 - A valid, **real** Steam account, with **Steam Guard turned off**, is required to install the server (default "anonymous" login cannot be used). This account *does not* need to own Arma 3. For security reasons it is [recommended by Valve](https://developer.valvesoftware.com/wiki/SteamCMD#With_a_Steam_account) that you create a new Steam account just for your dedicated servers.
-- For automatic Steam Workshop mod downloading to work, the Steam account *does* need to own Arma 3. However, this is optional functionality, and mods can be manually uploaded to the server if desired. Hosts may feel free to change the "Disable Mod Downloads/Updates" variable to `1` if they would not like to offer it's functionality to clients.
+- 要让Steam创意工坊的模组自动下载成功，Steam账号*确实*必须拥有Arma 3。不过这是可选功能，如果需要，模组也可以手动上传到服务器。如果主机不愿意向客户端提供其功能，可以将“禁用模组下载/更新”变量改为 `1`。
 
 ___
 
-### Server Ports
+### 服务器端口
 
 Default server ports are listed below, but the Main port can be any port. There are three more ports after the Main port that are relative to the Main port (For example: The BattlEye port is always 4 ports higher than the Main port). **All four ports are required for normal server behavior.** It is [recommended](https://community.bistudio.com/wiki/Arma_3:_Dedicated_Server#Port_Forwarding) that each server be 100 ports separate from each other.
 
-| Port | Default (UDP) |
+|端口 |默认（UDP）|
 |---------|---------|
-| **Arma 3 Game & VON (Main)** | 2302 |
-| Steam Query (+1) | 2303 |
-| Steam Port (+2) | 2304 |
-| BattleEye (+4) | 2306 |
+|**Arma 3 游戏 & VON（主游戏）** |2302 |
+|Steam 查询 （+1） |2303 |
+|Steam 端口 （+2） |2304 |
+|BattleEye （+4） |2306 |
 
 ___
 
-### Installation/System Requirements
+### 安装/系统要求
 
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Recent x86/64 (AMD/Intel) processor. No ARM support. | ARMA 3 is mainly CPU intensive. Contrary to popular belief, the server binary *can* run on multiple cores/threads. However, it's ability to manage asynchronous tasks and hyperthread is *very* limited, meaning additional cores/threads reach diminishing returns very quickly. In addition, it's ability to utilize all of the CPU allotted to it for AI processing seems to be limited as well. Therefore, a Headless Client ***and*** a properly written mission file are highly recommended if large amounts of AI units will be used. |
-| RAM | 2048 MiB | 3072 MiB (If used, every Headless Client uses an additional 2048 MB of RAM as well) |
-| Storage | 10 GB | 50+ GB (depends on how many mods are installed) |
-| Network | 0.512 Mbit/s/player | 1-5 Mbit/s/player |
-| Host OS | Most stable Linux OS branches should work | Using the latest kernel version for your installed OS can prevent some edge-case installation/boot issues. |
+|处理器 |近期的x86/64（AMD/Intel）处理器。不支持 ARM。|ARMA 3 主要对 CPU 需求较高。与普遍看法相反，服务器二进制*可以*在多个核心/线程上运行。然而，它管理异步任务和超线程的能力*非常*有限，这意味着额外的核心/线程会很快达到收益递减。此外，它在利用分配给它的全部 CPU 进行 AI 处理的能力似乎也受到限制。因此，如果将使用大量AI单位，强烈建议使用无头客户端**以及***正确编写的任务文件。|
+|RAM |2048 MiB |3072 MiB（如果使用，每个无头客户端还会额外占用 2048 MB 内存） |
+|存储 |10 GB |50+ GB（取决于安装的模组数量）|
+|网络 |0.512 Mbit/s/播放器 |1-5 Mbit/s/播放器 |
+|主机操作系统 |大多数稳定的 Linux OS 分支应该都能正常工作 |使用您已安装操作系统的最新内核版本可以避免一些边缘情况下的安装/启动问题。|
 
 ___
 
 ### RCON
 
-External/Compatible RCON clients can be used to connect to the server if the following requirements are met:
+如果满足以下要求，可以使用外部/兼容的 RCON 客户端连接到服务器：
 
-1. An extra port is forwarded and assigned to the server in Pterodactyl. It is recommended to use the +5 port from the Main port (ie. if Main port is 2032, RCON port would be 2037). The +3 port **cannot** be used as it is reserved.
-2. `server.cfg` has `BattlEye = 1;`. Unfortunately, RCON cannot be used with BattlEye off.
-3. A `beserver_x64.cfg` file (or `beserver.cfg` if using 32-bit) is added to `/home/container/battleye/launch` with the following content:
+1. 在 Pterodactyl 中，会转发并分配一个额外的端口给服务器。建议使用主端口的+5端口（例如主端口是2032，RCON端口为2037）。+3端口**无法**使用，因为它已被预留。
+2. `server.cfg` 有 `BattlEye = 1;`。很遗憾，关闭蝙蝠眼时无法使用 RCON。
+3. `beserver_x64.cfg` 文件（如果使用 32 位则为 `beserver.cfg`）会添加到 `/home/container/battleye/launch`，内容如下：
 ```
 RConPassword your_rcon_password
 RConPort your_rcon_port
@@ -118,32 +118,32 @@ RConPort your_rcon_port
 
 ___
 
-### Mounting Workshop Mods
+### 安装工坊模组
 
-Server hosts may wish to save space and avoid download issues by mounting large and/or common mods. Unfortunately, Arma only allows mods to be loaded from directories down-stream of the server binary (ie. `/home/container/*`. Docker limitations disallow Pterodactyl from mounting mounts into `/home/container/*`. The only way around this that I can think of is to create a symlink with a destination that is outside of this location. If anyone knows a way around this, please open an Issue to let us know.
+服务器主机可能希望通过安装大型和/或常见的模组来节省空间并避免下载问题。不幸的是，Arma 只允许从服务器二进制文件下游的目录加载模组（例如 `/home/container/*`。Docker 的限制不允许 Pterodactyl 将挂载挂载挂载到 `/home/container/*`。我能想到的唯一解决办法是创建一个符号链接，目标地点不在这个位置。如果有人知道解决办法，请发起问题告诉我们。
 
 ___
 
-### Recommended Egg Modifications
+### 推荐的预设修改
 
-The following are highly recommended variable modifications you can make to the egg after importing it to your panel. While viewing this egg, simply go to the "Variables" tab of the egg editor to make these changes.
+以下是导入面板后，您可以对预设进行的强烈推荐的变量修改。在查看此预设时，只需进入预设编辑器的“变量”标签页即可进行这些更改。
 
-#### Default Steam Username & Password
+#### 默认 Steam 用户名和密码
 
-- To make deploying servers easy (**or if you are using WHMCS**), it is recommended to edit the default values of "Steam Username" and "Steam Password" to your Steam account dedicated for hosting. This will make all newly installed servers use these credentials. **DO NOT** make these fields visible to the end user so that they can use their own Steam accounts; the panel will save their Steam credentials in **plain text**, which is a BIG NO NO for security and privacy.
+- 为了方便部署服务器（**或如果您使用的是 WHMCS**），建议将默认值“Steam Username”和“Steam Password”编辑到您专用于托管的 Steam 账户中。这将使所有新安装的服务器使用这些凭据。**请勿**将这些字段对最终用户可见，以便他们使用自己的Steam账户;小组会用**纯文本**保存他们的Steam凭证，这对安全和隐私来说是绝对不行的。
 
-#### Restrict Max Players
+#### 限制最多玩家数量
 
-- If you would like to restrict the maximum number of players that can join your client's server, you can change the permissions of the "Max Players" variable so that clients can only view this value (and not edit it). It's default value can also be changed, or the value can be changed on a server-by-server basis as desired.
+- 如果您想限制可加入客户端服务器的最大玩家数量，可以更改“Max Players”变量的权限，使客户端只能查看该值（不能编辑）。默认值也可以更改，或者根据需要在各服务器之间单独更改。
 ___
 
-### How to Update Egg
+### 如何更新预设
 
-If you already have an Arma 3 egg installed on your panel, there are a couple things to consider before updating to this egg:
-- The Startup Command has changed, but Pterodactyl currently does not update this across all your existing servers. Servers will still boot with their old Startup Command, but the new HTML Modlist feature will not work, and depreciated variables for config files will be used. Servers will have to be manually updated to the new Startup Command via the Startup tab.
-- Startup Variables have been completely rehauled. While most important existing variables have retained their Environment Variable names, a lot of their titles and order have been adjusted. Simply updating your existing egg with this egg may lead to Startup Variables being terribly out of order and cluttered. Therefore, the following steps are recommended to avoid this:
-  1. Change the name of your existing Arma 3 egg to "Arma 3 (Old)".
-  2. Install this updated egg as a new egg in your nest.
-  3. Make any egg modifications you would like. (\*see [Recommended Egg Modifications](#recommended-egg-modifications))
-  4. Change all existing Arma 3 servers to the new egg via the Startup tab.
-  5. Delete the old egg.
+如果你的配电盘上已经安装了 Arma 3 预设，在升级到这台预设之前，有几点需要考虑：
+- 启动命令已更改，但 Pterodactyl 目前不会在您所有现有服务器上更新此命令。服务器仍会使用旧的启动命令启动，但新的 HTML Modlist 功能将无法正常工作，配置文件将使用已弃用的变量。服务器需要通过“启动”选项卡手动更新到新的启动命令。
+- 启动变量已被彻底重组。虽然大多数重要的现有变量保留了环境变量的名称，但它们的许多标题和顺序都进行了调整。仅仅用这个预设更新现有的预设可能会导致启动变量严重乱序且杂乱无章。因此，建议采取以下步骤以避免这种情况：
+  1. 把你现有的Arma 3 预设名字改成“Arma 3（旧版）”。
+  2. 将此更新后的预设作为新的预设安装在你的 Nest 中。
+  3. 可以随心所欲地做预设的改装。（见 [Recommended Egg Modifications](#recommended-egg-modifications)）
+  4. 通过启动标签将所有现有 Arma 3 服务器更改为新的预设。
+  5. 删除旧的预设。

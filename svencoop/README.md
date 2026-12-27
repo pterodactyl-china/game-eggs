@@ -1,14 +1,14 @@
 # Sven Co-op
 
-Sven Co-op is a co-operative game originally based around Valve Software's Half-Life. In this game players must work together against computer controlled enemies and solve puzzles as a team.
+《Sven Co-op》是一款合作游戏，最初围绕Valve Software的《半条命》打造。在这款游戏中，玩家必须联手对抗电脑控制的敌人，并作为团队解谜。
 
-## Server Ports
+## 服务器端口
 
-Sven co-op requires a single port to be opened
+Sven 合作模式需要打开单个端口
 
-game ports (default 27015 )
+游戏端口（默认 27015）
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    |  27015  |
-| VAC     |  26900  |
+|游戏 | 27015 |
+|VAC |26900 |

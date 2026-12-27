@@ -6,11 +6,12 @@
     },
     "exported_at": "2026-02-01T03:48:16+00:00",
     "name": "R5Reloaded",
+    "name_en": "R5Reloaded",
     "author": "eggs@purpleflaghosting.com",
-    "description": "R5Reloaded - Modded Apex Legends server",
+    "description": "R5Reloaded - 修改版《Apex英雄》服务器",
     "features": [],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine r5apex_ds.exe -noconsole -port {{SERVER_PORT}} +launchplaylist \"{{PLAYLIST}}\" +hostname \"{{SERVER_NAME}}\" {{ARGS}}",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "# Update package cache and install 7z\r\napt update\r\napt install p7zip-full -y\r\n\r\n# Change to server directory\r\ncd \/mnt\/server || exit 1\r\n\r\n# Download server file\r\necho \"Downloading: ${DL_URL}\"\r\nwget \"${DL_URL}\" -O server_download.7z\r\n\r\n# Extract\r\necho \"Extracting server files\"\r\n7z x server_download.7z\r\n\r\n# Cleanup\r\necho \"Cleaning up\"\r\nrm server_download.7z",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Name",
-            "description": "Name of the server",
+            "name": "名称",
+            "description": "服务器名称",
             "env_variable": "SERVER_NAME",
             "default_value": "A Pterodactyl Server",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Playlist",
-            "description": "Playlist to load",
+            "name": "播放列表",
+            "description": "要加载的播放列表",
             "env_variable": "PLAYLIST",
             "default_value": "fs_dm",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Download URL",
-            "description": "URL to download R5Reloaded server build from",
+            "name": "下载网址",
+            "description": "下载 R5 已加载服务器构建的 URL",
             "env_variable": "DL_URL",
             "default_value": "https:\/\/r5reloaded.com\/server-download",
             "user_viewable": false,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Args",
-            "description": "Additional arguments to append to the startup command",
+            "name": "启动参数",
+            "description": "启动命令中附加的额外参数",
             "env_variable": "ARGS",
             "default_value": "",
             "user_viewable": true,
@@ -69,7 +70,7 @@
             "field_type": "text"
         },
         {
-            "name": "Wine Debug",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",

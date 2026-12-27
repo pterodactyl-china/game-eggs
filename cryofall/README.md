@@ -1,15 +1,15 @@
 # CryoFall
 
-## Minimum RAM warning
+## 最低内存警告
 
-You may want to assign a minimum of 1GB of RAM to a server.
+您可能希望为服务器分配至少 1GB 内存。
 
-## Server Ports
+## 服务器端口
 
-The default is 6000 can be changed in SettingsServer.xml
+默认值为 6000，可在SettingsServer.xml中更改
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 6000    |
+|游戏 |6000 |
 
-### Plugins may require ports to be added to the server
+### 插件可能需要向服务器添加端口

@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2024-04-01T11:32:04+02:00",
-    "name": "Grand Theft Auto Connected",
+    "name": "侠盗猎车手（GTA Connected）",
+    "name_en": "Grand Theft Auto Connected",
     "author": "admin@softwarenoob.com",
-    "description": "Grand Theft Auto Connected is a custom scriptable multiplayer modification for multiple Grand Theft Auto games.",
+    "description": "《侠盗猎车手：联网版》是一款自定义的可脚本化多人游戏模组，适用于多款《侠盗猎车手》游戏。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/Server",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\ncd \/mnt\/server\r\n\r\n\r\nif [ \"${DL_VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_LINK=https:\/\/gtaconnected.com\/downloads\/server\/latest\/linux\r\nelse\r\n    DOWNLOAD_LINK=https:\/\/gtaconnected.com\/downloads\/GTAC-Server-Linux-${DL_VERSION}.tar.gz\r\nfi\r\n\r\nif [ ! -z \"${DOWNLOAD_LINK}\" ]; then \r\n    if curl --output \/dev\/null --silent --head --fail --location ${DOWNLOAD_LINK}; then\r\n        echo -e \"Chosen server version is valid.\"\r\n    else\r\n        echo -e \"Chosen server version is invalid, tried $DOWNLOAD_LINK. Exiting installation\"\r\n        exit 2\r\n    fi\r\nelse\r\n    echo -e \"no download link, stopping installation\"\r\n    exit 3\r\nfi\r\n\r\necho -e \"Downloading ${DL_VERSION} version of the server\"\r\ncurl -sSL ${DOWNLOAD_LINK} -o GTAC.tar.gz\r\necho \"Extracting files\"\r\ntar -xf GTAC.tar.gz\r\n\r\nchmod +x Server\r\nrm GTAC.tar.gz\r\n\r\necho \"Install complete\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Game type",
-            "description": "Sets the game this server will support. Available options: gta:iii, gta:vc, gta:sa, gta:ug, gta:iv, gta:eflc",
+            "name": "游戏类型",
+            "description": "设置本服务器将支持的游戏。可选选项：gta：iii、gta：vc、gta：sa、gta：ug、gta：iv、gta：eflc",
             "env_variable": "GAMETYPE",
             "default_value": "gta:iv",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Name",
-            "description": "The name of the server, which appears in the server browser.",
+            "name": "服务器名称",
+            "description": "服务器名称，显示在服务器浏览器中。",
             "env_variable": "SERVERNAME",
             "default_value": "Pterodactyl Server",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "serverbrowser",
-            "description": "Whether to show the server in the server browser, set to true or false",
+            "name": "服务器浏览器",
+            "description": "是否在服务器浏览器中显示服务器，设置为 true 或 false",
             "env_variable": "SERVERBROWSER",
             "default_value": "true",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Version",
-            "description": "The version of GATC to install such as 1.2.10, enter latest for the latest version.",
+            "name": "服务器版本",
+            "description": "要安装的 GATC 版本（例如 1.2.10），请输入最新版本以获取最新版本。",
             "env_variable": "DL_VERSION",
             "default_value": "latest",
             "user_viewable": true,

@@ -1,29 +1,29 @@
-# Quilt
+# 拼布
 
-## From their [Website](https://quiltmc.org/)
+## 来自他们的 [Website](https://quiltmc.org/)
 
 ## [Documentation](https://quiltmc.org/en/install/server/)
 
-The Quilt project is an open-source, community-driven modding toolchain designed primarily for Minecraft. By focusing on speed, ease of use and modularity, Quilt aims to provide a sleek and modern modding toolchain with an open ecosystem.
+The Quilt 项目是一个开源、由社区驱动的模组工具链，主要为 Minecraft 设计。通过注重速度、易用性和模块化，Quilt 旨在提供一个流畅且现代化的模组工具链，并拥有开放的生态系统。
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Minecraft probably supports everything? | - |
-| RAM | 2GB | 5GB |
-| Storage | 300MB | 10GB |
-| Network | 3 Mbit/s | 7 Mbit/s	 |
-| Game Ownership | The game is not required to run the server. | - |
+|处理器 |Minecraft 可能什么都支持？|- |
+|RAM |2GB |5GB |
+|存储 |300MB |10GB |
+|网络 |3 Mbit/s |7 Mbit/s |
+|游戏所有权 |运行服务器时不需要游戏。|- |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 25565   |
+|游戏 |25565 |
 
-### Notes
+### 注释
 
-25565 is the default port, but any port can be used.
+25565 是默认端口，但可以使用任何端口。

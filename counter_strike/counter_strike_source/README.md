@@ -1,42 +1,42 @@
-# Counter-Strike: Source
+# 反恐精英：来源
 
-## From their [Steam Depot](https://steamdb.info/app/232330/)
+## 来自他们的 [Steam Depot](https://steamdb.info/app/232330/)
 
-A link to the site that you download the server files from.
+指向您下载服务器文件的站点的链接。
 
-## [Documentation]
+## [文档]
 
-A link to relevent documentation for the server.
+指向服务器相关文档的链接。
 
-The description of the server usually provided by the game/server maker.
+服务器的描述通常由游戏/服务器开发者提供。
 <!--Example: Parkers Pterodactyl Eggs Repo. Server eggs for the Pterodactyl management panel-->
 
-## Install notes
+## 安装说明
 
-To get a persistent server (server that appears on the server list), you need to get a [Steam Server Login Token](https://steamcommunity.com/dev/managegameservers), it's not required though.
+要获得持久服务器（出现在服务器列表中的服务器），你需要买一个 [Steam Server Login Token](https://steamcommunity.com/dev/managegameservers)，不过这不是必须的。
 
-## Installation/System Requirements
+## 安装/系统要求
 <!--Make changes to reflect the server minimum/recommended hardware specs-->
-|  | Bare Minimum | Recommended |
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Does not support ARM(?) | - |
-| RAM | 512MB | 1GB |
-| Storage | 3GB | 6GB |
-| Network | 1Mbit/s | 5Mbit/s |
-| Game Ownership | No | See **Install Notes** |
+|处理器 |不支持 ARM（？） |- |
+|内存 |512MB |1GB |
+|存储 |3GB |6GB |
+|网络 |1Mbit/s |5Mbit/s |
+|游戏所有权 |不 |参见 **安装说明** |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 27015   |
-| Source TV | 27020 |
-| Client  | 27005   |
-| Steam   | 26900   |
+|游戏 |27015 |
+|来源：电视 |27020 |
+|客户 |27005 |
+|Steam |26900 |
 
-### Notes
+### 注释
 
-27015 is the default port, but any port can be used.
-The only required port is the Game port, server can run perfectly fine without other allocations.
+27015 是默认端口，但可以使用任何端口。
+唯一需要的端口是游戏移植，服务器完全可以运行，不需要其他配置。

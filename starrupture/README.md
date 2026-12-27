@@ -1,137 +1,137 @@
 # StarRupture
 
-StarRupture is a first-person open-world base-building game with advanced combat and tons of exploration. Play alone or in a group on this sublime and ever-changing planet, extract and manage resources, create your complex industrial system, and fight off hordes of alien monsters.
+《StarRupture》是一款第一人称开放世界基地建设游戏，拥有高级战斗和大量探索元素。在这颗崇高且不断变化的星球上，单人或组队游玩，开采和管理资源，打造复杂的工业系统，并与成群的外星怪物作战。
 
-> ⚠️ **Note:** Server software is still in an experimental phase. Expect some issues in future updates!
-## Contributors
+> ⚠️ **注意：** 服务器软件仍处于试验阶段。预计未来更新中可能会有一些问题！
+## 撰稿人
 
-| Name       | GitHub Profile                          |
+|姓名 |GitHub 个人资料 |
 |------------|-----------------------------------------|
-| brainshead | https://github.com/brainshead           |
-| SavageCore | https://github.com/SavageCore           |
+|脑头 |https://github.com/brainshead |
+|SavageCore |https://github.com/SavageCore |
 
-## Server Ports
+## 服务器端口
 
-StarRupture requires 1 port:
+StarRupture 需要 1 个端口：
 
-| Port | Default |
+|端口 |默认 |
 |------|---------|
-| Game | 7777    |
+|游戏 |7777 |
 
-This can be changed to any port.
+这可以更改为任何端口。
 
-## System Requirements
+## 系统要求
 
-| Type        | Memory | Storage |
+|类型 |内存 |存储 |
 |-------------|--------|---------|
-| Bare Minimal| 6 GB   | 25 GB   |
-| Recommended | 12~16+ GB | 40 GB+  |
+|极简|6 GB |25 GB |
+|推荐 |12~16+ GB |40 GB+ |
 
-## Configuration Files
+## 配置文件
 
-| File                | Purpose                      | Path                                       |
+|文件 |目的 |路径 |
 |---------------------|------------------------------|--------------------------------------------|
-| DSSettings.txt      | Server configuration for save management   | /home/container/DSSettings.txt |
-| Password.json       | Admin password configuration | /home/container/Password.json              |
-| PlayerPassword.json | Server join password configuration | /home/container/PlayerPassword.json        |
-| .pteroignore        | Files/folders to ignore during backups | /home/container/.pteroignore               |
+|DSSettings.txt |用于保存管理的服务器配置 |/home/container/DSSettings.txt |
+|Password.json |管理员密码配置 |/home/container/Password.json |
+|PlayerPassword.json |服务器加入密码配置 |/home/container/PlayerPassword.json |
+| .pteroignore |备份期间忽略的文件/文件夹 |/home/container/.pteroignore |
 
-Unofficial documentation: https://wiki.starrupture-utilities.com/en/dedicated-server/configuration
-
----
-
-## Configuration
-
-# Setup Methods
-
-There are two ways to configure your server: via the **Panel** (recommended) or **In-Game**. Choose one method and follow it consistently.
+非官方文档：https://wiki.starrupture-utilities.com/en/dedicated-server/configuration
 
 ---
 
-## Method 1: Panel Configuration (Recommended)
+## 配置
 
-This method uses the Pterodactyl Panel and DSSettings.txt for all configuration. It is the recommended approach because settings persist across server restarts, and the in-game management system has known vulnerabilities, such as wiping saves and changing admin passwords. Read more: https://wiki.starrupture-utilities.com/en/dedicated-server/Vulnerability-Announcement
+# 设置方法
 
-> ⚠️ **Important:** Always stop the server before making configuration changes.
+配置服务器有两种方式：通过 **面板**（推荐）或**游戏内**。选择一种方法并始终遵循它。
 
-### Password Setup
+---
 
-> ⚠️ **Warning:** Anyone who knows your IP and port can join your server if no password is set!
+## 方法1：面板配置（推荐）
 
-#### Automatic Setup (Recommended)
+此方法使用Pterodactyl面板和DSSettings.txt进行所有配置。这是推荐的方法，因为设置会在服务器重启后持续存在，而且游戏内管理系统存在已知漏洞，比如清除存档和更改管理员密码。阅读更多：https://wiki.starrupture-utilities.com/en/dedicated-server/Vulnerability-Announcement
 
-If you set the `[SERVER] Admin Password` and `[SERVER] Player Password` variables in the **Startup** tab before installing the server, the password files will be created automatically during installation.
+> ⚠️ **重要提示：** 在进行配置更改前请务必停止服务器。
 
-#### Manual Setup
+### 密码设置
 
-If you didn't set passwords during installation, you can create them manually:
+> ⚠️ **警告：** 任何知道你IP和端口的人如果未设置密码，都可以加入你的服务器！
 
-1. Visit https://starrupture-utilities.com/passwords
-2. Generate both an Admin password and a Player password
-3. Create `Password.json` in the root of the container (`/home/container/`) and paste the generated content
-4. Create `PlayerPassword.json` in the root of the container (`/home/container/`) and paste the generated content
-5. Start the server
+#### 自动设置（推荐）
 
-### Save Game Settings
+如果您在安装服务器前在**启动**选项卡中设置了`[SERVER] Admin Password`和`[SERVER] Player Password`变量，安装过程中会自动创建密码文件。
 
-The egg manages `DSSettings.txt` automatically via the Panel's **Startup** tab.
+#### 手动设置
 
-| Panel Option               | DSSettings.txt Key | Description                                                    |
+如果您在安装过程中没有设置密码，可以手动创建密码：
+
+1. 访问 https://starrupture-utilities.com/passwords
+2. 同时生成管理员密码和播放器密码
+3. 在容器根目录(`/home/container/`)创建 `Password.json`，并粘贴生成的内容
+4. 在容器根目录(`/home/container/`)创建 `PlayerPassword.json`，并粘贴生成的内容
+5. 启动服务器
+
+### 存档游戏设置
+
+预设通过面板的 **启动**选项卡自动管理 `DSSettings.txt`。
+
+|面板选项 |DSSettings.txt 关键 |描述 |
 |----------------------------|--------------------|----------------------------------------------------------------|
-| `[SERVER] Session Name`    | `SessionName`      | Name of the save game session (max 20 characters)              |
-| `[SERVER] Save Interval`   | `SaveGameInterval` | Time between automatic saves in seconds (e.g., `300` = 5 mins) |
-| `[SERVER] Start new Savegame` | `StartNewGame`  | `true` to create a new world (use only once!)                  |
-| `[SERVER] Load saved Game` | `LoadSavedGame`    | `true` to load an existing save on startup                     |
-| `[SERVER] Savegame Name`   | `SaveGameName`     | Filename of the save to load (e.g., `AutoSave0.sav`)           |
+|`[SERVER] Session Name` |`SessionName` |存档会话名称（最多20字符） |
+|`[SERVER] Save Interval` |`SaveGameInterval` |自动保存之间的时间（秒）（例如，`300` = 5 分钟）|
+|`[SERVER] Start new Savegame` |`StartNewGame` |`true` 创建新世界（仅使用一次！）                 |
+|`[SERVER] Load saved Game` |`LoadSavedGame` |`true` 启动时加载已有存档 |
+|`[SERVER] Savegame Name` |`SaveGameName` |要加载的存档文件名（例如 `AutoSave0.sav`） |
 
-### Creating a New World
+### 创造新世界
 
-> ⚠️ **Important:** Only enable `Start new Savegame` for initial world creation - disable it immediately after!
+> ⚠️ **重要提示：** 只在初始世界创建时启用 `Start new Savegame`——创建后立即禁用！
 
-1. Stop the server
-2. Go to the **Startup** tab in the Panel
-3. Set `[SERVER] Load saved Game` to `false`
-4. Set `[SERVER] Start new Savegame` to `true`
-5. Start the server and wait for it to finish loading
-    1. Join using the server's WAN IP and port
-    2. Press ESC to open the menu and then select Save. This will instruct the server to save the file to `StarRupture\Saved\SaveGames\SessionName`
-    3. Disconnect from the server
-6. Stop the server
-7. Set `[SERVER] Load saved Game` to `true`
-8. Set `[SERVER] Start new Savegame` to `false`
-9. Start the server - your world will now load automatically on every startup
+1. 停止服务器
+2. 进入面板中的**启动**选项卡
+3. 将 `[SERVER] Load saved Game` 设置为 `false`
+4. 将 `[SERVER] Start new Savegame` 设置为 `true`
+5. 启动服务器并等待其加载完成
+    1. 使用服务器的WAN IP和端口加入
+    2. 按 ESC 打开菜单，然后选择“保存”。这将指示服务器将文件保存到 `StarRupture\Saved\SaveGames\SessionName`
+    3. 断开与服务器的连接
+6. 停止服务器
+7. 将 `[SERVER] Load saved Game` 设置为 `true`
+8. 将 `[SERVER] Start new Savegame` 设置为 `false`
+9. 启动服务器——你的世界现在每次启动都会自动加载
 
-### Loading an Existing Save
+### 加载现有存档
 
-1. Stop the server
-2. Go to the **Startup** tab in the Panel
-3. Set `[SERVER] Load saved Game` to `true`
-4. Set `[SERVER] Start new Savegame` to `false`
-5. Set `[SERVER] Savegame Name` to match your save file (e.g., `AutoSave0.sav`)
-6. Set `[SERVER] Session Name` to match your session folder name (e.g., `StarRuptureServer`)
-7. Start the server
+1. 停止服务器
+2. 进入面板中的**启动**选项卡
+3. 将 `[SERVER] Load saved Game` 设置为 `true`
+4. 将 `[SERVER] Start new Savegame` 设置为 `false`
+5. 将 `[SERVER] Savegame Name` 设置为与你的存档匹配（例如 `AutoSave0.sav`）
+6. 将 `[SERVER] Session Name` 设置为与会话文件夹名称匹配（例如 `StarRuptureServer`）
+7. 启动服务器
 
 ---
 
-## Method 2: In-Game Configuration
+## 方法二：游戏内配置
 
-This method uses the game's built-in **Manage Server** feature. Only use this method if you have issues with DSSettings.txt and are aware of the vulnerabilities mentioned above.
+这种方法利用了游戏内置的**管理服务器**功能。只有在你遇到DSSettings.txt问题并且知道上述漏洞时才使用这种方法。
 
-> ⚠️ **Important:** For this method to work, `DSSettings.txt` must **not** exist. Shutdown the server and delete it if present. You'll be stuck on a loading spinner when trying to connect if it exists. You must also remove `-RCWebControlDisable` and `-RCWebInterfaceDisable` from the startup parameters in the **Startup** tab.
+> ⚠️ **重要提示：** 要使此方法有效，`DSSettings.txt` 必须**不存在**。关闭服务器，如果存在就删除。如果有加载旋转器，尝试连接时你会卡在加载旋转器上。您还必须在**启动**选项卡的启动参数中移除`-RCWebControlDisable`和`-RCWebInterfaceDisable`。
 
-### Password Setup
+### 密码设置
 
-1. Start your server
-2. Open the StarRupture game client
-3. From the main menu, select **Manage Server** and connect to your server
-4. When prompted, configure an **Admin Password**
-5. Click **Change Password** to set the player join password
+1. 启动您的服务器
+2. 打开 StarRupture 游戏客户端
+3. 从主菜单中选择**管理服务器**并连接到您的服务器
+4. 提示时，配置**管理员密码**
+5. 点击 **更改密码**以设置玩家加入密码
 
-### Save Game Management
+### 存档管理
 
-1. Start your server
-2. Open the StarRupture game client
-3. From the main menu, select **Manage Server** and connect to your server
-4. Use the in-game interface to create a new world or load an existing save
+1. 启动您的服务器
+2. 打开 StarRupture 游戏客户端
+3. 从主菜单中选择**管理服务器**并连接到您的服务器
+4. 使用游戏内界面创建新世界或加载现有存档
 
-> ⚠️ **Note:** With this method, you will need to load your save via the in-game interface each time the server restarts.
+> ⚠️ **注意：** 使用此方法时，每次服务器重启时，你都需要通过游戏内界面加载存档。

@@ -1,24 +1,24 @@
-# Cube 2: Sauerbraten
+# 立方体2：酸烤肉
 [sauerbraten.org](http://sauerbraten.org/)
 
-Cube 2: Sauerbraten is a free multiplayer & singleplayer first person shooter, the successor of the Cube FPS.
-Much like the original Cube, the aim of this game is fun, old school deathmatch gameplay and also to allow map/geometry editing to be done cooperatively in-game.
+Cube 2： Sauerbraten 是一款免费的多人和单人第一人称射击游戏，是 Cube FPS 的继任者。
+和原版《Cube》类似，这款游戏的目标是有趣、复古的死斗玩法，同时也让玩家能够在游戏中协同完成地图/几何体的编辑。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server.
+运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 28785   |
-| Game +1 | 28786   |
+|游戏 |28785 |
+|游戏 +1 |28786 |
 
-The second port is only used for the server master list to be able to update the server info. (Description, player count, etc.)
+第二个端口仅用于服务器主列表，以便更新服务器信息。（描述、玩家数量等）
 
-**Must be Game +1!**
+**一定是游戏+1！**
 
-### Notes
+### 注释
 
 <!--Notes about the server ports.-->
-28785 & 28786 is the default ports, but any port can be used.
-Port 28784 must be available for pinging servers over a LAN to work.
+28785 和 28786 是默认端口，但可以使用任何端口。
+端口 28784 必须可用，以便通过 LAN ping 服务器正常工作。

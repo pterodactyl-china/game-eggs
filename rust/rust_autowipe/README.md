@@ -1,25 +1,25 @@
-# Rust Autowipe
+# Rust 自动擦除
 
-The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.
+Rust 的唯一目标就是生存。为此，你需要克服饥饿、口渴和寒冷等困难。生火。建个避难所。为了肉而杀动物。保护自己免受其他玩家伤害，杀了他们当肉。与其他玩家结盟并组建城镇。为了生存，不惜一切代价。
 
-Adds variables to wipe files based on a list you set. Reinstall to perform the wipe.
+根据您设置的列表添加变量以清除文件。重新安装以执行清除。
 
-The variable `REGEN_SERVER` was added, default 0, set to 1 to generate a random seed and remove old files on reinstall.
+新增了变量 `REGEN_SERVER`，默认为 0，设置为 1，以生成随机种子并在重装时删除旧文件。
 
-Files listed in the `REMOVE_FILES` variable, space separated, will be removed.
+在 `REMOVE_FILES` 变量中列出的 space separated 文件将被删除。
 
-## Minimum RAM warning
+## 最低内存警告
 
-The server requires at least 4096MB to run properly.
-This is mostly needed for the startup only, once it is running (depending on your world size) it should consume less.
+服务器至少需要 4096MB 才能正常运行。
+这主要只在启动时需要，一旦启动（取决于你的世界大小），它应该会消耗更少的资源。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server.
+运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game and Query | 28015 UDP |
-| RCON | 28016 TCP |
+|游戏与查询 |28015 UDP |
+|RCON |28016 TCP |
 
-### Information about server updates can be found [here](https://steamdb.info/app/258550/depots/?branch=staging)
+### 有关服务器更新的信息可在 [here](https://steamdb.info/app/258550/depots/?branch=staging) 中找到

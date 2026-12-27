@@ -1,38 +1,38 @@
-# VEIN
+# 静脉
 <!--Please remove these comments and irelevent parts for the server egg your adding before summiting a PR request-->
 
-## From their [Steam](https://store.steampowered.com/app/1857950/VEIN/)
+## 来自他们的 [Steam](https://store.steampowered.com/app/1857950/VEIN/)
 
 ## [Documentation](https://ramjet.notion.site/Server-Hosting-85f92f43f32548c1b5b33797ddf456ad)
 
 
-## Installation/System Requirements
-|  | Bare Minimum | Recommended |
+## 安装/系统要求
+| |最低限度 |推荐 |
 |---------|---------|---------|
-| Processor | Almost any proccessor will work (AMD64 only) | -|
-| RAM | 12 GiB | 16 GiB |
-| Storage | 15 GiB | 20 GiB |
-| Network | Any reasonable speed |- |
-| Game Ownership | Not needed | * |   
+|处理器 |几乎任何处理器都能工作（仅限 AMD64）|-|
+|RAM |12 GiB |16 GiB |
+|存储 |15 GiB |20 GiB |
+|网络 |任何合理的速度 |- |
+|游戏所有权 |不需要 |* |
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 7777    |
-| Query   | 27015   |
+|游戏 |7777 |
+|查询 |27015 |
 
-## Config
+## 配置
 
-Some config values can be changed under the startup tab.
-Everything else must manual be changed in `Vein/Saved/Config/LinuxServer/Game.ini`
+部分配置值可以在启动标签页下更改。
+其他所有内容都必须在 `Vein/Saved/Config/LinuxServer/Game.ini` 中手动更改
 
-See [here](https://ramjet.notion.site/Server-Hosting-85f92f43f32548c1b5b33797ddf456ad) what every option means.
+参见 [here](https://ramjet.notion.site/Server-Hosting-85f92f43f32548c1b5b33797ddf456ad)，每个选项的含义。
 
-## Warning
+## 警告
 
-Do not touch the `Vein/Saved/Config/LinuxServer/Engine.ini` file, it will brake the console!
+不要碰 `Vein/Saved/Config/LinuxServer/Engine.ini` 文件，它会让主机坏掉！
 
 

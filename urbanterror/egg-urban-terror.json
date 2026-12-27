@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2024-02-16T13:34:36+01:00",
-    "name": "Urban Terror",
+    "name": "都市恐怖主义",
+    "name_en": "Urban Terror",
     "author": "Juli199696@web.de",
-    "description": "Urban Terror started as a realism based \"total conversion\" mod for Quake III Arena. Nowadays, Urban Terror is played using the free, stand-alone, ioquake3 engine modified, which doesn't require Quake III Arena, in addition to being an add-on to id Software's Quake III Arena.",
+    "description": "Urban Terror 最初是《雷神之锤 3》的写实向大型模组，如今基于修改版 ioquake3 引擎独立运行，无需原版游戏，也可作为《雷神之锤 3》的扩展。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/Quake3-UrT-Ded.{{EXE}} +exec \"server.cfg\" +set fs_game \"q3ut4\" +set fs_basepath \"\/home\/container\" +set fs_homepath \"\/home\/container\" +set dedicated \"2\" +set com_hunkmegs \"{{HUNKMEGS}}\" +set net_port \"{{SERVER_PORT}}\"",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\napt update\r\napt -y install libxml2-utils sed #Install needed dependencies for the official Urban Terror Updater (Not for the Gameserver itself)\r\n\r\necho \"Downloading Urban Terror\"\r\ncurl -sSL -o UrTUpdater-Ded.sh https:\/\/github.com\/FrozenSand\/UrTUpdater\/releases\/download\/v4.0.3-RC1\/UrTUpdater-v4.0.3-Ded.sh \r\n#Download from Github because the Webpage does not allow \"direct Downloads\"\r\n\r\necho \"Updating Urban Terror\" #Accept the EULA and input the needed variables to download the latest version of the Serverfiles (4.3.4 for now)\r\nbash \/mnt\/server\/UrTUpdater-Ded.sh << EOF\r\ny\r\n1\r\n1\r\n1\r\nn\r\ny\r\nn\r\nEOF\r\n\r\n# Set up default configs\r\nmv \/mnt\/server\/q3ut4\/server_example.cfg \/mnt\/server\/q3ut4\/server.cfg\r\nmv \/mnt\/server\/q3ut4\/mapcycle_example.txt \/mnt\/server\/q3ut4\/mapcycle.txt\r\n\r\nchmod +x \/mnt\/server\/Quake3-UrT-Ded.x86_64\r\nchmod +x \/mnt\/server\/Quake3-UrT-Ded.i386\r\n\r\n# Use sed to insert extra config options as many people ask for Bots ingame\r\nsed -i '\/\\\/\\\/pb_sv_enable\/a\\set  bot_enable 1\\nset  bot_minplayers 0' \/mnt\/server\/q3ut4\/server.cfg\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\napt update\r\napt -y install libxml2-utils sed #Install needed dependencies for the official Urban Terror Updater (Not for the Gameserver itself)\r\n\r\necho \"Downloading Urban Terror\"\r\ncurl -sSL -o UrTUpdater-Ded.sh https:\/\/github.com\/FrozenSand\/UrTUpdater\/releases\/download\/v4.0.3-RC1\/UrTUpdater-v4.0.3-Ded.sh \r\n#Download from Github because the Webpage does not allow \"direct Downloads\"\r\n\r\necho \"Updating Urban Terror\" #Accept the EULA and input the needed variables to download the latest version of the Serverfiles (4.3.4 for now)\r\nbash \/mnt\/server\/UrTUpdater-Ded.sh << EOF\r\ny\r\n1\r\n1\r\n1\r\nn\r\ny\r\nn\r\nEOF\r\n\r\n# Set up default configs\r\nmv \/mnt\/server\/q3ut4\/server_example.cfg \/mnt\/server\/q3ut4\/server.cfg\r\nmv \/mnt\/server\/q3ut4\/mapcycle_example.txt \/mnt\/server\/q3ut4\/mapcycle.txt\r\n\r\nchmod +x \/mnt\/server\/Quake3-UrT-Ded.x86_64\r\nchmod +x \/mnt\/server\/Quake3-UrT-Ded.i386\r\n\r\n# Use sed to insert extra config options as many people ask for Bots ingame\r\nsed -i '\/\\\/\\\/pb_sv_enable\/a\\set  bot_enable 1\\nset  bot_minplayers 0' \/mnt\/server\/q3ut4\/server.cfg\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Version",
-            "description": "32bit \/ 64bit server version. it is recommended to use the 64bit server, unless you are experiencing issues.",
+            "name": "版本",
+            "description": "32位 \/ 64位服务器版本。建议使用 64 位服务器，除非您遇到问题。",
             "env_variable": "EXE",
             "default_value": "x86_64",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Hunkmegs",
-            "description": "How much memory is allocated during server start up.\r\n\r\nAvailable options:  128, 160, 192, 256 MB",
+            "name": "内存块大小（Hunkmegs）",
+            "description": "服务器启动时分配的内存量。\r\n\r\n可选选项：128、160、192、256 MB",
             "env_variable": "HUNKMEGS",
             "default_value": "128",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Hostname",
-            "description": "Put your Servername into here.",
+            "name": "服务器主机名",
+            "description": "在这里输入你的服务器名称。",
             "env_variable": "SERVER_NAME",
             "default_value": "My Awesome Pterodactyl Server",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Join Message",
-            "description": "The message the player will receive when joining the server.",
+            "name": "加入消息",
+            "description": "玩家加入服务器时将收到的消息。",
             "env_variable": "JOIN_MESSAGE",
             "default_value": "Welcome to this Server, have fun!",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "Maximum players that can connect to the server.",
+            "name": "最大玩家数",
+            "description": "最多可连接服务器的玩家数。",
             "env_variable": "SERVER_MAXCLIENTS",
             "default_value": "16",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "RCON Password",
-            "description": "Set the Rcon Password for Admin commands.\r\nCan be empty to disable RCON.",
+            "name": "RCON 密码",
+            "description": "为管理员命令设置 Rcon 密码。\r\n可以设置为空以禁用 RCON。",
             "env_variable": "RCON_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
-            "description": "If you want to set a password to connect on the server set this here.",
+            "name": "服务器密码",
+            "description": "如果您想设置连接服务器的密码，请在此设置。",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Map",
-            "description": "Choose the initial Map the server should start with. \r\n(ONLY CHANGE IF YOU KNOW THE MAP IS EXISTING) Server wont start without it!",
+            "name": "地图",
+            "description": "选择服务器应从初始的初始映射。\r\n（只有在你知道地图存在时才会更改）没有它服务器启动不了！",
             "env_variable": "SERVER_MAP",
             "default_value": "ut4_casa",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Gametype \/ Gamemode",
-            "description": "Sets the Gamemode you want to play. \r\n1 = Last Man Standing, \r\n2 = Free For All, \r\n3 = Team DeathMatch, \r\n4 = Team Survivor, \r\n5 = Follow The Leader, \r\n6 = Capture And Hold, \r\n7 = Capture The Flag, \r\n8 = Bomb Mode, \r\n9 = Jump, \r\n10 = Freeze Tag, \r\n11 = Gun Game",
+            "name": "游戏类型 \/ 游戏模式",
+            "description": "设置你想玩的游戏模式。\r\n1 = 最后幸存者，\r\n2 = 自由混战，\r\n3 = 团队死亡竞赛，\r\n4 = 幸存者团队，\r\n5 = 跟随领袖，\r\n6 = 捕获并保持，\r\n7 = 夺旗，\r\n8 = 炸弹模式，\r\n9 = 跳跃，\r\n10 = 冻结标签，\r\n11 = 枪战",
             "env_variable": "SERVER_GAMETYPE",
             "default_value": "3",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "Bots",
-            "description": "Want to have bots in your game select how many you want. \r\n(More than 16 bots tend to crash the server or add lag, use with caution!)\r\nDisclaimer: \"Bots are not officialy supported by FS!!!\"",
+            "name": "机器人",
+            "description": "想让游戏中的机器人选择你想要的数量。\r\n（超过 16 个机器人往往会导致服务器崩溃或增加延迟，使用时务必小心！）\r\n免责声明：“机器人并未由FS官方支持！！”",
             "env_variable": "BOT_MINPLAYERS",
             "default_value": "0",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "Map Timelimit",
-            "description": "Time in minutes before map is over. (0 = never)",
+            "name": "地图时间限制",
+            "description": "地图结束前的时间（分钟）。（0 = 从不）",
             "env_variable": "SERVER_TIMELIMIT",
             "default_value": "10",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "Friendlyfire",
-            "description": "Sets if friendlyfire is on or off. (Teamkill your teammates is bad hmmkay?)",
+            "name": "友军",
+            "description": "是友军火力是打开还是关闭，这会显示效果。（杀掉队友很糟糕，对吧？）",
             "env_variable": "SERVER_FRIENDLYFIRE",
             "default_value": "1",
             "user_viewable": true,

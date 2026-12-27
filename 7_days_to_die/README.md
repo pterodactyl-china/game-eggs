@@ -1,21 +1,21 @@
-# 7 Days to Die
+# 7天死亡
 
-Steam Description
-Set in a brutally unforgiving post-apocalyptic world overrun by the undead, 7 Days to Die is an open-world game that is a unique combination of first person shooter, survival horror, tower defense, and role-playing games. It presents combat, crafting, looting, mining, exploration, and character growth, in a way that has seen a rapturous response from fans worldwide. Play the definitive zombie survival sandbox RPG that came first. Navezgane awaits!
+Steam 描述
+《7 Days to Die》设定在一个残酷无情、被亡灵侵袭的末日世界，是一款开放世界游戏，融合了第一人称射击、生存恐怖、塔防和角色扮演游戏。它以战斗、制作、掠夺、采矿、探索和角色成长的方式呈现，这一模式在全球粉丝中反响如潮。玩那个最先出现的经典僵尸生存沙盒RPG吧。Navezgane在等着！
 
-## Server Ports
+## 服务器端口
 
-7 Days to Die requires up to 6 ports
+《7 Days to Die》最多需要6个端口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 26900 - 26902 |
-| RCON    | 8080 - 8081   |
-| webmap  | 8082          |
+|游戏 |26900 - 26902 |
+|RCON |8080 - 8081 |
+|网页地图 |8082 |
 
-## Sample ignore file for backups 
+## 备份时的忽略文件示例
 
-By default the backup includes a lot of files that can be reacquired by pulling the image. Using the following file limits backups to the files that are unique to your server: your config files, logs, saves and generated worlds.
+默认情况下，备份包含大量可以通过拉取镜像重新获取的文件。使用以下文件将备份限制为服务器独有的文件：配置文件、日志、存档和生成的世界。
 
 ```
 # Ignore all

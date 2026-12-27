@@ -1,10 +1,10 @@
-# Travertine server
-Waterfall, with additional support for Minecraft 1.7.10.
+# Travertine 服务器
+瀑布式，并对 Minecraft 1.7.10 提供额外支持
 
-## Server Ports
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+## 服务器端口
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

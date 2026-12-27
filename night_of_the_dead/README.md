@@ -1,12 +1,12 @@
-# Night of the dead
+# 亡灵之夜
 
-### Description
-'Night of the Dead' is an open-world game that combines elements of exploration, tower defense, survival, and crafting. Traverse a world dominated by zombies while collecting various resources and powerful equipment. Build a fortress to survive the hordes of zombies that swarm every night! 
+### 描述
+《活死人之夜》是一款开放世界游戏，融合了探索、塔防、生存和制作元素。在一个被僵尸主宰的世界中穿梭，收集各种资源和强力装备。建造一座堡垒，抵挡每晚蜂拥而至的僵尸大军！
 
 
-### Server Ports
+### 服务器端口
 
-| Port      | default |
+|端口 |默认 |
 |-----------|---------|
-| Game      | 27015   |
-| Query     | 27016   |
+|游戏 |27015 |
+|查询 |27016 |

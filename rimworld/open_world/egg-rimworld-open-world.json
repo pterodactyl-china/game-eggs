@@ -5,13 +5,14 @@
         "update_url": null
     },
     "exported_at": "2023-05-27T13:03:41+03:00",
-    "name": "Rimworld: Open World",
+    "name": "环世界（开放世界）",
+    "name_en": "Rimworld: Open World",
     "author": "kyle@williquette.us",
-    "description": "The Open World mod allows you to create and join servers to play with people all around the world, it introduces plenty of new features including trading, gifting, bartering, PvP and so much more!\r\n\r\nhttps:\/\/github.com\/D12-Dev\/OpenWorld",
+    "description": "开放世界模组让您能够创建和加入服务器，与世界各地的玩家一起游戏。它引入了大量新功能，包括交易、赠礼、以物易物、PvP等！\r\n\r\nhttps:\/\/github.com\/D12-Dev\/OpenWorld",
     "features": null,
     "docker_images": {
-        "Dotnet 3.1": "ghcr.io\/pterodactyl\/yolks:dotnet_3.1",
-        "Dotnet 6": "ghcr.io\/pterodactyl\/yolks:dotnet_6"
+        "Dotnet 3.1": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_3.1",
+        "Dotnet 6": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_6"
     },
     "file_denylist": [],
     "startup": ".\/OpenWorldServer",
@@ -24,13 +25,13 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\n#Create the server directory\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\napt update\r\napt -y install curl jq unzip git\r\n\r\n\r\n#Check for latest release & download URLs\r\nLATEST_JSON=$(curl --silent \"https:\/\/api.github.com\/repos\/D12-Dev\/OpenWorld\/releases\/latest\")\r\nRELEASES=$(curl --silent \"https:\/\/api.github.com\/repos\/D12-Dev\/OpenWorld\/releases\")\r\nARCH=$([[ \"$(uname -m)\" == \"x86_64\" ]] && echo \"linux-x64\" || echo \"linux-arm64\")\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i ${ARCH} | head -1)\r\nelse\r\n    VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .tag_name')\r\n    if [ \"${VERSION}\" == \"${VERSION_CHECK}\" ]; then\r\n        DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i ${ARCH} | head -1)\r\n    else\r\n        echo -e \"defaulting to latest release\"\r\n        DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i ${ARCH}| head -1)\r\n    fi\r\nfi\r\n\r\n\r\n#Download the Rimworld Open World server\r\necho -e \"Running curl -sSL ${DOWNLOAD_URL} -o ${ARCH}.zip\"\r\ncurl -sSL ${DOWNLOAD_URL} -o ${ARCH}.zip\r\necho -e \"Unzipping ${ARCH}.zip\"\r\nunzip -o ${ARCH}.zip\r\nmv ${ARCH}\/* \/mnt\/server\r\nchmod +x \"OpenWorldServer\"\r\nrm -rf ${ARCH}.zip ${ARCH}\/\r\n\r\n\r\n\r\ncd \/mnt\/server\r\nFILE=\/mnt\/server\/Data\/Config.json\r\nif [ -f \"$FILE\" ]; then\r\n    echo \"config already exists.\"\r\nelse \r\n    echo \"Config does not exist, making one\"\r\n    mkdir -p \/mnt\/server\/Data\r\n    cd \/mnt\/server\/Data\r\ncat << EOF > \"Config.json\"\r\n{\r\n  \"LocalAddress\": \"0.0.0.0\",\r\n  \"ServerPort\": 25555,\r\n  \"MaxPlayers\": 10,\r\n  \"PlayerVersion\": \"1.2\",\r\n  \"EnforceMods\": false,\r\n  \"UseModBlacklist\": false,\r\n  \"UseCustomDifficulty\": false,\r\n  \"UseWhitelist\": false,\r\n  \"AllowCustomScenarios\": false\r\n}\r\nEOF\r\nfi\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Open World Version",
+            "name": "开放世界版本",
             "description": "",
             "env_variable": "VERSION",
             "default_value": "latest",
@@ -40,8 +41,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "sets the maximum number of players allowed to connect at once.",
+            "name": "最大玩家数",
+            "description": "设置同时允许最多玩家连接的人数。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "10",
             "user_viewable": true,
@@ -50,8 +51,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enforce Mods",
-            "description": "This forces players to use the mods listed in the the \"Mods Enforced\" folder, with this disabled it will allow players to join with any mods they would like",
+            "name": "强制执行模组",
+            "description": "这会强制玩家使用“Mods Enforced”文件夹中列出的模组，禁用后玩家就可以加入任何他们想要的模组",
             "env_variable": "ENFORCE_MODS",
             "default_value": "false",
             "user_viewable": true,
@@ -60,8 +61,8 @@
             "field_type": "text"
         },
         {
-            "name": "Use Mod Blacklist",
-            "description": "enabled you to blacklist mods from being used, usually used when enforced mods are disabled.",
+            "name": "使用黑名单模组",
+            "description": "它让你可以把模组列入黑名单，不被使用，这通常是在强制模组被禁用时才会用到。",
             "env_variable": "USE_MOD_BLACKLIST",
             "default_value": "false",
             "user_viewable": true,
@@ -70,8 +71,8 @@
             "field_type": "text"
         },
         {
-            "name": "Use Custom Difficulty",
-            "description": "forces all players to use the difficulty setting set in the \"Difficulty\" file. MAKE SURE YOU GIVE A VALUE TO EVERYTHING OR IT WILL BE AT 0%",
+            "name": "使用自定义难度",
+            "description": "强制所有玩家使用“难度”文件中设置的难度设置。确保给所有东西都标出一个值，否则它会变成0%",
             "env_variable": "USE_CUSTOM_DIFF",
             "default_value": "false",
             "user_viewable": true,
@@ -80,8 +81,8 @@
             "field_type": "text"
         },
         {
-            "name": "Use Whitelist",
-            "description": "allows only the usernames listed in the \"Whitelist\" file to join the server.",
+            "name": "使用白名单",
+            "description": "仅允许“白名单”文件中列出的用户名加入服务器。",
             "env_variable": "WHITELIST",
             "default_value": "false",
             "user_viewable": true,
@@ -90,8 +91,8 @@
             "field_type": "text"
         },
         {
-            "name": "Allow Custom Scenarios",
-            "description": "allows people to create custom scenarios when creating their save on the server.",
+            "name": "允许自定义场景",
+            "description": "允许玩家在服务器上创建存档时创建自定义场景。",
             "env_variable": "CUSTOM_SCEN",
             "default_value": "false",
             "user_viewable": true,
@@ -100,8 +101,8 @@
             "field_type": "text"
         },
         {
-            "name": "Player Version",
-            "description": "version the server will accept clients joining in with.\r\n\r\nTO see the latest:\r\nhttps:\/\/discord.com\/channels\/992806266109964319\/992881103071354890\r\n\r\nfor example for v1.12 you would write 1.12",
+            "name": "玩家版本",
+            "description": "服务器接受客户端加入的版本。\r\n\r\n查看最新消息：\r\nhttps:\/\/discord.com\/channels\/992806266109964319\/992881103071354890\r\n\r\n例如，对于 v1.12，你会写 1.12",
             "env_variable": "PLAYER_VERSION",
             "default_value": "1.2",
             "user_viewable": true,

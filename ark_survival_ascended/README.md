@@ -1,16 +1,16 @@
-# ARK: Survival Ascended
+# ARK：生存：升华
 
-Steam Description :
-ARK is reimagined from the ground-up into the next-generation of video game technology with Unreal Engine 5! Form a tribe, tame & breed hundreds of unique dinosaurs and primeval creatures, explore, craft, build, and fight your way to the top of the food-chain. Your new world awaits!
+Steam 描述：
+ARK通过Unreal Engine 5从零开始重新构想，迈向下一代电子游戏技术！组建部落，驯服并繁育数百种独特的恐龙和原始生物，探索、制作、建造，并一路战斗，攀登食物链顶端。你的新世界在等着你！
 
-### Authors / Contributors
+### 作者 / 贡献者
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
 <table>
     <tr>
         <td align="center">
             <a href="https://github.com/dagbs">
-                <img src="https://avatars.githubusercontent.com/u/133905860" width="50px;" alt=""/><br /><sub><b>Blood Shot</b></sub>
+                <img src="https://avatars.githubusercontent.com/u/133905860" width="50px;" alt=""/><br /><sub><b>血样</b></sub>
             </a>
             <br />
             <a href="https://github.com/parkervcp/eggs/commits?author=dagbs" title="Codes">💻</a>
@@ -46,7 +46,7 @@ ARK is reimagined from the ground-up into the next-generation of video game tech
         </td> 
         <td align="center">
             <a href="https://github.com/MachinegunMarty">
-                <img src="https://avatars.githubusercontent.com/u/20025119" width="50px;" alt=""/><br /><sub><b>MachinegunMartyf</b></sub>
+                <img src="https://avatars.githubusercontent.com/u/20025119" width="50px;" alt=""/><br /><sub><b>机枪Martyf</b></sub>
             </a>
             <br />
             <a href="https://github.com/parkervcp/eggs/commits?author=MachinegunMarty" title="Contributor">💡</a>
@@ -64,41 +64,41 @@ ARK is reimagined from the ground-up into the next-generation of video game tech
 <!-- prettier-ignore-end -->
 
 ---
-## Troubleshooting
+## 故障排除
 
-1) Try starting the server with no mods on a fresh install.
+1) 试着在全新安装时不装任何模组启动服务器。
 
-2) If there are crash logs, they will be available in the Files at `ShooterGame/Saved/Crashes/UECC-Windows-*/CrashContext.runtime-xml`
+2) 如果有崩溃日志，它们会在 `ShooterGame/Saved/Crashes/UECC-Windows-*/CrashContext.runtime-xml` 的文件中查看到
 
-### Crash Identifiers
+### 崩溃标识符
 
-Crashes will either stop the server or display 0-5% CPU usage.
-The number is in reference to RAM/Memory usage.
+崩溃时要么会停止服务器，要么显示 0-5% 的 CPU 使用率。
+这个数字是指内存/内存使用情况。
 
-1) Server crashing around 500MB is probably either a config issue or a corrupted install.
+1) 服务器在大约 500MB 崩溃，很可能是配置问题或者安装损坏。
 
-2) Server crashing around 750MB is probably commandline issue.
+2) 服务器在 750MB 左右崩溃很可能是命令行问题。
 
-3) Server crashing around 1GB is probably either a MOD conflict or corrupted SavedArks files.
+3) 服务器在大约1GB时崩溃，很可能是MOD冲突或者SavedArks文件损坏。
 
 
-## Known Issues
+## 已知问题
 
-1) Proxmox VM(s): You'll need to change your Processor Type to `Host` (Default: kvm64)
+1) Proxmox 虚拟机：您需要将处理器类型更改为 `Host`（默认：kvm64）
 
-2) ARK's wiki heavily reference A:SE and not all features are available in A:SA.
+2) ARK的维基大量引用了A：SE，而且并非所有功能都在A：SA中可用。
 
-## Recommended server settings
+## 推荐服务器设置
 
-### Minimum RAM
+### 最小内存
 
-This server requires about 11GB of RAM to run with no players on a default map.
+这个服务器在默认地图上没有玩家的情况下运行，大约需要 11GB 内存。
 
-See the following - <https://ark.wiki.gg/wiki/Dedicated_server_setup#RAM>
+参见以下内容 - <https://ark.wiki.gg/wiki/Dedicated_server_setup#RAM>
 
-## Server Ports
+## 服务器端口
 
-| Port            | Default |
+|端口 |默认 |
 | --------------- | ------- |
-| Game            | 7777    |
-| RCON (optional) | 37015   |
+|游戏 |7777 |
+|RCON（可选）|37015 |

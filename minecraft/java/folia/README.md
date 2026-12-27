@@ -1,13 +1,13 @@
-# Folia
+# 叶片
 
-Fork of Paper which adds regionised multithreading to the dedicated server.
+Fork of Paper，为专用服务器添加区域化多线程。
 
-Check out the [Folia Website](https://papermc.io/) for more information.
+想了解更多信息，可以查看 [Folia Website](https://papermc.io/)。
 
-## Server Ports
+## 服务器端口
 
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

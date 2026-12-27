@@ -1,19 +1,19 @@
-# Voyagers of Nera
-Voyagers of Nera is a cooperative survival-crafting game for up to 10 players set in a vast ocean full of ancient ruins and diverse biomes. Nera is a magical ocean world full of beauty, magic, and danger. You are an Echo, descendants of the long-extinct protectors of this world.
+# 尼拉的航海者
+《奈拉航海家》是一款最多支持10名玩家的合作生存制作游戏，背景设定在一片充满古迹和多样生态的浩瀚海洋中。奈拉是一个充满美丽、魔法与危险的魔法海洋世界。你们是回声族，是这个世界早已灭绝的守护者的后裔。
 
 
-## Server Requirements
+## 服务器要求
 
-Minimum RAM: 6 GiB
-Minimum Disk: 10GiB
+最低内存：6 GiB
+最小磁盘：10GiB
 
-# Connecting to the server
-Players can connect by
-- Searching for the server in the server list
-- Using Direct Connect and entering the IP:Port and password if set
-- Using the invite code in `BoatGame/Saved/DedicatedServerMagicJoinCode.txt`
+# 连接到服务器
+玩家可以通过以下方式进行连接
+- 在服务器列表中搜索服务器
+- 使用直接连接并输入 IP：Port 和密码（如已设置）
+- 使用 `BoatGame/Saved/DedicatedServerMagicJoinCode.txt` 中的邀请码
 
-## Server Ports
-| Port            | Default |
+## 服务器端口
+|端口 |默认 |
 | --------------- | ------- |
-| Game            | 7777    |
+|游戏 |7777 |

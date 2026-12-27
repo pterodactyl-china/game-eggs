@@ -5,16 +5,17 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:39:46+00:00",
-    "name": "Hexxit",
+    "name": "Hexxit（我的世界整合包）",
+    "name_en": "Hexxit",
     "author": "aevum@decess.us",
-    "description": "Gear up and set forth on a campaign worthy of legend, for Hexxit has been unearthed! Dark dungeons, towering spires, weathered ruins and musty tomes lay before you. Lay claim to riches or create your own artifacts, tame beasts and carve out your own story in endless wonder. Alone or with friends, adventure awaits in Hexxit.\r\n\r\nHexxit is a new collection of mods for Minecraft that put adventure above all else, in the style of old Dungeons and Dragons campaigns. Exploration is interesting, the dangers are greater and the sense of satisfaction of clearing out a dungeon is intense. The modlist is full of quality content from some very talented individuals. Be sure to head over to the donate page and show your appreciation!\r\n\r\nhttps://www.technicpack.net/modpack/hexxit.552552",
+    "description": "整装待发，踏上传奇般的征程，因为Hexxit已被发掘！黑暗的地牢、高耸的尖塔、风化的废墟和发霉的书卷都摆在你的面前。占有财富或打造自己的神器，驯服野兽，在无尽的奇迹中谱写自己的故事。无论独自一人还是与朋友同行，Hexxit 的冒险都在等着你。\r\n\r\nHexxit是Minecraft的一个全新模组合集，以旧版《龙与地下城》战役的风格，将冒险置于一切之上。探索很有趣，危险更大，清剿地牢的成就感也很强烈。模组列表中充满了来自一些非常有才华的创作者的高质量内容。请务必前往捐赠页面，表达您的谢意！\r\n\r\nhttps:\/\/www.technicpack.net\/modpack\/hexxit.552552",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:java_8": "ghcr.io/pterodactyl/yolks:java_8"
+        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar Hexxit.jar",
@@ -26,15 +27,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:alpine",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:alpine",
             "entrypoint": "ash",
             "script": "#!/bin/ash\r\n# Forge Installation Script\r\n#\r\n# Server Files: /mnt/server\r\ncd /mnt/server\r\n\r\ncurl -sS https://servers.technicpack.net/Technic/servers/hexxit/Hexxit_Server_v$MODPACK_VERSION.zip -o Hexxit_$MODPACK_VERSION.zip\r\n\r\nunzip Hexxit_$MODPACK_VERSION.zip\r\n\r\nrm -rf Hexxit_$MODPACK_VERSION.zip\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
-            "name": "Modpack Version",
-            "description": "Version of the modpack to use",
+            "name": "模组包版本",
+            "description": "可以使用的模组包版本",
             "env_variable": "MODPACK_VERSION",
             "default_value": "1.0.11",
             "user_viewable": true,

@@ -1,24 +1,24 @@
 # Veloren
 
-## From their [Site](https://veloren.net/)
+## 来自他们的 [Site](https://veloren.net/)
 
-Veloren is a multiplayer voxel RPG written in Rust. It is inspired by games such as Cube World, Legend of Zelda: Breath of the Wild, Dwarf Fortress and Minecraft.
+Veloren 是一款用 Rust 编写的多人体素角色扮演游戏。它的灵感来源于《立方世界》、《塞尔达传说：旷野之息》、《矮人要塞》和《我的世界》等游戏。
 
-Veloren is fully open-source, licensed under GPL 3. It uses original graphics, musics and other assets created by its community. Being contributor-driven, its development community and user community is one and the same: developers, players, artists and musicians come together to develop the game.
+Veloren 完全开源，采用 GPL 3 授权。它使用了社区创作的原创图形、音乐和其他素材。由于由贡献者驱动，其开发社区和用户社区是一体的：开发者、玩家、艺术家和音乐人共同合作开发游戏。
 
-## Server Ports
+## 服务器端口
 
-**Due to there new config file you have to set the game port manual in the config file!!**
+**因为有新的配置文件，你必须在配置文件里设置游戏移植手册！！**
 
 `/home/container/userdata/server/server_config/settings.ron`
-- Line 4:             `address: "[::]:14004",` -> `            address: "[::]:<port>",`
-- Line 7:             `address: "0.0.0.0:14004",`->           `address: "0.0.0.0:<port>",`
+- 第4行：`address: "[::]:14004",` -> `            address: "[::]:<port>",`
+- 第7行：`address: "0.0.0.0:14004",`-> `address: "0.0.0.0:<port>",`
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 14004   |
-| Metrics | 14005   |
+|游戏 |14004 |
+|指标 |14005 |
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

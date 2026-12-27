@@ -1,8 +1,8 @@
 # Rust
 
-The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.
+Rust 的唯一目标就是生存。为此，你需要克服饥饿、口渴和寒冷等困难。生火。建个避难所。为了肉而杀动物。保护自己免受其他玩家伤害，杀了他们当肉。与其他玩家结盟并组建城镇。为了生存，不惜一切代价。
 
-## Rust Eggs
+## Rust 预设
 
 * [Rust Autowipe](rust_autowipe)
 * [Rust DepotDownloader](rust_depotdownloader)

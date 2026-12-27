@@ -1,11 +1,11 @@
-# Craftopia
+# 克拉夫托皮亚
 
-Craftopia is the brand new crafting game we made by combining excellent features of various existing crafting games.
+Craftopia 是我们全新制作游戏，结合了多款现有制作游戏的优秀特色。
 
-## Server Ports
+## 服务器端口
 
-Craftopia requires 1 port to run.
+Craftopia 需要一个端口才能运行。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 27015   |
+|游戏 |27015 |

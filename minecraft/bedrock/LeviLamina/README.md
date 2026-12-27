@@ -1,26 +1,26 @@
-# LeviLamina Bedrock Dedicated Server
+# LeviLamina Bedrock专用服务器
 
-[LeviLamina](https://github.com/LiteLDev/LeviLamina) - A lightweight, modular and versatile mod loader for Minecraft Bedrock Edition, formerly known as LiteLoaderBDS
+[LeviLamina](https://github.com/LiteLDev/LeviLamina) - 一款轻量化、模块化且多功能的 Minecraft Bedrock 版模组加载器，前身为 LiteLoaderBDS
 
-# Mod installation
-During install the egg will look for a file called `lip-install.txt` and use [lip](https://github.com/futrime/lip) to attempt to install all specified packages.
-The format of `lip-install.txt` is one package per line in the usual format lip expects.
-Create `lip-install.txt`, add your packages to it, then click the reinstall button.
-## Example
-Install LeviAntiCheat version 0.3.7
+# 模组安装
+安装过程中，预设会查找一个名为 `lip-install.txt` 的文件，并使用 [lip](https://github.com/futrime/lip) 尝试安装所有指定的软件包。
+`lip-install.txt` 的格式是每行一个包，采用 lip 预期的常规格式。
+创建 `lip-install.txt`，将你的软件包添加到其中，然后点击重新安装按钮。
+## 示例
+安装 LeviAntiCheat 0.3.7 版本
 `github.com/LiteLDev/LeviAntiCheat@0.3.7`
 
-Install LeviAntiCheat latest version
+安装 LeviAntiCheat 最新版本
 `github.com/LiteLDev/LeviAntiCheat`
 
 
-### Server Ports
+### 服务器端口
 
-LeviLamina Bedrock Dedicated Server requires a single port (default 19132)
+LeviLamina Bedrock专用服务器需要单端口（默认端口19132）
 
-| Port    | default  |
+|端口 |默认 |
 |---------|----------|
-| Game    | 19132    |
+|游戏 |19132 |
 
-### Known Issues
-General Issues can check here -> [LeviLamina Issues](https://github.com/LiteLDev/LeviLamina/issues)
+### 已知问题
+一般问题可以在这里查看 -> [LeviLamina Issues](https://github.com/LiteLDev/LeviLamina/issues)

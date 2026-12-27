@@ -1,32 +1,32 @@
-### Just Cause 3 MP
-Just Cause 3 Multiplayer mod is a free fan-created project bringing an explosive and highly-customizable multiplayer.
-Its using  https://store.steampowered.com/app/619910/Just_Cause_3_Multiplayer_Mod as framework.
+### 正当防卫3 MP
+《正当防卫3》多人模式模组是一个免费的粉丝制作项目，带来了爆炸性且高度可自定义的多人模式。
+它用的是 https://store.steampowered.com/app/619910/Just_Cause_3_Multiplayer_Mod 作为框架。
 
-> [!IMPORTANT]
-> This is just the framework. no packages are installed.
+> [!重要]
+> 这只是框架。未安装任何软件包。
 > 
-> When installing packages create directory called `packages` in root, and uploud your files in here. 
+> 安装软件包时，在 root 目录下创建一个名为 `packages` 的目录，然后在这里放大你的文件。
  
  
  
 
 
-### Requirements
+### 要求
 
-| Requirements        | Memory| Storage | 
+|要求 |内存|存储 |
 |---------------------|-------|---------|
-| Minimal (no packages) | 1GB+   | 1 GB+   |
+|最低（无包裹）|1GB+ |1 GB+ |
 
-## Server Ports
+## 服务器端口
 
-Just Cause 3 requires up to 4 ports
+《正当防卫3》最多需要4个接口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    | 4400          |
-| Query   | 4401          |
-| Steam   | 4402          |
-| Web     | 4403          |
+|游戏 |4400 |
+|查询 |4401 |
+|Steam |4402 |
+|网络 |4403 |
 
 
-This can be changed to any port
+此可更改为任意端口

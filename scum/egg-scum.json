@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2025-09-14T17:11:56+02:00",
-    "name": "SCUM",
+    "name": "人渣",
+    "name_en": "SCUM",
     "author": "eggs@purpleflaghosting.com",
-    "description": "SCUM is the hardest and most realistic open world survival game, where every aspect of survival is done in important details. From inventory management, weapon maintenance, stamina management to the most detailed metabolism system ever created in a video game. Think you have what it takes? Deploy on the island and find out!",
+    "description": "SCUM是最难、最逼真的开放世界生存游戏，其中生存的方方面面都体现在重要的细节中。从物品管理、武器维护、体力管理，到视频游戏中前所未有的最详细的代谢系统。您认为自己具备这些能力吗？登陆岛屿，一探究竟！",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:wine_staging": "ghcr.io\/pterodactyl\/yolks:wine_staging"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging"
     },
     "file_denylist": [],
     "startup": "wine .\/SCUM\/Binaries\/Win64\/SCUMServer.exe -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} -MaxPlayers={{MAX_PLAYERS}} & tail -c0 -F .\/SCUM\/Saved\/Logs\/SCUM.log --pid=$!",
@@ -25,13 +26,13 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/serve\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server Name",
+            "name": "服务器名称",
             "description": "",
             "env_variable": "SERVER_NAME",
             "default_value": "A Pterodactyl Hosted Server",
@@ -41,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "Server Description",
+            "name": "服务器描述",
             "description": "",
             "env_variable": "SERVER_DESCRIPTION",
             "default_value": "A Pterodactyl Hosted Server",
@@ -51,7 +52,7 @@
             "field_type": "text"
         },
         {
-            "name": "Server Password",
+            "name": "服务器密码",
             "description": "",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
@@ -61,8 +62,8 @@
             "field_type": "text"
         },
         {
-            "name": "Max Players",
-            "description": "Player limit",
+            "name": "最大玩家数",
+            "description": "玩家人数限制",
             "env_variable": "MAX_PLAYERS",
             "default_value": "64",
             "user_viewable": true,
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Playstyle",
-            "description": "PVP or PVE",
+            "name": "服务器玩法",
+            "description": "PVP 还是 PVE",
             "env_variable": "SERVER_PLAYSTYLE",
             "default_value": "PVP",
             "user_viewable": true,
@@ -81,7 +82,7 @@
             "field_type": "text"
         },
         {
-            "name": "App ID",
+            "name": "应用 ID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "3792580",
@@ -91,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "Auto Update",
-            "description": "Enable automatic updates on server start",
+            "name": "自动更新",
+            "description": "启用服务器启动时的自动更新",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -101,7 +102,7 @@
             "field_type": "text"
         },
         {
-            "name": "Windows",
+            "name": "Windows 版",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -111,7 +112,7 @@
             "field_type": "text"
         },
         {
-            "name": "WINETRICKS_RUN",
+            "name": "Winetricks 运行项",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "",
@@ -121,7 +122,7 @@
             "field_type": "text"
         },
         {
-            "name": "Wine Debug",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",
@@ -131,7 +132,7 @@
             "field_type": "text"
         },
         {
-            "name": "Query Port",
+            "name": "查询端口",
             "description": "",
             "env_variable": "QUERY_PORT",
             "default_value": "27015",
@@ -141,8 +142,8 @@
             "field_type": "text"
         },
         {
-            "name": "Xvfb",
-            "description": "Enable\/Disable Xvfb",
+            "name": "虚拟显示（Xvfb）",
+            "description": "启用\/禁用 Xvfb",
             "env_variable": "XVFB",
             "default_value": "0",
             "user_viewable": false,

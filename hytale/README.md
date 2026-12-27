@@ -1,13 +1,13 @@
 # Hytale
 
-Set out on an adventure built for both creation and play. Hytale blends the freedom of a sandbox with the momentum of an RPG: explore a procedurally generated world full of dungeons, secrets, and a variety of creatures, then shape it block by block.
+踏上一场既为创作又为游戏而设计的冒险之旅。Hytale 将沙盒的自由与 RPG 的节奏融合在一起：探索一个充满地下城、秘密和各种生物的程序生成世界，然后逐块塑造它。
 
-## Server Ports
+## 服务器端口
 
-Hytale uses a single **UDP** port for gameplay, operating over the **QUIC** transport protocol.
-An optional **query port** is available for server discovery using the **Source Query Protocol**.
+Hytale 在游戏过程中使用单一的 **UDP** 端口，运行于 **QUIC** 传输协议之上。
+可选的**query端口**可用于使用**源查询协议**进行服务器发现。
 
-| Port Type        | Default |
+|端口类型 |默认 |
 | ---------------- | ------- |
-| Game             | 5520    |
-| Query (Optional) | 5521    |
+|游戏 |5520 |
+|查询（可选）|5521 |

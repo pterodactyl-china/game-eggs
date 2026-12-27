@@ -1,11 +1,11 @@
-# The Lord of the Rings: Return to Moria
-The only survival crafting game set in the Fourth Age of Middle-earth™. Embark on an epic journey to reclaim the Dwarven homeland of Moria, and explore, craft, and build in procedurally generated worlds. Play as a solo adventurer, or join friends in co-op gameplay for up to 8 players.
+# 《指环王：重返摩瑞亚》
+唯一一款设定在中土™第四纪元的生存制作游戏。踏上一段史诗般的旅程，夺回矮人故土莫瑞亚，探索、制作并建造程序生成的世界。你可以选择单人冒险者，或者与朋友们一起进行最多8名玩家的合作游戏。
 
 
 
-### Server Ports
-Return to Moria requires 1 port.
+### 服务器端口
+返回摩瑞亚需要1个端口。
 
-| Port  | Default | Notes                                 |
+|端口 |默认 |注释 |
 | ----- | ------- | ------------------------------------- |
-| Game  | 7777   |
+|游戏 |7777 |

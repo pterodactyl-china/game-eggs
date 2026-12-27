@@ -1,10 +1,10 @@
 # OpenMp
 
-The [OpenMp](https://www.open.mp/) GTA San Andreas dedicated server
+[OpenMp](https://www.open.mp/) GTA 圣安地列斯专用服务器
 
-## Server Ports
+## 服务器端口
 
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 25570   |
+|游戏 |25570 |

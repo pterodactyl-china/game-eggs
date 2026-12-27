@@ -5,16 +5,17 @@
         "update_url": null
     },
     "exported_at": "2024-04-02T11:11:13+02:00",
-    "name": "Cuberite",
+    "name": "Cuberite（我的世界服务端）",
+    "name_en": "Cuberite",
     "author": "parker@parkervcp.com",
-    "description": "A lightweight, fast and extensible game server for Minecraft",
+    "description": "一款轻量级、快速且可扩展的 Minecraft 游戏服务器",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/Cuberite",
@@ -27,14 +28,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/ash\r\n# Cuberite\r\n#\r\n# Server Files: \/mnt\/server\r\n\r\ncd \/mnt\/server\r\n\r\nARCH=$([[ \"$(uname -m)\" == \"x86_64\" ]] && echo \"x86_64\" || echo \"aarch64\")\r\n\r\nwget https:\/\/download.cuberite.org\/linux-${ARCH}\/Cuberite.tar.gz\r\n\r\ntar -xzf Cuberite.tar.gz\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server Description",
-            "description": "Server Description",
+            "name": "服务器描述",
+            "description": "服务器描述",
             "env_variable": "SERV_DESC",
             "default_value": "Cuberite on Pterodactyl!",
             "user_viewable": true,
@@ -43,8 +44,8 @@
             "field_type": "text"
         },
         {
-            "name": "Admin Password",
-            "description": "The password for the webadmin panel 'admin' user",
+            "name": "管理员密码",
+            "description": "Webadmin 面板“admin”用户的密码",
             "env_variable": "ADMIN_PASS",
             "default_value": "ChangeMe",
             "user_viewable": true,
@@ -53,8 +54,8 @@
             "field_type": "text"
         },
         {
-            "name": "WebAdmin Port",
-            "description": "Port for the cuberite webadmin panel.",
+            "name": "WebAdmin 端口",
+            "description": "Cuberite Webadmin 面板的移植版。",
             "env_variable": "WEB_PORT",
             "default_value": "8080",
             "user_viewable": true,

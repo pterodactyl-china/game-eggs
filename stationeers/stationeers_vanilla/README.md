@@ -1,17 +1,17 @@
-# Stationeers
+# 文具匠
 
-Steam Description
-Construct and manage your own space station either by yourself in singleplayer or with friends online! Fully functioning atmospherics, science, power, engineering, medical, logic, and agricultural systems. Explore to find asteroids and construct elaborate factories to harvest your resources!
+Steam 描述
+无论是单人模式，还是与朋友在线合作，都可以自行建造和管理自己的太空站！功能齐全的大气系统、科学、动力、工程、医疗、逻辑和农业系统。探索小行星，建造精美工厂以采集资源！
 
-## SPECIAL NOTE 
+## 特别说明
 
-The console output does not work properly with the new server. THIS IS NOT AN ERROR IN THIS EGG !!!!
+控制台输出在新服务器上无法正常工作。这不是这个预设!!! 中的错误
 
-## Server Ports
+## 服务器端口
 
-Stationeers requires up to 2 ports
+Stationeers 最多需要 2 个接口
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 27500   |
-| Steam Query | 27015   |
+|游戏 |27500 |
+|Steam 查询 |27015 |

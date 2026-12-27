@@ -1,13 +1,13 @@
-# Half-Life 2: Deathmatch
+# 《半条命2：死亡竞赛》
 
-Fast multiplayer action set in the Half-Life 2 universe! HL2's physics adds a new dimension to deathmatch play. Play straight deathmatch or try Combine vs. Resistance teamplay. Toss a toilet at your friend today! 
+以《半条命2》宇宙为背景的快速多人动作游戏！HL2的物理效果为死亡竞赛增添了新维度。玩纯死斗，或者试试联合体对抗抵抗军的团队合作。今天就把马桶扔给你的朋友吧！
 
-## Server Ports
-
-
-Half-Life 2: Deathmatch requires 1 port
+## 服务器端口
 
 
-| Port    | default       |
+《半条命2：死亡竞赛》需要1个移植版
+
+
+|端口 |默认 |
 |---------|---------------|
-| Game    |  27015	      |
+|游戏 | 27015 |

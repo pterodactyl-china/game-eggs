@@ -6,11 +6,12 @@
     },
     "exported_at": "2023-07-01T12:47:31+02:00",
     "name": "DDRaceNetwork",
+    "name_en": "DDRaceNetwork",
     "author": "diedyesterdaywashere@gmail.com",
-    "description": "DDraceNetwork (DDNet) is an actively maintained version of DDRace, a Teeworlds modification with a unique cooperative gameplay.",
+    "description": "DDraceNetwork（DDNet）是DDRace的活跃维护版本，DDRace是Teeworlds的一个衍生版本，具有独特的合作游戏玩法。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/DDNet-Server",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\napt update\r\napt -y install curl xz-utils tar\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    A=$(curl -sSL https:\/\/ddnet.org\/downloads\/ | grep -io '<a href=['\"'\"'\"][^\"'\"'\"']*['\"'\"'\"]' | grep linux_x86_64.tar.xz | awk '{print $2}' |cut -c7- | sed 's\/.$\/\/' | head -1)\r\n    DOWNLOAD_URL=https:\/\/ddnet.org\/downloads\/${A}\r\nelse\r\n    A=$(curl -sSL https:\/\/ddnet.org\/downloads\/ | grep -io '<a href=['\"'\"'\"][^\"'\"'\"']*['\"'\"'\"]' | grep linux_x86_64.tar.xz | awk '{print $2}' |cut -c7- | sed 's\/.$\/\/' | grep -i ${VERSION})\r\n    DOWNLOAD_URL=https:\/\/ddnet.org\/downloads\/${A}\r\nfi\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\ncurl -sSL -o ddnet_linux_x86_64.tar.xz ${DOWNLOAD_URL}\r\ntar -xf ddnet_linux_x86_64.tar.xz --strip-components=1\r\nrm ddnet_linux_x86_64.tar.xz\r\n\r\ncd \/mnt\/server\/data\r\nsed -i 's\/#\\(sv_port [0-9]\\+\\)\/\\1\/' autoexec_server.cfg\r\n\r\ncd \/mnt\/server\r\necho \"# Check \/data\/autoexec_config.cfg for more info!\" >> myServerconfig.cfg\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Game Version",
-            "description": "Latest is the default, put \"nightly\" for beta, or enter the version number, for example \"17.0\".",
+            "name": "游戏版本",
+            "description": "默认为“最新”，测试版则填写“nightly”，或者输入版本号，例如“17.0”。",
             "env_variable": "VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server name",
-            "description": "The name of the server",
+            "name": "服务器名称",
+            "description": "服务器名称",
             "env_variable": "SERVER_NAME",
             "default_value": "My DDNet server",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server password",
-            "description": "Password for joining the server, empty for no password",
+            "name": "服务器密码",
+            "description": "加入服务器的密码，无密码时为空",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server map",
-            "description": "Map to start server with",
+            "name": "服务器地图",
+            "description": "用于启动服务器的映射",
             "env_variable": "SERVER_MAP",
             "default_value": "Tutorial",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Register server",
-            "description": "Register the server to the server list.\r\n0 is disabled\r\nipv4 is enabled listening ipv4",
+            "name": "注册服务器",
+            "description": "将服务器注册到服务器列表中。\r\n0 已禁用\r\n启用IPv4监听IPv4",
             "env_variable": "SERVER_REGISTER",
             "default_value": "0",
             "user_viewable": true,

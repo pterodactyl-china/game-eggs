@@ -1,13 +1,13 @@
-# Limbo
+# 中界
 
-Standalone server program Limbo.
+独立服务器程序 Limbo。
 
 [Limbo Github](https://github.com/LOOHP/Limbo)
 
-## Server Ports
+## 服务器端口
 
-The Limbo server requires a single port for access (default 25565).
+Limbo服务器需要单端口进行访问（默认端口25565）。
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

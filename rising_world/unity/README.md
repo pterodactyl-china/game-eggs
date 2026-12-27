@@ -1,19 +1,19 @@
-# Rising World Unity Version
+# 崛起的世界团结版本
 
-Rising World is a voxel based open-world sandbox game, featuring a procedurally generated world, playable in single and multi-player.
+《崛起世界》是一款基于体素的开放世界沙盒游戏，拥有程序生成的世界，可单人和多人模式游玩。
 
-## Server Ports
+## 服务器端口
 
-Rising World requires up to 3 ports.
+《崛起的世界》最多需要3个端口。
 
-* The RCON port is optional
-* Game ports require both TCP and UDP
-* The server port can be set in the server.properties file (see "Server_Port"). By default, the server uses port 4255 TCP and UDP. The query port (which is required for the server to show up in the server list) is always serverport-1 TCP (so when using the default server port, it's 4254 accordingly).
+* RCON 端口为可选
+* 游戏端口需要TCP和UDP
+* 服务器端口可在 server.properties 文件中设置（参见“Server_Port”）。默认情况下，服务器使用 4255 TCP 端口和 UDP。查询端口（服务器显示在服务器列表中所必需的端口）始终是 serverport-1 TCP（因此使用默认服务器端口时，应为 4254）。
 
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| Game    |  4255         |
-| Query   |  4254         |
-| RCON    |  4253         |
+|游戏 | 4255 |
+|查询 | 4254 |
+|RCON |4253 |
 

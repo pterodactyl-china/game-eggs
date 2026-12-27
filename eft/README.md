@@ -1,41 +1,41 @@
-# Escape from Tarkov
+# 逃离塔科夫
 
-# Singleplayer Tarkov Server
+# 单人塔科夫服务器
 
-## After server installation
+## 服务器安装后
 
-Run the server once to generate the necessary config files for the coop mod, then edit `coopConfig.json` in `/home/container/user/mods/SITCoop/config` with your external IPv4.
+运行一次服务器，生成合作模组所需的配置文件，然后用外部 IPv4 在 `/home/container/user/mods/SITCoop/config` 里编辑 `coopConfig.json`。
 
-## Client for connecting to the server
+## 用于连接服务器的客户端
 
 [Stay in Tarkov](https://github.com/stayintarkov/StayInTarkov.Client)
 
-An Escape From Tarkov BepInEx module designed to be used with the SIT.Aki-Server-Mod with the ultimate goal of "Offline" Coop
+一个为配合SIT使用而设计的逃离塔科夫BepInEx模块。Aki服务器模组，最终目标是“离线”合作
 
-To install the SIT client:
-- Install the live Escape from Tarkov game from the official launcher.
-- Install the [SIT Manager](https://github.com/stayintarkov/SIT.Manager.avalonia) from the repo.
-- Afterwards, follow the instructions here [`SIT Manager Method`](https://docs.stayintarkov.com/en/install.html#).
+安装 SIT 客户端的方法如下：
+- 从官方启动器安装在线版《逃离塔科夫》游戏。
+- 从仓库安装 [SIT Manager](https://github.com/stayintarkov/SIT.Manager.avalonia)。
+- 之后，按照这里的说明操作 [`SIT Manager Method`](https://docs.stayintarkov.com/en/install.html#)。
 
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port                 | default |
+|端口 |默认 |
 |----------------------|---------|
-| Game                 | 6969    |
-| SIT Mod Websocket    | 6970    |
-| Nat Helper WebSocket | 6971    |
+|游戏 |6969 |
+|SIT Mod Websocket |6970 |
+|Nat Helper WebSocket |6971 |
 
-## Server components
+## 服务器组件
 
-Installation script based on [SIT.Docker](https://github.com/stayintarkov/SIT.Docker).
+基于 [SIT.Docker](https://github.com/stayintarkov/SIT.Docker) 的安装脚本。
 
 [SPT-AKI Server](https://dev.sp-tarkov.com/SPT-AKI/Server) 
 
-SPT is a modding framework for Escape From Tarkov. 
+SPT 是《逃离塔科夫》的一个模组框架。
 
 [SIT.Aki-Server-Mod](https://github.com/stayintarkov/SIT.Aki-Server-Mod)
 
-A SPT-Aki mod to be used with SPT-Aki Server to allow the Coop Module to communicate with the SPT-Aki Server.
+一个与 SPT-Aki 服务器配合使用、允许合作模块与 SPT-Aki 服务器通信的 SPT-Aki 模组。

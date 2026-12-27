@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-12-18T02:47:27+01:00",
-    "name": "Fortresscraft Evolved",
+    "name": "堡垒工艺：进化",
+    "name_en": "Fortresscraft Evolved",
     "author": "brainshead@gmail.com",
-    "description": "FortressCraft Evolved is a unique blend of Voxel Landscapes, Tower Defense, Crafting, Logistics, Exploration, Combat and Assembly lines. Players begin by crash-landing on a strange alien world, left with only a small handful of starting machines..",
+    "description": "《堡垒工艺：进化》是一款独特的游戏，融合了体素景观、塔防、工艺、物流、探索、战斗和装配线等元素。玩家一开始会迫降在一个陌生的外星世界，只剩下寥寥无几的初始机器……",
     "features": null,
     "docker_images": {
-        "Debian STEAMCMD": "ghcr.io\/pterodactyl\/steamcmd:debian"
+        "Debian STEAMCMD": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "rm .\/unity.log; .\/FC_Linux_Universal.x86_64 -batchmode -nographics -logFile .\/unity.log & ENS_PID=$! ; tail -c0 -F .\/unity.log --pid=$ENS_PID | grep -Ev \"Filename:|DebugBindings|buildslave|Line:\"",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n\r\n\r\n## just in case someone removed the defaults.\r\nif [ \"${STEAM_USER}\" == \"\" ]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n#Custom Commands\r\nSOURCE_DIR=\"\/mnt\/server\/Default\/Example Server Ini files\"\r\nTARGET_DIR=\"\/mnt\/server\/Default\"\r\n\r\necho \"Copying default server ini files...\"\r\n\r\nif [ -d \"${SOURCE_DIR}\" ]; then\r\n    cp -v \"${SOURCE_DIR}\/firstrun.ini\" \"${TARGET_DIR}\/\" 2>\/dev\/null || echo \"firstrun.ini not found\"\r\n    cp -v \"${SOURCE_DIR}\/serveroverrides.ini\" \"${TARGET_DIR}\/\" 2>\/dev\/null || echo \"serveroverrides.ini not found\"\r\nelse\r\n    echo \"Warning: ${SOURCE_DIR} does not exist, skipping ini copy\"\r\nfi\r\n# Remove comment lines starting with --\r\nsed -i '\/^[[:space:]]*--\/d' \/mnt\/server\/Default\/firstrun.ini\r\n\r\n# Remove inline comments after values (e.g. \"greg  --comment\")\r\nsed -i 's\/\\s*--.*$\/\/' \/mnt\/server\/Default\/firstrun.ini\r\n    echo \" Cleanup INI file layout \"\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "[STEAM] Steam User",
-            "description": "This is a required setting and cannot be set to anonymous.",
+            "name": "[蒸汽声]Steam用户",
+            "description": "这是必填设置，无法设置为匿名。",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": false,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Steam Password",
-            "description": "Steam User Password",
+            "name": "[蒸汽声]Steam 密码",
+            "description": "Steam用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Game ID",
-            "description": "The ID corresponding to the game to download and run using SRCDS",
+            "name": "[蒸汽声]游戏ID",
+            "description": "对应于游戏的ID，用于下载并通过SRCDS运行",
             "env_variable": "SRCDS_APPID",
             "default_value": "443600",
             "user_viewable": false,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Steam Auth",
-            "description": "Steam account auth code. Required if you have 2fa enabled",
+            "name": "[蒸汽声]Steam 认证",
+            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": false,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM]  Auto Update Server",
-            "description": "This is to auto-update the game server",
+            "name": "[蒸汽声] 自动更新服务器",
+            "description": "这是为了自动更新游戏服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "[STEAM] Beta Branch",
-            "description": "Installs beta branch if specified.",
+            "name": "[蒸汽声]Beta 分支",
+            "description": "如指定，安装测试版分支。",
             "env_variable": "SRCDS_BETAID",
             "default_value": "linux_server_headless",
             "user_viewable": false,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Server Name",
-            "description": "Server name",
+            "name": "[服务器]服务器名称",
+            "description": "服务器名称",
             "env_variable": "SERVER_NAME",
             "default_value": "Pterodactyl Dedicated Server World",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] RCON port",
-            "description": "RCON Port",
+            "name": "[服务器]RCON 端口",
+            "description": "RCON 端口",
             "env_variable": "RCON_PORT",
             "default_value": "27001",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] RCON Password",
-            "description": "RCON Password",
+            "name": "[服务器]RCON 密码",
+            "description": "RCON 密码",
             "env_variable": "RCON_PASSWORD",
             "default_value": "changeme",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Max Players",
-            "description": "Max Players (default is 64)",
+            "name": "[服务器]最大球员数",
+            "description": "最大玩家数（默认为64人）",
             "env_variable": "MAX_PLAYERS",
             "default_value": "64",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] World Name",
-            "description": "Specific World to load by the server at startup",
+            "name": "[服务器]世界名称",
+            "description": "服务器启动时加载的特定世界",
             "env_variable": "WORLDNAME",
             "default_value": "WorldName",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Public",
-            "description": "Should the Server list itself on the Publicserverlist? If you set this to true everybody might join. Griefers might\/will do what they want on the server, be sure to take measures.",
+            "name": "[服务器]公众",
+            "description": "服务器是否应该在 PublicServerlist 上列出自己？如果你把这个设为真，所有人都可能加入。破坏者可能会\/会在服务器上为所欲为，务必采取措施。",
             "env_variable": "PUBLIC",
             "default_value": "false",
             "user_viewable": true,
@@ -149,8 +150,8 @@
             "field_type": "text"
         },
         {
-            "name": "[SERVER] Auto Pause",
-            "description": "Should the server go to sleep when nobody is on it?",
+            "name": "[服务器]自动暂停",
+            "description": "服务器在没人时应该进入睡眠吗？",
             "env_variable": "AUTO_PAUSE",
             "default_value": "true",
             "user_viewable": true,
@@ -159,8 +160,8 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] Resources",
-            "description": "Choices are : Rapid, Plentiful, Scarce, Greg",
+            "name": "[游戏世界]资源",
+            "description": "可选选项为：快速、丰盛、稀缺、格雷格",
             "env_variable": "G_RESOURCE",
             "default_value": "scarce",
             "user_viewable": true,
@@ -169,8 +170,8 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] Conveyors",
-            "description": "Speed of conveyors : Slow, Fast",
+            "name": "[游戏世界]输送机",
+            "description": "输送机速度：慢速、快速",
             "env_variable": "G_CONVEYOR",
             "default_value": "slow",
             "user_viewable": true,
@@ -179,8 +180,8 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] Power",
-            "description": "Power Choices : Scarce, Plentiful",
+            "name": "[游戏世界]动力",
+            "description": "力量选择：稀少，丰富",
             "env_variable": "G_POWER",
             "default_value": "scarce",
             "user_viewable": true,
@@ -189,8 +190,8 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] Day",
-            "description": "Day Choices : Eternal, Normal, Night",
+            "name": "[游戏世界]白天",
+            "description": "白天选择：永恒、正常、夜晚",
             "env_variable": "G_DAY",
             "default_value": "normal",
             "user_viewable": true,
@@ -199,7 +200,7 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] CarePackage",
+            "name": "[游戏世界]CarePackage",
             "description": "",
             "env_variable": "G_CAREPACKAGE",
             "default_value": "false",
@@ -209,7 +210,7 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] Flat land",
+            "name": "[游戏世界]平坦的土地",
             "description": "",
             "env_variable": "G_FLATLAND",
             "default_value": "false",
@@ -219,7 +220,7 @@
             "field_type": "text"
         },
         {
-            "name": "[GAME WORLD] RushMode",
+            "name": "[游戏世界]RushMode",
             "description": "",
             "env_variable": "G_RushMode",
             "default_value": "false",

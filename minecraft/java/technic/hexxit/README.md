@@ -1,11 +1,11 @@
-# Minecraft: Hexxit #
+# Minecraft：Hexxit#
 
 https://www.technicpack.net/modpack/hexxit.552552
 
-## Server Ports
-The minecraft server requires a single port for access (default 25565) but plugins may require extra ports to enabled for the server.
+## 服务器端口
+Minecraft 服务器需要一个端口才能访问（默认端口 25565），但插件可能需要额外的端口才能为服务器启用。
 
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 25565   |
+|游戏 |25565 |

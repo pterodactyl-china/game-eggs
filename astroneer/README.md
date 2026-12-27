@@ -1,38 +1,38 @@
 # Astroneer
 
-Steam description :  Explore and reshape distant worlds! Astroneer is set during the gold rush of the 25th century: players must explore the farthest reaches of space, risking their lives and resources in a hostile environment for a chance to become a millionaire.
+Steam 简介：探索并重塑遥远的世界！《星际航行者》的故事背景设定在25世纪的淘金热时期：玩家必须在极其遥远的太空中冒险，冒着生命和资源的风险，在恶劣环境中争取成为百万富翁的机会。
 
-## Install notes
+## 安装说明
 
-The following variables are required to prevent the server to crash on startup :
-* Public IP : Used to register the server. Must be the IP used to join the server.
-* Server Owner Name : Steam username of the server owner. It also set the given user as owner and administrator of the server.
-* Server Owner Guid : Steam id of the server owner. It also set the given user as owner and administrator of the server. ((Steam FAQ)[https://help.steampowered.com/en/faqs/view/2816-BE67-5B69-0FEC])
+为防止服务器在启动时崩溃，需要以下变量：
+* 公共IP：用于注册服务器。必须是用于加入服务器的 IP。
+* 服务器所有者名称：服务器所有者的 Steam 用户名。它还将指定用户设置为服务器的所有者和管理员。
+* 服务器所有者指南：服务器所有者的 Steam ID。它还将指定用户设置为服务器的所有者和管理员。（（Steam 常见问题）[https://help.steampowered.com/en/faqs/view/2816-BE67-5B69-0FEC]）
 
-## Minimum RAM warning
+## 最低内存警告
 
-Astroneer required at least 700MiB to run. If more than one player will connect, 1GiB seems to be a minimum.
+《星际航行者》至少需要 700MiB 才能运行。如果有多个玩家能连接，1GiB似乎是最低要求。
 
-## Minimum Storage warning
+## 最低存储警告
 
-Astroneer required at least 3GiB. The size may increase with larger save file.
+Astroneer 至少需要 3GiB。存档大小可能会随着存档大小增加。
 
-## Server Ports
+## 服务器端口
 
-Astroneer requires a single port to run.
+Astroneer 需要一个端口才能运行。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Game        | 27000   |
+|游戏 |27000 |
 
-### Notes
+### 注释
 
-27000 is the default port, but any port can be used.
+27000 是默认端口，但可以使用任何端口。
 
 
-## Client Configuration
+## 客户端配置
 
-To be able to connect to the server you need to edit Engine.ini (located at %LocalAppData%\Astro\Saved\Config\WindowsNoEditor\Engine.ini) on every player's computer by adding the following :
+要能够连接到服务器，你需要在每个玩家的电脑上编辑Engine.ini（位于 %LocalAppData%\Astro\Saved\Config\WindowsNoEditor\Engine.ini），并添加以下内容：
 
 ```
 [SystemSettings]

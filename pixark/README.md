@@ -1,14 +1,14 @@
 # PixARK
 
-Welcome to PixARK, a vast, wild world filled with vicious dinosaurs, magical creatures and endless adventure! To survive in this mysterious land, you must tame creatures both ferocious and cuddly, craft high tech and magical tools, and build your own base out of cubes.
+欢迎来到 PixARK，一个广阔而狂野的世界，里面充满了凶猛的恐龙、魔法生物和无尽的冒险！为了在这片神秘的土地上生存，你必须驯服既凶猛又可爱的生物，制作高科技和魔法工具，并用方块建造自己的基地。
 
-## Server Ports
+## 服务器端口
 
-PixARK requires 4 ports
+PixARK 需要 4 个端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 27015   |
-| Query | 27016   |
-| RCON  | 27017   |
-| cube  | 27018   |
+|游戏 |27015 |
+|查询 |27016 |
+|RCON |27017 |
+|立方体 |27018 |

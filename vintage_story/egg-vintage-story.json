@@ -5,14 +5,15 @@
         "update_url": null
     },
     "exported_at": "2026-03-03T16:39:53+01:00",
-    "name": "Vintage Story",
+    "name": "Vintage Story 复古生存",
+    "name_en": "Vintage Story",
     "author": "mail@wuffy.eu",
-    "description": "Vintage Story is an uncompromising wilderness survival sandbox game inspired by lovecraftian horror themes. Find yourself in a ruined world reclaimed by nature and permeated by unnerving temporal disturbances. Relive the advent of human civilization, or take your own path.",
+    "description": "Vintage Story 是一款受克苏鲁恐怖启发的硬核荒野生存沙盒游戏。在被自然吞没、充斥时间异常的废墟世界中，重现人类文明或走出自己的道路。",
     "features": [],
     "docker_images": {
-        "Dotnet 8": "ghcr.io\/pterodactyl\/yolks:dotnet_8",
-        "Dotnet 9": "ghcr.io\/pterodactyl\/yolks:dotnet_9",
-        "Dotnet 10": "ghcr.io\/pterodactyl\/yolks:dotnet_10"
+        "Dotnet 8": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_8",
+        "Dotnet 9": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_9",
+        "Dotnet 10": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_10"
     },
     "file_denylist": [],
     "startup": ".\/VintagestoryServer --dataPath .\/data --port={{SERVER_PORT}} --maxclients={{MAX_CLIENTS}} {{OPTIONS}}",
@@ -25,13 +26,13 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n# Vintage Story Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\napt update\r\napt -y install curl jq\r\n\r\ndeclare -A API_URLS=(\r\n  [\"stable\"]=\"http:\/\/api.vintagestory.at\/stable.json\"\r\n  [\"unstable\"]=\"http:\/\/api.vintagestory.at\/unstable.json\"\r\n)\r\n\r\ndeclare -A DOWNLOAD_URLS=(\r\n  [\"stable\"]=\"https:\/\/cdn.vintagestory.at\/gamefiles\/stable\/vs_server_linux-x64_${RELEASE_VERSION}.tar.gz\"\r\n  [\"unstable\"]=\"https:\/\/cdn.vintagestory.at\/gamefiles\/unstable\/vs_server_linux-x64_${RELEASE_VERSION}.tar.gz\"\r\n  [\"pre\"]=\"https:\/\/cdn.vintagestory.at\/gamefiles\/pre\/vs_server_linux-x64_${RELEASE_VERSION}.tar.gz\"\r\n)\r\n\r\nBRANCH=\"${FILES_BRANCH}\"\r\n\r\nif [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"latest\" ] && [ \"${BRANCH}\" == \"pre\" ]; then\r\n  echo \"-----------------------------------------\"\r\n  echo \"Installation failed...\"\r\n  echo \"Please specify the version when using RELEASE BRANCH: pre\"\r\n  echo \"-----------------------------------------\"  \r\n  exit\r\nfi\r\n\r\nif [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"latest\" ]; then\r\n  API_URL=\"${API_URLS[$BRANCH]}\"\r\n  echo \"API URL: $API_URL\"\r\n  DOWNLOAD_URL=$(curl -SsL \"$API_URL\" | jq -r 'if ([.[]] | .[0].linuxserver.urls.cdn) != null then [.[]] | .[0].linuxserver.urls.cdn else [.[]] | .[0].linuxserver.urls.local end')\r\nelse\r\n  DOWNLOAD_URL=\"${DOWNLOAD_URLS[$BRANCH]}\"\r\nfi\r\n\r\necho \"Download URL: $DOWNLOAD_URL\"\r\n\r\ncd \/mnt\/server\/ || exit\r\n\r\n# make sure to cleanup the prior installation else this might cause issue with old asset files that do not exist in the new version\r\nif [ -d \"assets\" ]; then\r\n  echo \"Removing old installation files\"\r\n  rm -rf assets\/\r\n  rm -rf Lib\/\r\nfi\r\ncurl -o vs_server.tar.gz \"${DOWNLOAD_URL}\"\r\ntar -xzf vs_server.tar.gz\r\n\r\nif [ $? -ne 0 ]; then\r\n  echo \"-----------------------------------------\"\r\n  echo \"Installation failed...\"\r\n  echo \"Please make sure the specified version exists: $RELEASE_VERSION\"\r\n  echo \"-----------------------------------------\"\r\n  rm vs_server.tar.gz\r\n  exit\r\nfi\r\n\r\nrm vs_server.tar.gz\r\nrm server.sh\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Start options",
+            "name": "开始选项",
             "description": "",
             "env_variable": "OPTIONS",
             "default_value": "",
@@ -41,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "Release branch",
+            "name": "释放分支",
             "description": "",
             "env_variable": "FILES_BRANCH",
             "default_value": "stable",
@@ -51,7 +52,7 @@
             "field_type": "text"
         },
         {
-            "name": "Release version",
+            "name": "发行版本",
             "description": "",
             "env_variable": "RELEASE_VERSION",
             "default_value": "latest",
@@ -61,7 +62,7 @@
             "field_type": "text"
         },
         {
-            "name": "Max Clients",
+            "name": "Max 客户",
             "description": "",
             "env_variable": "MAX_CLIENTS",
             "default_value": "16",
@@ -71,8 +72,8 @@
             "field_type": "text"
         },
         {
-            "name": "Sqlite temporary files directory",
-            "description": "Defines the location for the temporary files in sqlite. This is needed for the \"\/db vacuum\" command (added in 1.19) since else it will use the \/tmp folder which by default only has 100MB and is in memory.",
+            "name": "Sqlite 临时文件目录",
+            "description": "定义 sqlite 中临时文件的位置。这是在 1.19 中新增的“\/db vacuum”命令所必需的，否则它会使用 \/tmp 文件夹，而该文件夹默认只有 100MB 且位于内存中。",
             "env_variable": "SQLITE_TMPDIR",
             "default_value": "\/home\/container\/data\/Backups",
             "user_viewable": true,

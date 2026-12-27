@@ -1,9 +1,9 @@
 # Waterdog PE
 
-Brand new proxy server for Minecraft: Bedrock Edition
+全新 Minecraft 代理服务器：Bedrock 版
 
-## Server Ports
+## 服务器端口
 
-| Port     | default |
+|端口 |默认 |
 |----------|---------|
-| server   | 19132   |
+|服务器 |19132 |

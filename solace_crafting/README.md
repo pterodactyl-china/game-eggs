@@ -1,10 +1,10 @@
-### Solace Crafting
+### 安慰工艺
 
-Open-world fantasy survival role-playing game. Limitless distance-based difficulty with player-created fast travel, modular building and city management.
+开放世界奇幻生存角色扮演游戏。无限的基于距离的难度，玩家自定义快速旅行、模块化建筑和城市管理。
 
-### Server Ports
+### 服务器端口
 
-| Port  | default |
+|端口 |默认 |
 |-------|---------|
-| Game  | 27015   |
-| Query | 27016   |
+|游戏 |27015 |
+|查询 |27016 |

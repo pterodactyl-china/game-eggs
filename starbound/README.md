@@ -1,12 +1,12 @@
-# Starbound
+# 星际迷航
 
-Their desctiption:
-In Starbound, you create your own story - there’s no wrong way to play! You may choose to save the universe from the forces that destroyed your home, uncovering greater galactic mysteries in the process, or you may wish to forego a heroic journey entirely in favor of colonizing uncharted planets.
+他们的描述：
+在《星际边缘》中，你创造属于自己的故事——没有玩法是错的！你可以选择拯救宇宙，从摧毁你家园的力量手中拯救，在这个过程中揭开更大的银河谜团;或者你也可能选择放弃英雄之旅，转而殖民未知星球。
 
-## Server Ports
+## 服务器端口
 
-Starbound requires a single port to be oepened
+《Starbound》需要一个端口进行操作
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    |  21025  |
+|游戏 | 21025 |

@@ -1,55 +1,55 @@
-# Subnautica: Nitrox Mod
+# Subnautica：氮氧改装
 
-Subnautica is an open world survival action-adventure video game developed and published by Unknown Worlds Entertainment.
-In it, players are free to explore the ocean on an alien planet, known as planet 4546B, after their spaceship, the Aurora, crashes on the planet's surface.
-The multiplayer function is provided by the mod "Nitrox". This mod is still in alpha version and therefore not yet fully stable.
+《深海迷航》是一款由Unknown Worlds Entertainment开发并发行的开放世界生存动作冒险电子游戏。
+在游戏中，玩家可以在他们的飞船“极光号”坠毁在星球表面后，自由探索名为4546B星球的海洋。
+多人游戏功能由模组“Nitrox”提供。这个模组目前还处于 alpha 版本，因此还没有完全稳定。
 
-## Requirements
+## 要求
 
-- **Nitrox 1.8+** — older versions are not supported by this egg.
-- A Steam account that owns Subnautica. The account must use **email-based** Steam Guard; the authenticator app is not supported by SteamCMD's `+set_steam_guard_code` flow.
+- **Nitrox 1.8+** — 本预设不支持旧版本。
+- 一个拥有Subnautica的Steam账号。账户必须使用**基于电子邮件的**Steam Guard;SteamCMD 的 `+set_steam_guard_code` 流程不支持 Authenticator 应用。
 
-## Steam Guard install flow
+## Steam Guard 安装流程
 
-Steam Guard codes are single-use and expire quickly.
+Steam Guard 代码为一次性使用且过期迅速。
 
-1. Trigger the first install with `STEAM_GUARDCODE` blank. SteamCMD's login will fail and Steam will email a fresh code to the account owner.
-2. Paste that code into the `Steam Guard Code` variable on the server's Startup page.
-3. **Reinstall** the server — the install script consumes the code and downloads Subnautica.
-4. Clear the `Steam Guard Code` field after the install succeeds; it's not needed on subsequent boots.
+1. 用 `STEAM_GUARDCODE` 空白触发第一次安装。SteamCMD 的登录失败，Steam 会把一个新的验证码发给账户持有人。
+2. 将该代码粘贴到服务器启动页面上的 `Steam Guard Code` 变量中。
+3. **重新安装**服务器** ——安装脚本会消耗代码并下载Subnautica。
+4. 安装成功后清除 `Steam Guard Code` 字段;后续靴子就不需要了。
 
-## Server Ports
+## 服务器端口
 
-Nitrox uses a single UDP port. Pterodactyl's default allocation is assigned automatically.
+Nitrox 使用单一 UDP 端口。Pterodactyl 的默认分配会自动分配。
 
-| Port   | Default | Protocol |
+|端口 |默认 |协议 |
 |--------|---------|----------|
-| Server | any     | UDP      |
+|服务器 |任何 |UDP |
 
-Make sure the allocation includes UDP. Nitrox 1.8 removed the old "must be ≥1024" port restriction, so any free port the node allows is fine.
+确保分配中包含 UDP。Nitrox 1.8 取消了以前必须是 ≥1024 端口的限制，所以节点允许的任何空闲端口都可以。
 
-## Save folder
+## 保存文件夹
 
-The save folder is hardcoded to `nitrox_world` (visible in the `Save Name` variable as read-only). Files live under `NitroxData/saves/nitrox_world/`. The `Save Name` variable is locked because Pterodactyl's config-file parser does not template variables inside file paths — changing it would break the panel's ability to manage `server.cfg`.
+存档文件夹被硬编码为 `nitrox_world`（在 `Save Name` 变量中只读显示）。文件托管在 `NitroxData/saves/nitrox_world/` 下。`Save Name` 变量被锁定是因为 Pterodactyl 的配置文件解析器不会在文件路径中模板化变量——更改它会破坏面板管理 `server.cfg` 的能力。
 
-## Configuration
+## 配置
 
-The egg manages these `server.cfg` keys from variables (no need to hand-edit unless you want options the egg doesn't expose):
+预设通过变量管理这些 `server.cfg` 密钥（除非你想要预设不显示的选项，否则无需手动编辑）：
 
-- `ServerPort` (from the panel's allocation)
-- `SaveInterval`, `DisableAutoSave`
-- `ServerPassword`, `AdminPassword`
-- `GameMode`, `SerializerMode`
-- `MaxConnections`, `DefaultPlayerPerm`, `DisableConsole`
+- `ServerPort`（来自面板分配）
+- `SaveInterval`， `DisableAutoSave`
+- `ServerPassword`， `AdminPassword`
+- `GameMode`， `SerializerMode`
+- `MaxConnections`、`DefaultPlayerPerm`、`DisableConsole`
 - `AutoPortForward`
 
-The full `server.cfg` lives at `NitroxData/saves/nitrox_world/server.cfg`. Editable through the panel file manager when the server is stopped. Other Nitrox config keys not exposed as variables can be edited directly there.
+完整的 `server.cfg` 位于 `NitroxData/saves/nitrox_world/server.cfg`。服务器停止时可通过面板文件管理器编辑。其他未作为变量公开的 Nitrox 配置键可以直接在那里编辑。
 
-## Known limitations
+## 已知局限
 
-- **In-game console is not interactive from the panel console.** Typing `/op`, `/kick`, etc. into Pterodactyl's web console will not reach Nitrox. This is upstream — Nitrox's `ConsoleInputService` requires raw-mode terminal behaviour that Pterodactyl Wings' TTY doesn't currently provide. A yolks-level wrapper is being tracked in the Pterodactyl community. The server itself works fine; admin commands must currently be issued in-game by a player with admin permissions.
-- **Graceful stop uses SIGINT, not the `stop` console command.** Consequence of the above. Pterodactyl's Stop button still works — the egg's stop configuration is set to `^C`, which .NET Generic Host catches and converts into a clean save + shutdown.
+- **游戏内控制台无法通过面板控制台进行交互操作。** 在 Pterodactyl 的网页控制台中输入 `/op`、`/kick` 等信息将无法达到 Nitrox。这是上游——Nitrox的`ConsoleInputService`要求原始模式终端行为，而Pterodactyl Wings' TTY目前还不具备。在Pterodactyl社区中，一种蛋黄级别的包装正在被追踪。服务器本身运行良好;管理员命令目前必须由拥有管理员权限的玩家在游戏内下达。
+- **优雅停止使用的是 SIGINT，而不是 `stop` 控制台命令。** 上述结果的后果。Pterodactyl 的“停止”按钮仍然有效——预设的停止配置设置为 `^C`，.NET Generic Host 会捕捉并转换成干净的保存+关机。
 
-## Updating Nitrox
+## 更新氮氧
 
-Set the `Nitrox Version` variable to `latest` (default) and reinstall to pull the newest release. Pin to a specific tag (e.g. `1.8.1.0`) if you need to lock the version — see [Nitrox releases](https://github.com/SubnauticaNitrox/Nitrox/releases) for tags.
+将 `Nitrox Version` 变量设置为 `latest`（默认），然后重新安装以获取最新版本。如果需要锁定版本，请钉在特定标签上（例如 `1.8.1.0`）——有关标签的相关内容请参见 [Nitrox releases](https://github.com/SubnauticaNitrox/Nitrox/releases)。

@@ -5,21 +5,22 @@
         "update_url": null
     },
     "exported_at": "2024-12-24T14:07:29+00:00",
-    "name": "VIAaaS",
+    "name": "VIAaaS（我的世界跨版本代理）",
+    "name_en": "VIAaaS",
     "author": "regulad@outlook.com",
-    "description": "VIAaaS - ViaVersion as a Service - Standalone ViaVersion proxy",
+    "description": "VIAaaS - ViaVersion即服务 - 独立ViaVersion代理",
     "features": [
         "eula",
         "java_version",
         "pid_limit"
     ],
     "docker_images": {
-        "Java 22": "ghcr.io\/pterodactyl\/yolks:java_22",
-        "Java 21": "ghcr.io\/pterodactyl\/yolks:java_21",
-        "Java 17": "ghcr.io\/pterodactyl\/yolks:java_17",
-        "Java 16": "ghcr.io\/pterodactyl\/yolks:java_16",
-        "Java 11": "ghcr.io\/pterodactyl\/yolks:java_11",
-        "Java 8": "ghcr.io\/pterodactyl\/yolks:java_8"
+        "Java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17",
+        "Java 16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16",
+        "Java 11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11",
+        "Java 8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}} -sslPort={{WEBSERVER_PORT}}",
@@ -32,14 +33,14 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/ash\r\n# VIAaaS Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\ncd \/mnt\/server\r\nwget -O ${SERVER_JARFILE} \"https:\/\/jitpack.io\/com\/github\/ViaVersion\/VIAaaS\/master-SNAPSHOT\/VIAaaS-master-SNAPSHOT-all.jar\"\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/pterodactyl\/installers:alpine",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:alpine",
             "entrypoint": "ash"
         }
     },
     "variables": [
         {
-            "name": "VIAaaS JAR File",
-            "description": "The name of the JAR file to be used when downloading & running VIAaaS.",
+            "name": "VIAaaS JAR 文件",
+            "description": "下载和运行 VIAaaS 时要使用的 JAR 文件名称。",
             "env_variable": "SERVER_JARFILE",
             "default_value": "VIAaaS-all.jar",
             "user_viewable": true,
@@ -48,8 +49,8 @@
             "field_type": "text"
         },
         {
-            "name": "Web Server Port",
-            "description": "The port to listen to web server connections on.",
+            "name": "Web 服务器端口",
+            "description": "用于监听 Web 服务器连接的端口。",
             "env_variable": "WEBSERVER_PORT",
             "default_value": "25543",
             "user_viewable": true,

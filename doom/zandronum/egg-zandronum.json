@@ -6,11 +6,12 @@
     },
     "exported_at": "2025-07-19T22:21:54+02:00",
     "name": "Zandronum",
+    "name_en": "Zandronum",
     "author": "sup@libtar.de",
-    "description": "Zandronum is a multiplayer oriented port, based off Skulltag, for Doom and Doom II by id Software.\r\n\r\nThis egg uses the Freedoom WAD by default.",
+    "description": "Zandronum是一款以多人游戏为导向的移植版，基于Skulltag，适用于id Software的《毁灭战士》和《毁灭战士II》。\r\n\r\n此镜像默认使用Freedoom WAD。",
     "features": null,
     "docker_images": {
-        "Ubuntu": "ghcr.io\/pterodactyl\/yolks:ubuntu"
+        "Ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu"
     },
     "file_denylist": [],
     "startup": ".\/zandronum-server -port {{SERVER_PORT}} -config \/home\/container\/zandronum.ini +set dmflags {{DMFLAGS}} +set dmflags2 {{DMFLAGS2}} +set zadmflags {{ZADMFLAGS}} +set compatflags {{COMPATFLAGS}} +set compatflags2 {{COMPATFLAGS2}} +set zacompatflags {{ZACOMPATFLAGS}} -iwad IWAD\/{{IWAD}} -file PWAD\/{{PWADS}} -host {{MAX_PLAYERS}} +map {{MAP}} -skill {{SKILL}}  -netmode 1",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/sh\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nARCH=\"linuxserver-armv8\"\r\nif [ \"$(uname -m)\" = \"x86_64\" ]; then\r\n  ARCH=\"linux-x86_64\"\r\nfi\r\n\r\necho \"Fetching available Zandronum versions for architecture $ARCH...\"\r\nhtml=$(curl -s https:\/\/zandronum.com\/downloads\/)\r\n\r\necho \"Matched files:\"\r\nmatched=$(echo \"$html\" | grep -oE \"zandronum[0-9.]+-${ARCH}\\.tar\\.bz2\" | sort -u)\r\necho \"$matched\"\r\n\r\n# Extract version numbers (including 3.2 now)\r\nversions=$(echo \"$matched\" | sed -E \"s\/zandronum([0-9.]+)-.*\/\\1\/\")\r\nlatest_version=$(echo \"$versions\" | sort -V | tail -n1)\r\n\r\ndownload_success=0\r\n\r\nuser_agent=\"Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/115.0 Safari\/537.36\"\r\n\r\ndownload_with_retries() {\r\n  local url=\"$1\"\r\n  local tries=3\r\n  local wait=5\r\n  local count=1\r\n  local filename\r\n  filename=$(basename \"$url\")\r\n\r\n  while [ $count -le $tries ]; do\r\n    echo \"Download attempt $count of $tries...\"\r\n    if curl -L --fail --retry 2 --retry-delay 5 -A \"$user_agent\" -o \"$filename\" \"$url\"; then\r\n      return 0\r\n    else\r\n      echo \"Download attempt $count failed, retrying in $wait seconds...\"\r\n      sleep $wait\r\n    fi\r\n    count=$((count + 1))\r\n  done\r\n\r\n  return 1\r\n}\r\n\r\nfilename=\"zandronum${latest_version}-${ARCH}.tar.bz2\"\r\nurl=\"https:\/\/zandronum.com\/downloads\/${filename}\"\r\n\r\necho \"Checking if file exists at $url...\"\r\nif curl -A \"$user_agent\" --silent --fail --output \/dev\/null \"$url\"; then\r\n  echo \"Attempting to download $filename...\"\r\n  if download_with_retries \"$url\"; then\r\n    echo \"Successfully downloaded $filename.\"\r\n    download_success=1\r\n  else\r\n    echo \"Download failed for $filename after retries.\"\r\n  fi\r\nelse\r\n  echo \"File not found: $filename\"\r\nfi\r\n\r\nif [ \"$download_success\" -ne 1 ]; then\r\n  echo \"ERROR: Could not download the latest Zandronum version. Exiting.\"\r\n  exit 1\r\nfi\r\n\r\necho \"Extracting $filename...\"\r\ntar -xjf \"$filename\"\r\nrm -f \"$filename\"\r\nrm -f zandronum  # Remove the client binary\r\n\r\nchmod +x zandronum-server\r\n\r\nmkdir -p IWAD PWAD\r\n\r\necho \"Fetching latest Freedoom release...\"\r\nfreedoom_url=$(curl -s https:\/\/api.github.com\/repos\/freedoom\/freedoom\/releases\/latest | jq -r '.assets[].browser_download_url' | grep -m1 -i 'freedoom-.*\\.zip')\r\n\r\nif [ -z \"$freedoom_url\" ]; then\r\n  echo \"Failed to fetch Freedoom release. Exiting.\"\r\n  exit 1\r\nfi\r\n\r\necho \"Downloading Freedoom from $freedoom_url...\"\r\ncurl -L -o freedoom.zip \"$freedoom_url\"\r\nunzip -j -o freedoom.zip '*\/*' -d IWAD\/\r\nrm freedoom.zip\r\nrm -f IWAD\/*.html IWAD\/*.pdf\r\n\r\necho \"Downloading default config...\"\r\nwget -q -O zandronum.ini https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/doom\/zandronum\/zandronum.ini\r\n\r\ntouch adminlist.txt whitelist.txt banlist.txt\r\n\r\nif [ \"$GEOIP\" = \"1\" ]; then\r\n  echo \"Downloading GeoIP data...\"\r\n  wget -q -O GeoIP.dat https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/doom\/zandronum\/GeoIP.dat\r\nfi\r\n\r\necho \"Install complete. Zandronum version ${latest_version} is ready.\"",
-            "container": "ghcr.io\/pterodactyl\/installers:alpine",
+            "script": "#!\/bin\/sh\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\nARCH=\"linuxserver-armv8\"\r\nif [ \"$(uname -m)\" = \"x86_64\" ]; then\r\n  ARCH=\"linux-x86_64\"\r\nfi\r\n\r\necho \"Fetching available Zandronum versions for architecture $ARCH...\"\r\nhtml=$(curl -s https:\/\/zandronum.com\/downloads\/)\r\n\r\necho \"Matched files:\"\r\nmatched=$(echo \"$html\" | grep -oE \"zandronum[0-9.]+-${ARCH}\\.tar\\.bz2\" | sort -u)\r\necho \"$matched\"\r\n\r\n# Extract version numbers (including 3.2 now)\r\nversions=$(echo \"$matched\" | sed -E \"s\/zandronum([0-9.]+)-.*\/\\1\/\")\r\nlatest_version=$(echo \"$versions\" | sort -V | tail -n1)\r\n\r\ndownload_success=0\r\n\r\nuser_agent=\"Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/115.0 Safari\/537.36\"\r\n\r\ndownload_with_retries() {\r\n  local url=\"$1\"\r\n  local tries=3\r\n  local wait=5\r\n  local count=1\r\n  local filename\r\n  filename=$(basename \"$url\")\r\n\r\n  while [ $count -le $tries ]; do\r\n    echo \"Download attempt $count of $tries...\"\r\n    if curl -L --fail --retry 2 --retry-delay 5 -A \"$user_agent\" -o \"$filename\" \"$url\"; then\r\n      return 0\r\n    else\r\n      echo \"Download attempt $count failed, retrying in $wait seconds...\"\r\n      sleep $wait\r\n    fi\r\n    count=$((count + 1))\r\n  done\r\n\r\n  return 1\r\n}\r\n\r\nfilename=\"zandronum${latest_version}-${ARCH}.tar.bz2\"\r\nurl=\"https:\/\/zandronum.com\/downloads\/${filename}\"\r\n\r\necho \"Checking if file exists at $url...\"\r\nif curl -A \"$user_agent\" --silent --fail --output \/dev\/null \"$url\"; then\r\n  echo \"Attempting to download $filename...\"\r\n  if download_with_retries \"$url\"; then\r\n    echo \"Successfully downloaded $filename.\"\r\n    download_success=1\r\n  else\r\n    echo \"Download failed for $filename after retries.\"\r\n  fi\r\nelse\r\n  echo \"File not found: $filename\"\r\nfi\r\n\r\nif [ \"$download_success\" -ne 1 ]; then\r\n  echo \"ERROR: Could not download the latest Zandronum version. Exiting.\"\r\n  exit 1\r\nfi\r\n\r\necho \"Extracting $filename...\"\r\ntar -xjf \"$filename\"\r\nrm -f \"$filename\"\r\nrm -f zandronum  # Remove the client binary\r\n\r\nchmod +x zandronum-server\r\n\r\nmkdir -p IWAD PWAD\r\n\r\necho \"Fetching latest Freedoom release...\"\r\nfreedoom_url=$(curl -s https:\/\/api.github.com\/repos\/freedoom\/freedoom\/releases\/latest | jq -r '.assets[].browser_download_url' | grep -m1 -i 'freedoom-.*\\.zip')\r\n\r\nif [ -z \"$freedoom_url\" ]; then\r\n  echo \"Failed to fetch Freedoom release. Exiting.\"\r\n  exit 1\r\nfi\r\n\r\necho \"Downloading Freedoom from $freedoom_url...\"\r\ncurl -L -o freedoom.zip \"$freedoom_url\"\r\nunzip -j -o freedoom.zip '*\/*' -d IWAD\/\r\nrm freedoom.zip\r\nrm -f IWAD\/*.html IWAD\/*.pdf\r\n\r\necho \"Downloading default config...\"\r\nwget -q -O zandronum.ini https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/doom\/zandronum\/zandronum.ini\r\n\r\ntouch adminlist.txt whitelist.txt banlist.txt\r\n\r\nif [ \"$GEOIP\" = \"1\" ]; then\r\n  echo \"Downloading GeoIP data...\"\r\n  wget -q -O GeoIP.dat https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/doom\/zandronum\/GeoIP.dat\r\nfi\r\n\r\necho \"Install complete. Zandronum version ${latest_version} is ready.\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:alpine",
             "entrypoint": "ash"
         }
     },
     "variables": [
         {
-            "name": "Max Players",
-            "description": "The maximum amount of players allowed on your game server.",
+            "name": "最大玩家数",
+            "description": "你的游戏服务器允许的最大玩家数量。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "16",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "IWAD",
-            "description": "An IWAD is the main resource file for a Doom-engine game, containing all the game's original sounds, levels, and graphics.",
+            "name": "IWAD 主游戏文件",
+            "description": "IWAD 是基于《毁灭战士》引擎游戏的主要资源文件，包含游戏所有原始音效、关卡和画面。",
             "env_variable": "IWAD",
             "default_value": "freedoom1.wad",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "PWADS",
-            "description": "If you wish to use multiple PWAD you can do so by separating them with spaces.\r\n\r\nA PWAD is a WAD containing lumps of data, often used as addons. They replace in-game assets.",
+            "name": "PWAD 附加模组文件",
+            "description": "如果你想使用多个PWAD，可以通过用空格分隔它们来实现。\r\n\r\nPWAD 是一种包含数据块的 WAD，常作为插件使用。它们取代了游戏内的素材。",
             "env_variable": "PWADS",
             "default_value": "",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Skill",
-            "description": "Set the difficulty of the game.",
+            "name": "技能",
+            "description": "设定游戏难度。",
             "env_variable": "SKILL",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "map",
-            "description": "The map the server should start with.",
+            "name": "地图",
+            "description": "服务器应从地图开始。",
             "env_variable": "MAP",
             "default_value": "e1m1",
             "user_viewable": true,
@@ -80,7 +81,7 @@
         },
         {
             "name": "dmflags",
-            "description": "Gameplay flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "游戏标记。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "DMFLAGS",
             "default_value": "",
             "user_viewable": true,
@@ -90,7 +91,7 @@
         },
         {
             "name": "dmflags2",
-            "description": "Gameplay flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "游戏标记。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "DMFLAGS2",
             "default_value": "",
             "user_viewable": true,
@@ -100,7 +101,7 @@
         },
         {
             "name": "zadmflags",
-            "description": "Zandronum specific gameplay flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "Zandronum 专属的游戏标志。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "ZADMFLAGS",
             "default_value": "",
             "user_viewable": true,
@@ -110,7 +111,7 @@
         },
         {
             "name": "compatflags",
-            "description": "Compatibility flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "兼容性标记。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "COMPATFLAGS",
             "default_value": "",
             "user_viewable": true,
@@ -120,7 +121,7 @@
         },
         {
             "name": "compatflags2",
-            "description": "Compatibility flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "兼容性标记。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "COMPATFLAGS2",
             "default_value": "",
             "user_viewable": true,
@@ -130,7 +131,7 @@
         },
         {
             "name": "zacompatflags",
-            "description": "Zandronum specific compatibility flags. https:\/\/wiki.zandronum.com\/DMFlags",
+            "description": "Zandronum 专属兼容性标志。https:\/\/wiki.zandronum.com\/DMFlags",
             "env_variable": "ZACOMPATFLAGS",
             "default_value": "",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enable GeoIP",
-            "description": "GeoIP is used to identify the country of the client's ip address",
+            "name": "启用 GeoIP",
+            "description": "GeoIP 用于识别客户端 IP 地址所在的国家",
             "env_variable": "GEOIP",
             "default_value": "1",
             "user_viewable": true,

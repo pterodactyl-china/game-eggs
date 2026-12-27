@@ -30,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "Winetricks",
+            "name": "Winetricks 组件",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "dotnet7",

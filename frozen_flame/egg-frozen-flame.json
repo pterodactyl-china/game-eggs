@@ -5,10 +5,10 @@
         "update_url": null
     },
     "exported_at": "2023-05-07T19:05:11+02:00",
-    "name": "Frozen Flame",
+    "name": "冰封之焰（Frozen Flame）",
     "name_en": "Frozen Flame",
     "author": "theblitzbat@gmail.com",
-    "description": "《冰封烈焰》专用服务器",
+    "description": "《冰封之焰》专用服务器",
     "features": null,
     "docker_images": {
         "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"

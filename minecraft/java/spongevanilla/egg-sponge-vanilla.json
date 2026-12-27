@@ -40,7 +40,7 @@
     },
     "variables": [
         {
-            "name": "SpongeVanilla",
+            "name": "SpongeVanilla（我的世界原版模组服务端）",
             "description": "示例 1.12.2-7.1.6\r\n\r\n如果版本失败，则默认为推荐",
             "env_variable": "SV_VERSION",
             "default_value": "recommended",

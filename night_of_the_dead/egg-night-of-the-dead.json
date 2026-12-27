@@ -142,7 +142,7 @@
             "field_type": "text"
         },
         {
-            "name": "Winetricks Run（葡萄酒小技巧跑）",
+            "name": "Winetricks 运行",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "vcrun2022 corefonts",

@@ -51,7 +51,7 @@
         },
         {
             "name": "Minecraft 版本",
-            "description": "你想安装的 Minecraft 版本。\r\n\r\n离开最新版本将安装最新推荐版本。",
+            "description": "你想安装的 Minecraft 版本。\r\n\r\n保持 latest 将安装最新推荐版本。",
             "env_variable": "MC_VERSION",
             "default_value": "latest",
             "user_viewable": true,

@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[主持人]Steam 查询端口",
+            "name": "[主机]Steam 查询端口",
             "description": "Steam服务器列表的UDP端口功能。帮助服务器在客户端服务器浏览器中显示。",
             "env_variable": "QUERY_PORT",
             "default_value": "27016",
@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]Steam用户名",
+            "name": "[主机]Steam 用户名",
             "description": "用于安装和更新。账号不需要拥有 DayZ，但必须是一个有效的 Steam 账号（不能使用匿名登录）。出于安全考虑，建议你专门为专用服务器创建一个新的 Steam 账号。*此信息对服务器所有者不可见。*",
             "env_variable": "STEAM_USER",
             "default_value": "",
@@ -52,7 +52,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]Steam 密码",
+            "name": "[主机]Steam 密码",
             "description": "用于安装和更新。Steam Guard必须完全关闭，服务器和模组才能高效下载。*这些信息对服务器所有者不可见，但以纯文本形式存储。不建议使用个人账户;最好使用虚拟账号。*",
             "env_variable": "STEAM_PASS",
             "default_value": "",
@@ -62,7 +62,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]禁用模组下载\/更新",
+            "name": "[主机]禁用模组下载\/更新",
             "description": "如果 Steam 账号不拥有基础版 DayZ 游戏，Steam 创意工坊的模组下载\/更新将无法使用。如果是这样，此设置允许禁用此功能以避免错误。（1 开 |0 关）",
             "env_variable": "DISABLE_MOD_UPDATES",
             "default_value": "0",
@@ -72,7 +72,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]SteamCMD 重试次数",
+            "name": "[主机]SteamCMD 重试次数",
             "description": "在出现可恢复错误后，SteamCMD 应该重试下载服务器或模组多少次？（即：特别大的模组下载会超时）",
             "env_variable": "STEAMCMD_ATTEMPTS",
             "default_value": "3",
@@ -82,7 +82,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]跳过游戏服务器安装",
+            "name": "[主机]跳过游戏服务器安装",
             "description": "在安装脚本过程中跳过通过 SteamCMD 安装游戏服务器文件的过程。只有在你尝试用已启用 Steam Guard 的 Steam 账号安装服务器时才应该启用（不推荐）。",
             "env_variable": "SKIP_INSTALL",
             "default_value": "0",

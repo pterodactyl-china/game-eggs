@@ -30,8 +30,8 @@
     },
     "variables": [
         {
-            "name": "Steam账号用户",
-            "description": "你Steam账号的用户名。",
+            "name": "Steam 账号用户",
+            "description": "你Steam 账号的用户名。",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": false,
@@ -40,7 +40,7 @@
             "field_type": "text"
         },
         {
-            "name": "Steam账号密码",
+            "name": "Steam 账号密码",
             "description": "你的 Steam 账户密码。",
             "env_variable": "STEAM_PASS",
             "default_value": "",
@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "Steam账号令牌\/代码",
+            "name": "Steam 账号令牌\/代码",
             "description": "Steam Guard 代码或登录令牌通过邮件发送给你。",
             "env_variable": "STEAM_AUTH",
             "default_value": "",

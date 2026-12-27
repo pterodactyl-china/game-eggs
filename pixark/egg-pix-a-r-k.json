@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-02-01T03:48:16+00:00",
-    "name": "方舟生存进化：像素世界",
+    "name": "方块方舟（PixARK）",
     "name_en": "PixARK",
     "author": "hello@venatus.digital",
     "description": "一个带有 Wine 的简单 Docker 容器，用于通过 Pterodactyl 面板运行 PixARK",
@@ -83,7 +83,7 @@
         },
         {
             "name": "立方体端口",
-            "description": "用于地形的港口",
+            "description": "用于地形的端口",
             "env_variable": "CUBEPORT",
             "default_value": "",
             "user_viewable": true,

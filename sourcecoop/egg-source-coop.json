@@ -132,7 +132,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]Metamod：源代码构建",
+            "name": "[高级]Metamod: Source 构建",
             "description": "安装\/重装时应该下载哪个 Metamod：Source 1.11 版本号？如果 SourceCoop 更新，可能需要更改，但通常很少需要更改。请参阅以下链接获取最新推荐版本：https:\/\/github.com\/ampreeT\/SourceCoop?tab=readme-ov-file#installation-guide",
             "env_variable": "MMS_BUILD",
             "default_value": "1148",

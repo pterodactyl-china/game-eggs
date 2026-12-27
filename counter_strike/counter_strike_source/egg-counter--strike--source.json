@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "蒸汽护卫代码",
+            "name": "Steam Guard 代码",
             "description": "你手机上的 Steam 2FA。（现在已经不太需要了，因为现在会收到审批请求）",
             "env_variable": "STEAM_AUTH",
             "default_value": "",

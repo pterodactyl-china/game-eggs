@@ -8,7 +8,7 @@
     "name": "Modrinth 模组包通用服务端",
     "name_en": "Modrinth Generic",
     "author": "contact@chromozone.dev",
-    "description": "一个用于Modrinth模组包的通用蛋。",
+    "description": "一个用于Modrinth模组包的通用预设。",
     "features": [
         "eula",
         "java_version",

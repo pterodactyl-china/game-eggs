@@ -7,7 +7,7 @@
 ## 要求
 
 - **Nitrox 1.8+** — 本预设不支持旧版本。
-- 一个拥有Subnautica的Steam账号。账户必须使用**基于电子邮件的**Steam Guard;SteamCMD 的 `+set_steam_guard_code` 流程不支持 Authenticator 应用。
+- 一个拥有Subnautica的Steam 账号。账户必须使用**基于电子邮件的**Steam Guard;SteamCMD 的 `+set_steam_guard_code` 流程不支持 Authenticator 应用。
 
 ## Steam Guard 安装流程
 
@@ -47,7 +47,7 @@ Nitrox 使用单一 UDP 端口。Pterodactyl 的默认分配会自动分配。
 
 ## 已知局限
 
-- **游戏内控制台无法通过面板控制台进行交互操作。** 在 Pterodactyl 的网页控制台中输入 `/op`、`/kick` 等信息将无法达到 Nitrox。这是上游——Nitrox的`ConsoleInputService`要求原始模式终端行为，而Pterodactyl Wings' TTY目前还不具备。在Pterodactyl社区中，一种蛋黄级别的包装正在被追踪。服务器本身运行良好;管理员命令目前必须由拥有管理员权限的玩家在游戏内下达。
+- **游戏内控制台无法通过面板控制台进行交互操作。** 在 Pterodactyl 的网页控制台中输入 `/op`、`/kick` 等信息将无法达到 Nitrox。这是上游——Nitrox的`ConsoleInputService`要求原始模式终端行为，而Pterodactyl Wings' TTY目前还不具备。在Pterodactyl社区中，一个基于 yolks 的封装方案正在跟进中。服务器本身运行良好;管理员命令目前必须由拥有管理员权限的玩家在游戏内下达。
 - **优雅停止使用的是 SIGINT，而不是 `stop` 控制台命令。** 上述结果的后果。Pterodactyl 的“停止”按钮仍然有效——预设的停止配置设置为 `^C`，.NET Generic Host 会捕捉并转换成干净的保存+关机。
 
 ## 更新氮氧

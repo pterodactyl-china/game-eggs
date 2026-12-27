@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "香草海绵蛋糕",
+    "name": "SpongeVanilla（我的世界原版模组服务端）",
     "name_en": "SpongeVanilla",
     "author": "parker@parkervcp.com",
     "description": "SpongeVanilla是在Vanilla Minecraft上实现的Sponge API。",
@@ -40,7 +40,7 @@
     },
     "variables": [
         {
-            "name": "海绵原版",
+            "name": "SpongeVanilla",
             "description": "示例 1.12.2-7.1.6\r\n\r\n如果版本失败，则默认为推荐",
             "env_variable": "SV_VERSION",
             "default_value": "recommended",

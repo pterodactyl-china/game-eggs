@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]最大球员数",
+            "name": "[服务器] 最大玩家数",
             "description": "允许的最大玩家人数",
             "env_variable": "MAX_PLAYERS",
             "default_value": "16",
@@ -92,7 +92,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Steam 应用 ID",
+            "name": "[Steam]Steam 应用 ID",
             "description": "Steam 应用 ID",
             "env_variable": "SRCDS_APPID",
             "default_value": "2278520",

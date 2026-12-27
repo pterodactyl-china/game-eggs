@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[必填]Steam用户名",
+            "name": "[必填]Steam 用户名",
             "description": "用于安装和更新。账号不需要拥有 Arma 3，但必须是有效的 Steam 账号（不能使用匿名登录）。出于安全考虑，建议你专门为专用服务器创建一个新的 Steam 账号。*此信息对服务器所有者不可见。*",
             "env_variable": "STEAM_USER",
             "default_value": "your_steam_username",
@@ -192,7 +192,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]SteamCMD 的额外旗标",
+            "name": "[高级] SteamCMD 额外参数",
             "description": "[如果使用，会覆盖“下载创作者DLC”的设置]只在检查服务器更新时使用，通常用于获取测试版。示例：-beta profiling -betapassword 注意SpecialProfilingAndTestingBranchArma3",
             "env_variable": "STEAMCMD_EXTRA_FLAGS",
             "default_value": "",

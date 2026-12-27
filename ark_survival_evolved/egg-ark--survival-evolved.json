@@ -72,7 +72,7 @@
             "field_type": "text"
         },
         {
-            "name": "RCON 港口",
+            "name": "RCON 端口",
             "description": "RCON 工具使用了 ARK RCON 端口。",
             "env_variable": "RCON_PORT",
             "default_value": "27020",

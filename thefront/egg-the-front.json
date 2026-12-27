@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2023-10-18T15:46:21+02:00",
-    "name": "前方",
+    "name": "The Front（前线）",
     "name_en": "The Front",
     "author": "eggs@goover.dev",
     "description": "《前线》是一款生存类开放世界建造射击游戏。你扮演一名被送回过去的抵抗战士，任务是阻止一个暴虐帝国的崛起。",
@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]最大球员数",
+            "name": "[服务器] 最大玩家数",
             "description": "你服务器上的最大玩家人数。",
             "env_variable": "MAX_PLAYERS",
             "default_value": "10",
@@ -122,7 +122,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]标签管理员",
+            "name": "[高级] 管理员标签",
             "description": "切换特殊管理员图标。",
             "env_variable": "ADMIN_LABEL",
             "default_value": "false",
@@ -172,7 +172,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]开启脏话？",
+            "name": "[高级] 允许敏感词？",
             "description": "禁用后，脏话将被屏蔽。",
             "env_variable": "SENSITIVE_WORDS",
             "default_value": "true",

@@ -8,7 +8,7 @@
     "name": "CurseForge 模组包通用服务端",
     "name_en": "CurseForge Generic",
     "author": "contact@chromozone.dev",
-    "description": "一个用于CurseForge模组包的通用蛋。",
+    "description": "一个用于CurseForge模组包的通用预设。",
     "features": [
         "eula",
         "java_version",
@@ -62,7 +62,7 @@
         },
         {
             "name": "CurseForge API 密钥",
-            "description": "使用该蛋需要 CurseForge API 密钥。你可以在这里获取 API 密钥：https:\/\/console.curseforge.com",
+            "description": "使用该预设需要 CurseForge API 密钥。你可以在这里获取 API 密钥：https:\/\/console.curseforge.com",
             "env_variable": "API_KEY",
             "default_value": "",
             "user_viewable": true,

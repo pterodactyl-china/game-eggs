@@ -1,4 +1,4 @@
-# 海绵香草
+# SpongeVanilla
 
 一个由社区驱动的开源 Minecraft： Java 版模组平台。
 

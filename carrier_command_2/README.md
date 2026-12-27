@@ -36,10 +36,10 @@
 ## 需要 Steam 所有权
 Carrier Command 2专用服务器不支持匿名SteamCMD
 下载。您必须提供 Steam 凭证（`STEAM_USER` / `STEAM_PASS`）以
-一个拥有这款游戏的Steam账号。
+一个拥有这款游戏的Steam 账号。
 
 **Steam Guard 2FA：** 如果您的账户启用了 Steam Guard，您必须输入
-首次创建服务器时 `STEAM_AUTH` 中的当前代码。Steam 守护者
+首次创建服务器时 `STEAM_AUTH` 中的当前代码。Steam Guard
 代码每30秒轮换一次;点击前立即取一个新的
 安装后，SteamCMD 登录将超时。
 
@@ -56,7 +56,7 @@ CC2，而不是你的主账号。
 
 ### CPU
 至少需要 2 个 vCPU 核心。CC2 的服务器对线程同步非常敏感
-在葡萄酒名下;虚拟机虚拟化核心的性能可能逊于裸机。
+在 Wine 下;虚拟机虚拟化核心的性能可能逊于裸机。
 
 ### 存储
 至少 5 GB。游戏安装包是 ~1.3 GB，加上 SteamCMD、Wine 前缀，以及
@@ -135,8 +135,8 @@ Steamworks SDK Redistributable（应用 1007）安装到安装目录中，
 
 ## 实施说明
 
-### 是葡萄酒，不是质子
-这款预设使用标准的Pterodactyl葡萄酒蛋黄
+### 是 Wine，不是 Proton
+这款预设使用标准的Pterodactyl Wine 镜像（yolk）
 (`ghcr.io/pterodactyl/yolks:wine_latest`) 而不是 Proton。有两个原因：
 
 1. **Steam DLL 可用性。** CC2 的 `dedicated_server.exe` 要求

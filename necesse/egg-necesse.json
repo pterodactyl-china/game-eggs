@@ -82,7 +82,7 @@
             "field_type": "text"
         },
         {
-            "name": "蒸汽 Beta 分支",
+            "name": "Steam Beta 分支",
             "description": "安装Steam测试版分支。",
             "env_variable": "SRCDS_BETAID",
             "default_value": "",

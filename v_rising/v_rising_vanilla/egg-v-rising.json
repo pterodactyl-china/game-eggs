@@ -33,7 +33,7 @@
     },
     "variables": [
         {
-            "name": "[主持人]服务器查询端口",
+            "name": "[主机]服务器查询端口",
             "description": "Steam服务器列表的UDP端口功能。",
             "env_variable": "VR_QUERY_PORT",
             "default_value": "9877",
@@ -43,7 +43,7 @@
             "field_type": "text"
         },
         {
-            "name": "[主持人]隐藏 IP 地址",
+            "name": "[主机]隐藏 IP 地址",
             "description": "在 EOS 服务器列表中列出服务器时，该 IP 地址不会显示或公告。玩家将通过中继服务器进行连接。",
             "env_variable": "VR_HIDEIPADDRESS",
             "default_value": "false",
@@ -193,7 +193,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]空值时较低的帧率",
+            "name": "[高级] 空服时降低帧率",
             "description": "设置“[高级] 空时降低帧数”时的帧率目标。",
             "env_variable": "VR_LOWER_FPS_WHEN_EMPTY_VALUE",
             "default_value": "10",

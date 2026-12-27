@@ -44,7 +44,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "Steam用户密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": true,

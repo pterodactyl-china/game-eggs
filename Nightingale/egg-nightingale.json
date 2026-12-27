@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-02-09T15:23:31+01:00",
-    "name": "夜鶯",
+    "name": "夜莺（Nightingale）",
     "name_en": "Nightingale",
     "author": "brainshead@gmail.com",
     "description": "《夜莺传说》是一款开放世界生存建造游戏，您将在神秘而危险的仙灵王国中展开冒险。作为一名勇敢的“域行者”，你将在视觉效果惊艳的煤气灯奇幻世界中击败怪物敌人，在恶劣环境中生存下来，并建造精美的庄园。",
@@ -41,7 +41,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "Steam用户密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -61,7 +61,7 @@
         },
         {
             "name": "Steam 认证",
-            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
+            "description": "Steam 账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": false,

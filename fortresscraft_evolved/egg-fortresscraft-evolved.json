@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2025-12-18T02:47:27+01:00",
-    "name": "堡垒工艺：进化",
+    "name": "FortressCraft Evolved（堡垒工艺：进化）",
     "name_en": "Fortresscraft Evolved",
     "author": "brainshead@gmail.com",
     "description": "《堡垒工艺：进化》是一款独特的游戏，融合了体素景观、塔防、工艺、物流、探索、战斗和装配线等元素。玩家一开始会迫降在一个陌生的外星世界，只剩下寥寥无几的初始机器……",
@@ -30,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "[蒸汽声]Steam用户",
+            "name": "[Steam]Steam用户",
             "description": "这是必填设置，无法设置为匿名。",
             "env_variable": "STEAM_USER",
             "default_value": "",
@@ -40,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Steam 密码",
-            "description": "Steam用户密码",
+            "name": "[Steam]Steam 密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]游戏ID",
+            "name": "[Steam]游戏ID",
             "description": "对应于游戏的ID，用于下载并通过SRCDS运行",
             "env_variable": "SRCDS_APPID",
             "default_value": "443600",
@@ -60,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Steam 认证",
-            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
+            "name": "[Steam]Steam 认证",
+            "description": "Steam 账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": false,
@@ -70,7 +70,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声] 自动更新服务器",
+            "name": "[Steam] 自动更新服务器",
             "description": "这是为了自动更新游戏服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
@@ -80,7 +80,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Beta 分支",
+            "name": "[Steam]Beta 分支",
             "description": "如指定，安装测试版分支。",
             "env_variable": "SRCDS_BETAID",
             "default_value": "linux_server_headless",
@@ -120,7 +120,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]最大球员数",
+            "name": "[服务器] 最大玩家数",
             "description": "最大玩家数（默认为64人）",
             "env_variable": "MAX_PLAYERS",
             "default_value": "64",
@@ -140,7 +140,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]公众",
+            "name": "[服务器] 公开",
             "description": "服务器是否应该在 PublicServerlist 上列出自己？如果你把这个设为真，所有人都可能加入。破坏者可能会\/会在服务器上为所欲为，务必采取措施。",
             "env_variable": "PUBLIC",
             "default_value": "false",
@@ -210,7 +210,7 @@
             "field_type": "text"
         },
         {
-            "name": "[游戏世界]平坦的土地",
+            "name": "[游戏世界] 平地",
             "description": "",
             "env_variable": "G_FLATLAND",
             "default_value": "false",

@@ -1,4 +1,4 @@
-# Modrinth 通用药
+# Modrinth 通用服务端
 
 ## 这是一个适用于 Modrinth modpack 的通用预设
 

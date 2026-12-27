@@ -1,4 +1,4 @@
-# 城堡：以火锻造
+# Citadel: Forged with Fire（要塞：烈火锻造）
 
 《Citadel： Forged With Fire》是一款设定在神秘世界 Ignus 的大型在线沙盒角色扮演游戏。游戏包含魔法、施法、建造、探索和制作，你努力闯出名号，在大地上扬名。
 

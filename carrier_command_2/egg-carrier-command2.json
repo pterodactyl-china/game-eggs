@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-05-12T00:10:18+10:00",
-    "name": "航空母舰-指挥",
+    "name": "Carrier Command 2（航母指挥官 2）",
     "name_en": "Carrier Command 2",
     "author": "88603725+norto22@users.noreply.github.com",
     "description": "《Carrier Command 2》专用服务器（Windows二进制文件，通过Wine在Linux上运行）。需要拥有 Steam 上的 CC2 才能安装。使用 4 个连续的 UDP 端口（默认为 25565-25568）。",
@@ -151,7 +151,7 @@
         },
         {
             "name": "Steam 用户名",
-            "description": "拥有《航母指挥2》的Steam账号。必需 — CC2 不允许匿名安装 SteamCMD。",
+            "description": "拥有《航母指挥2》的Steam 账号。必需 — CC2 不允许匿名安装 SteamCMD。",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": true,
@@ -161,7 +161,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "上面Steam账号的密码。密码被加密存储，但对任何持有以下条件的人都能以明文形式看到\r\n编辑服务器访问权限。",
+            "description": "上面Steam 账号的密码。密码被加密存储，但对任何持有以下条件的人都能以明文形式看到\r\n编辑服务器访问权限。",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": true,
@@ -170,7 +170,7 @@
             "field_type": "text"
         },
         {
-            "name": "蒸汽护卫代码",
+            "name": "Steam Guard 代码",
             "description": "Steam Guard 2FA 代码。仅首次安装时需要;账户被信任后可以留空。",
             "env_variable": "STEAM_AUTH",
             "default_value": "",

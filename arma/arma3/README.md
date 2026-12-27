@@ -75,7 +75,7 @@ ___
 ### 安装要求
 
 - A valid, **real** Steam account, with **Steam Guard turned off**, is required to install the server (default "anonymous" login cannot be used). This account *does not* need to own Arma 3. For security reasons it is [recommended by Valve](https://developer.valvesoftware.com/wiki/SteamCMD#With_a_Steam_account) that you create a new Steam account just for your dedicated servers.
-- 要让Steam创意工坊的模组自动下载成功，Steam账号*确实*必须拥有Arma 3。不过这是可选功能，如果需要，模组也可以手动上传到服务器。如果主机不愿意向客户端提供其功能，可以将“禁用模组下载/更新”变量改为 `1`。
+- 要让Steam创意工坊的模组自动下载成功，Steam 账号*确实*必须拥有Arma 3。不过这是可选功能，如果需要，模组也可以手动上传到服务器。如果主机不愿意向客户端提供其功能，可以将“禁用模组下载/更新”变量改为 `1`。
 
 ___
 

@@ -42,7 +42,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "Steam用户密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": true,
@@ -62,7 +62,7 @@
         },
         {
             "name": "Steam 认证",
-            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
+            "description": "Steam 账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": true,

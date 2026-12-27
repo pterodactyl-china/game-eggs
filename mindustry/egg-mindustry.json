@@ -31,7 +31,7 @@
     "variables": [
         {
             "name": "版本",
-            "description": "下载版本。示例“v96”，不是“4.0v96”（默认为最新）\r\n\r\n这也会成为发布时的 github 标签",
+            "description": "下载版本。示例“v96”，不是“4.0v96”（默认为最新）\r\n\r\n这也会成为对应的 GitHub 发布标签",
             "env_variable": "VERSION",
             "default_value": "latest",
             "user_viewable": true,

@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[蒸汽声]SRCDS_APPID",
+            "name": "[Steam]SRCDS_APPID",
             "description": "Steam 应用 ID",
             "env_variable": "SRCDS_APPID",
             "default_value": "2857200",
@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]自动更新",
+            "name": "[Steam]自动更新",
             "description": "是否应自动更新",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
@@ -62,7 +62,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]WINDOWS_INSTALL",
+            "name": "[Steam]WINDOWS_INSTALL",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -92,7 +92,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]参赛人数",
+            "name": "[服务器] 玩家人数",
             "description": "允许的玩家连接数量",
             "env_variable": "NUM_PLAYERS",
             "default_value": "6",

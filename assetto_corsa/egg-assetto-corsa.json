@@ -33,7 +33,7 @@
     "variables": [
         {
             "name": "Steam 用户名",
-            "description": "必须提供拥有该游戏账号的Steam用户名",
+            "description": "必须提供拥有该游戏账号的Steam 用户名",
             "env_variable": "STEAM_USER",
             "default_value": "",
             "user_viewable": true,
@@ -43,7 +43,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "Steam用户密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": true,

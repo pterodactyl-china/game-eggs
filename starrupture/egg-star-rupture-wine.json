@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-01-31T16:28:24+01:00",
-    "name": "星裂酒",
+    "name": "StarRupture（Wine 版）",
     "name_en": "StarRupture Wine",
     "author": "brainshead@gmail.com",
     "description": "《星裂》是一款第一人称开放世界基地建设游戏，具有先进的战斗系统和海量的探索内容。在这颗壮丽且瞬息万变的星球上，您可以单人游玩或组队游玩，开采和管理资源，打造复杂的工业体系，并与成群的外星怪物作战。",
@@ -30,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "[蒸汽声]Steam用户",
+            "name": "[Steam]Steam用户",
             "description": "Steam用户账户",
             "env_variable": "STEAM_USER",
             "default_value": "",
@@ -40,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Steam 密码",
-            "description": "Steam用户密码",
+            "name": "[Steam]Steam 密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]游戏ID",
+            "name": "[Steam]游戏ID",
             "description": "对应于游戏的ID，用于下载并通过SRCDS运行",
             "env_variable": "SRCDS_APPID",
             "default_value": "3809400",
@@ -60,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Steam 认证",
-            "description": "Steam账号认证码。如果您启用了双重身份验证，则必须",
+            "name": "[Steam]Steam 认证",
+            "description": "Steam 账号认证码。如果您启用了双重身份验证，则必须",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": false,
@@ -70,7 +70,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]自动更新服务器",
+            "name": "[Steam]自动更新服务器",
             "description": "这是为了自动更新游戏服务器",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
@@ -80,7 +80,7 @@
             "field_type": "text"
         },
         {
-            "name": "[系统]葡萄酒技巧",
+            "name": "[系统]Winetricks",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "vcrun2022",
@@ -120,7 +120,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]WINDOWS_INSTALL",
+            "name": "[Steam]WINDOWS_INSTALL",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",

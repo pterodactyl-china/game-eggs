@@ -43,7 +43,7 @@
             "field_type": "text"
         },
         {
-            "name": "Steam账号令牌",
+            "name": "Steam 账号令牌",
             "description": "服务器公开显示所需的 Steam 账户令牌。",
             "env_variable": "STEAM_TOKEN",
             "default_value": "",

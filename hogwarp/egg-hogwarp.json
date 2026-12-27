@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2023-12-30T14:42:14-05:00",
-    "name": "霍格沃普",
+    "name": "Hogwarp（霍格沃茨模组）",
     "name_en": "Hogwarp",
     "author": "imkringle@proton.me",
     "description": "《霍格沃茨：遗产》Hogwarp 模组的翼手龙蛋 - 更多信息请参阅其 Nexus：https：\/\/www.nexusmods.com\/hogwartslegacy\/mods\/1378",
@@ -30,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "葡萄酒小窍门",
+            "name": "Winetricks",
             "description": "",
             "env_variable": "WINETRICKS_RUN",
             "default_value": "dotnet7",
@@ -61,7 +61,7 @@
         },
         {
             "name": "Wine 架构",
-            "description": "葡萄酒拱形类型",
+            "description": "Wine 架构类型",
             "env_variable": "WINEARCH",
             "default_value": "win64",
             "user_viewable": false,

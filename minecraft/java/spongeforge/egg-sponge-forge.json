@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "海绵锻造版 Minecraft",
+            "name": "SpongeForge 版 Minecraft",
             "description": "要么使用完整版本，例如 1.20.6-50.0.22-11.0.0-RC1633，以获取精确版本\r\n或者直接用 Minecraft 版本，比如 1.20.6、1.19.4 等，就能获得推荐版本\r\n支持的版本可在此处找到：https:\/\/spongepowered.org\/downloads\/spongeforge",
             "env_variable": "SF_MC_VERSION",
             "default_value": "1.20.6",

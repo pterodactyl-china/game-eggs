@@ -43,7 +43,7 @@
         },
         {
             "name": "Steam 密码",
-            "description": "Steam用户密码",
+            "description": "Steam 用户密码",
             "env_variable": "STEAM_PASS",
             "default_value": "",
             "user_viewable": false,
@@ -63,7 +63,7 @@
         },
         {
             "name": "Steam 认证",
-            "description": "Steam账号认证码。如果你启用了双步验证，这是必填的。",
+            "description": "Steam 账号认证码。如果你启用了双步验证，这是必填的。",
             "env_variable": "STEAM_AUTH",
             "default_value": "",
             "user_viewable": true,

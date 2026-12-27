@@ -81,7 +81,7 @@
             "field_type": "text"
         },
         {
-            "name": "[系统]地面分支专用服务器应用 ID",
+            "name": "[系统] Ground Branch 专用服务器应用 ID",
             "description": "用于安装和更新的 Steam 应用 ID。无法更改。",
             "env_variable": "SRCDS_APPID",
             "default_value": "476400",

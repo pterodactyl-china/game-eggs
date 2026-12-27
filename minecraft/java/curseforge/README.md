@@ -1,4 +1,4 @@
-# CurseForge 通用版
+# CurseForge 模组包通用服务端
 
 ## 这是一个适用于 CurseForge 模组包的通用预设
 

@@ -62,7 +62,7 @@
             "field_type": "text"
         },
         {
-            "name": "蒸汽护卫代码",
+            "name": "Steam Guard 代码",
             "description": "您的 Steam Guard 代码",
             "env_variable": "STEAM_GUARDCODE",
             "default_value": "",

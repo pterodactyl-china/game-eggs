@@ -92,8 +92,8 @@
             "field_type": "text"
         },
         {
-            "name": "Steam账号令牌",
-            "description": "服务器需要Steam账号令牌来保存玩家进度。使用 APP ID 242760 进行令牌生成。\r\n\r\n你可以在 Steam 上以 https:\/\/steamcommunity.com\/dev\/managegameservers 的方式生成该代币",
+            "name": "Steam 账号令牌",
+            "description": "服务器需要Steam 账号令牌来保存玩家进度。使用 APP ID 242760 进行令牌生成。\r\n\r\n你可以在 Steam 上以 https:\/\/steamcommunity.com\/dev\/managegameservers 的方式生成该代币",
             "env_variable": "STEAM_ACC",
             "default_value": "",
             "user_viewable": true,

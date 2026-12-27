@@ -8,7 +8,7 @@
     "name": "RedM",
     "name_en": "RedM",
     "author": "parker@parkervcp.com",
-    "description": "由于 RedM 最近的变更，为最新版本推出了新的 RedM 蛋",
+    "description": "由于 RedM 最近的变更，为最新版本推出了新的 RedM 预设",
     "features": null,
     "docker_images": {
         "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"

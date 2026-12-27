@@ -72,7 +72,7 @@
             "field_type": "text"
         },
         {
-            "name": "织物装载器版本",
+            "name": "Fabric Loader 版本",
             "description": "要安装的 Fabric Loader 版本。",
             "env_variable": "LOADER_VERSION",
             "default_value": "latest",

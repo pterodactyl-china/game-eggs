@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2024-01-30T23:02:22-08:00",
-    "name": "冰风谷：增强版",
+    "name": "无冬之夜：增强版",
     "name_en": "Neverwinter Nights: Enhanced Edition",
     "author": "git@robsti.dev",
     "description": "在这款畅销的《龙与地下城》角色扮演游戏中，重返被遗忘的国度。将《博德之门：夜影》钻石版的全部内容与全新增强功能相结合。包含100多个小时的获奖冒险内容，以及用于创作您自己的冒险的工具！",
@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "装载槽#",
+            "name": "存档槽位 #",
             "description": "开机时要加载的存档槽号。",
             "env_variable": "SAVE_SLOT",
             "default_value": "",

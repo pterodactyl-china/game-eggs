@@ -210,7 +210,7 @@
             "field_type": "text"
         },
         {
-            "name": "[高级]图书馆路径",
+            "name": "[高级]库路径",
             "description": "对于发布二进制文件，从哪条路径加载库。很少需要更换。",
             "env_variable": "LD_LIBRARY_PATH",
             "default_value": ".\/OpenRCT2\/lib",

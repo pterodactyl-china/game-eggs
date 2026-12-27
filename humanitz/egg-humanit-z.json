@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "[必填]蒸汽 Beta 分支",
+            "name": "[必填]Steam Beta 分支",
             "description": "这确保脚本能够抓取服务器的 Linux 版本",
             "env_variable": "SRCDS_BETAID",
             "default_value": "linuxbranch",

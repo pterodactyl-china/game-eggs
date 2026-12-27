@@ -73,7 +73,7 @@
         },
         {
             "name": "管理员（RCON）密码",
-            "description": "远程管理员工具用来管理服务器的密码（更改地图、踢球员等）。保持空白以禁用远程管理员访问。",
+            "description": "远程管理员工具用来管理服务器的密码（更改地图、踢出玩家等）。保持空白以禁用远程管理员访问。",
             "env_variable": "RCON_PASSWORD",
             "default_value": "",
             "user_viewable": true,

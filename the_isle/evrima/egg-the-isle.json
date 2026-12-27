@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2023-12-14T22:50:42+01:00",
-    "name": "小岛",
+    "name": "The Isle（恐龙岛）",
     "name_en": "The Isle",
     "author": "fredrik.johansenfuun@gmail.com",
     "description": "《孤岛》（The Isle）是一款开放世界生存游戏的开放测试版，玩家可以选择三个阵营之一，试图在凶险的岛屿上生存。狩猎。捕食。生存。",
@@ -92,7 +92,7 @@
             "field_type": "text"
         },
         {
-            "name": "RCON 港口",
+            "name": "RCON 端口",
             "description": "",
             "env_variable": "RCON_PORT",
             "default_value": "44000",

@@ -119,8 +119,8 @@ Carrier Command 2 需要 **4 个连续的 UDP 端口**，且从该处开始
 通过 Steam Master Server 进行发现时工作正常。
 
 ### `AUTO_UPDATE=1` 每次启动可添加 ~50 MB Linux Steam 运行时文件
-When `AUTO_UPDATE` is enabled, the runtime container logs into Steam on
-每台服务器启动。Steam 的后端随后推送 Linux 变体
+启用 `AUTO_UPDATE` 后，运行环境容器会在
+每台服务器启动时登录 Steam。Steam 的后端随后推送 Linux 变体
 Steamworks SDK Redistributable（应用 1007）安装到安装目录中，
 同时添加 `steam-runtime/`、`libsteamwebrtc.so` 及其他文件
 我们需要的Windows DLL。

@@ -36,9 +36,8 @@ Omegga需要**两份分配**。Brickadia 会向主服务器报告其已配置的
 |GameUserSettings.ini |服务器常规配置 |/home/container/data/Saved/Config/LinuxServer/GameUserSettings.ini |
 |RoleSetup2.json |服务器用户角色权限 |/home/container/data/Saved/Server/RoleSetup2.json |
 
-The egg keeps `server.port` and `omegga.port` in `omegga-config.yml` in sync with the
-分配。那个文件里的其他内容都可以由你编辑，包括 `server.steambeta` for a
-Steam Beta 分支。
+该预设会让 `omegga-config.yml` 中的 `server.port` 和 `omegga.port` 与面板分配保持同步。
+该文件中的其他内容均可自行编辑，包括用于指定 Steam Beta 分支的 `server.steambeta`。
 
 Omegga 的网页界面默认为 `https`，并附有自签名证书，因此浏览器会先发出警告
 来看看。在分配前放置一个反向代理，以便使用真实证书。

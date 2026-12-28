@@ -74,14 +74,14 @@ ___
 
 ### 安装要求
 
-- A valid, **real** Steam account, with **Steam Guard turned off**, is required to install the server (default "anonymous" login cannot be used). This account *does not* need to own Arma 3. For security reasons it is [recommended by Valve](https://developer.valvesoftware.com/wiki/SteamCMD#With_a_Steam_account) that you create a new Steam account just for your dedicated servers.
+- 安装服务器需要一个有效的**真实** Steam 账号，并**关闭 Steam Guard**（不能使用默认的“anonymous”匿名登录）。该账号*无需*拥有 Arma 3。出于安全考虑，[Valve 建议](https://developer.valvesoftware.com/wiki/SteamCMD#With_a_Steam_account)专门为专用服务器新建一个 Steam 账号。
 - 要让Steam创意工坊的模组自动下载成功，Steam 账号*确实*必须拥有Arma 3。不过这是可选功能，如果需要，模组也可以手动上传到服务器。如果主机不愿意向客户端提供其功能，可以将“禁用模组下载/更新”变量改为 `1`。
 
 ___
 
 ### 服务器端口
 
-Default server ports are listed below, but the Main port can be any port. There are three more ports after the Main port that are relative to the Main port (For example: The BattlEye port is always 4 ports higher than the Main port). **All four ports are required for normal server behavior.** It is [recommended](https://community.bistudio.com/wiki/Arma_3:_Dedicated_Server#Port_Forwarding) that each server be 100 ports separate from each other.
+下面列出的是默认服务器端口，主端口可以任意设置。主端口之后还有三个相对主端口偏移的端口（例如 BattlEye 端口始终比主端口高 4）。**四个端口全部开放，服务器才能正常运行。** [建议](https://community.bistudio.com/wiki/Arma_3:_Dedicated_Server#Port_Forwarding)各台服务器之间至少间隔 100 个端口。
 
 |端口 |默认（UDP）|
 |---------|---------|

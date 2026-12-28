@@ -223,7 +223,7 @@ ___
 
 游戏内服务器管理器中的“控制台”标签是执行命令的唯一途径。通过面板输入命令不会有任何作用。
 
-[List of known commands can be found via the Wiki.](https://satisfactory.wiki.gg/wiki/Dedicated_servers#Console_commands)
+[可在 Wiki 中查看已知命令列表。](https://satisfactory.wiki.gg/wiki/Dedicated_servers#Console_commands)
 
 ___
 

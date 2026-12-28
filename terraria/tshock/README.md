@@ -30,4 +30,4 @@ TShock 和 Terraria 一样，只需要一个端口就能运行。默认值为 77
 
 ## 从 v4 迁移到 v5
 
-If you're upgrading from TShock 4, you swith to the new egg copying the tshock configuration folder over (containing the sqlitedb file as well as the json configuration files, etc) to the new server, and starting the new server that way.
+如果你是从 TShock 4 升级，请切换到新预设：将原来的 tshock 配置文件夹（包含 sqlitedb 文件以及 json 配置文件等）复制到新服务器，再以此启动新服务器。

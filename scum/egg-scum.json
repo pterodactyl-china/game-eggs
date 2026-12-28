@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging"
+        "ghcr.io\/pterodactyl\/yolks:wine_staging": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_staging"
     },
     "file_denylist": [],
     "startup": "wine .\/SCUM\/Binaries\/Win64\/SCUMServer.exe -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} -MaxPlayers={{MAX_PLAYERS}} & tail -c0 -F .\/SCUM\/Saved\/Logs\/SCUM.log --pid=$!",

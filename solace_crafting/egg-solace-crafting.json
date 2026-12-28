@@ -11,7 +11,7 @@
     "description": "开放世界奇幻生存角色扮演游戏。无边界的基于距离的难度，玩家可以建造快速传送点、模块化建筑并进行城镇管理。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
+        "ghcr.io\/pterodactyl\/games:source_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
     },
     "file_denylist": [],
     "startup": ".\/Solace\\ Crafting.x86_64",

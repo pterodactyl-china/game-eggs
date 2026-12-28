@@ -11,7 +11,7 @@
     "description": "《Trackmania》将易于上手、难于精通的游戏玩法与种类繁多的赛道和皮肤自定义相结合，此外还有常规赛季和线上赛事。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/TrackmaniaServer \/dedicated_cfg=dedicated_cfg.txt \/game_settings={{GAME_CONFIG}} \/noDaemon",

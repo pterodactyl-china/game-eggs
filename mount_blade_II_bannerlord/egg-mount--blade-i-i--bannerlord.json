@@ -11,7 +11,7 @@
     "description": "一款策略\/动作角色扮演游戏。在一个广阔的中世纪沙盒世界中，创建角色，参与外交、工艺、贸易，并征服新的领土。招募军队，率领他们投入战斗，并使用深度但直观的技能型战斗系统，在浩瀚的实时战斗中指挥部队并与他们并肩作战。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "cd \/home\/container\/bin\/Win64_Shipping_Server\/ && wine DedicatedCustomServer.Starter.exe \/port {{SERVER_PORT}}  \/dedicatedcustomserverauthtoken \"{{AUTH_TOKEN}}\" \/dedicatedcustomserverconfigfile tdm_config.txt _MODULES_*Native*Multiplayer*DedicatedCustomServerHelper*_MODULES_",

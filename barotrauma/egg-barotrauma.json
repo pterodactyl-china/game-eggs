@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
+        "ghcr.io\/pterodactyl\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/DedicatedServer -batchmode 2>&1 | sed -r \"s\/\\x1B\\[([0-9]{1,3}(;[0-9]{1,2})?)?[mGK]\/\/g\"",

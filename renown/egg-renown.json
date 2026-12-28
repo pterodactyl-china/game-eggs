@@ -11,7 +11,7 @@
     "description": "《声名》是一款紧张刺激的中世纪多人生存游戏，背景设定在一个广阔且不断演变的世界中。无论独自作战还是召集盟友，都要收集资源，建造强大的要塞，并参与争夺霸权的残酷战斗。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
+        "ghcr.io\/pterodactyl\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "SteamAppId=1512690 .\/Renown_Combat\/Binaries\/Linux\/Renown_CombatServer-Linux-Shipping Renown_Combat -PORT={{SERVER_PORT}} -QUERYPORT={{QUERY_PORT}} -BeaconPort={{BEACON_PORT}} -RCONPort={{RCON_PORT}} -LOG=Server.log -ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=xyza78917DzEE5Ey0isciVt66QDm5IzM -ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=m\/mrnywFCdeA1mW3ZSvv3qcVlQlfwi1a+7Z63Q44EGU",

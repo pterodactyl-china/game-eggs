@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu_24.04": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu_24.04"
+        "ghcr.io\/pterodactyl\/steamcmd:ubuntu_24.04": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu_24.04"
     },
     "file_denylist": [],
     "startup": ".\/srcds_run -game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} +ip 0.0.0.0 -strictportbind -norestart -debug +maxplayers {{MAXPLAYERS}}",

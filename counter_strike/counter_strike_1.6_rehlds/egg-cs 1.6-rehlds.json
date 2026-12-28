@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
+        "ghcr.io\/pterodactyl\/games:source_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
     },
     "file_denylist": [],
     "startup": ".\/hlds_run -console -game {{HLDS_GAME}} -port {{SERVER_PORT}} -sport {{VAC_PORT}} +map {{SRCDS_MAP}} +ip 0.0.0.0 -strictportbind -norestart +maxplayers 32 +pingboost 2 +sys_ticrate 1200",

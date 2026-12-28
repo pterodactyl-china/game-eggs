@@ -11,7 +11,7 @@
     "description": "Pocketmine 镜像\r\n由来自 swisscrafting.ch 的onekintaro提供\r\n感谢 Pterodactyl-Discord 上 #eggs 频道的鼎力相助 :)",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/bin\/php7\/bin\/php .\/PocketMine-MP.phar --no-wizard",

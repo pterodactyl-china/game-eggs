@@ -11,7 +11,7 @@
     "description": "https:\/\/rage.mp\/\r\n\r\n已修改，可与最新版本的RAGE：MP配合使用\r\n将自动安装Linux网桥。\r\n**此服务器需要为服务器添加2个端口。主端口和下一个端口（端口+1）作为服务器的端口。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/ragemp-server",

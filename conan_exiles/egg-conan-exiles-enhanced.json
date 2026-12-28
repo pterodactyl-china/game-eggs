@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:conan_exiles": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:conan_exiles"
+        "ghcr.io\/pterodactyl\/games:conan_exiles": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:conan_exiles"
     },
     "file_denylist": [],
     "startup": "ConanSandbox\/Binaries\/Linux\/ConanSandboxServer-Linux-Shipping -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} -MaxPlayers={{MAX_PLAYERS}} -ServerName=\"{{SERVER_NAME}}\" ${SERVER_PASSWORD:+-ServerPassword=\"$SERVER_PASSWORD\"} -Multihome=0.0.0.0 -console -log",

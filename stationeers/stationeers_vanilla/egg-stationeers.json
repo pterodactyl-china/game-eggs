@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu"
+        "ghcr.io\/pterodactyl\/steamcmd:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu"
     },
     "file_denylist": [],
     "startup": "stty cols 80 rows 24; .\/rocketstation_DedicatedServer.x86_64  -loadlatest \"{{SAVE_NAME}}\" {{WORLD_NAME}} -settings ServerName \"{{SERVER_NAME}}\" StartLocalHost true ServerVisible true GamePort {{SERVER_PORT}} UpdatePort {{UPDATE_PORT}} AutoSave {{AUTOSAVE}} SaveInterval {{SAVE_INTERVAL}} ServerPassword {{SERVER_PASSWD}} ServerMaxPlayers {{MAX_PLAYERS}} UPNPEnabled {{UPNP}} ;2>&1",

@@ -11,7 +11,7 @@
     "description": "在肆虐的病毒爆发导致全球社会崩溃后，你必须在加拿大落基山的严酷荒野中，在成群的感染者和敌对幸存者的包围下，努力生存下去。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton"
+        "ghcr.io\/pterodactyl\/steamcmd:proton": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton"
     },
     "file_denylist": [],
     "startup": "rm \/home\/container\/DeadMatter\/Saved\/Logs\/DeadMatter.log; proton run DeadMatter\/Binaries\/Win64\/DeadMatterServer-Win64-Test.exe -SteamServerName=\"{{SERVER_NAME}}\" -port={{SERVER_PORT}} -queryport={{QUERY_PORT}}  & DM_PID=$!; tail -c0 -F  \/home\/container\/DeadMatter\/Saved\/Logs\/DeadMatter.log --pid=$DM_PID",

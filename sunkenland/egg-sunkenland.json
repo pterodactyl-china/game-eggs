@@ -11,7 +11,7 @@
     "description": "准备好迎接以水世界为主题的生存游戏，包括模块化基地建造、沉没城市拾荒、物品合成、基地防御以及为争夺资源和领土而对NPC部落发起的入侵。准备好迎接水上末日了吗？",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine .\/Sunkenland-DedicatedServer.exe -nographics -batchmode -worldGuid {{WORLD_GUID}} -region {{REGION}} -password {{PASSWORD}}  -maxPlayerCapacity {{MAX_PLAYER}} -publicIP {{SERVER_IP}} -publicPort {{SERVER_PORT}}",

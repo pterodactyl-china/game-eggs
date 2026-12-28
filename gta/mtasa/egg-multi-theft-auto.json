@@ -11,7 +11,7 @@
     "description": "您还能要求什么呢？Multi Theft Auto提供现存的最佳《侠盗猎车手》在线体验。请继续阅读以了解更多信息。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/games:mta": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/games:mta"
+        "ghcr.io\/pterodactyl\/games:mta": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/games:mta"
     },
     "file_denylist": [],
     "startup": ".\/mta-server64 --port {{SERVER_PORT}} --httpport {{SERVER_WEBPORT}} -n",

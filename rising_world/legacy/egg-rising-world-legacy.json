@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8"
+        "ghcr.io\/pterodactyl\/yolks:java_8": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_8"
     },
     "file_denylist": [],
     "startup": "java -Xmx{{SERVER_MEMORY}}M -jar server.jar +maxplayer={{MAX_PLAYERS}} +serverport={{SERVER_PORT}} +rconport {{RCON_PORT}}",

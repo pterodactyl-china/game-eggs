@@ -11,7 +11,7 @@
     "description": "一款关于航空航天工业和星际探索的游戏。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton"
+        "ghcr.io\/pterodactyl\/steamcmd:proton": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:proton"
     },
     "file_denylist": [],
     "startup": "proton run .\/Astro\/Binaries\/Win64\/AstroServer-Win64-Shipping.exe",

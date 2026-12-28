@@ -11,7 +11,7 @@
   "description": "Pterodactyl 的 PowerNukkitX 支持",
   "features": null,
   "docker_images": {
-    "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+    "Java 21": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
   },
   "file_denylist": [],
   "startup": ".\/pnx start {{AUTOREBOOT}}",

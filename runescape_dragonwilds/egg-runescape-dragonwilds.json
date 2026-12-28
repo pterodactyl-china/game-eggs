@@ -13,7 +13,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian": "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian"
+        "ghcr.io\/pterodactyl\/steamcmd:debian": "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/RSDragonwilds\/Binaries\/Linux\/RSDragonwildsServer-Linux-Shipping RSDragonwilds -log -unattended -NoCrashDialog -Port={{SERVER_PORT}} -BeaconPort={{BEACON_PORT}} -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:OwnerId=\"{{OWNER_ID}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:ServerName=\"{{SERVER_NAME}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:DefaultWorldName=\"{{WORLD_NAME}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:WorldPassword=\"{{SERVER_PASSWORD}}\" -ini:Game:[\/Script\/Engine.GameSession]:MaxPlayers={{MAX_PLAYERS}} {{EXTRA_ARGS}}",

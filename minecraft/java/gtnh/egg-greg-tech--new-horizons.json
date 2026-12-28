@@ -15,7 +15,7 @@
         "pid_limit"
     ],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21"
+        "ghcr.io\/pterodactyl\/yolks:java_21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -Dfml.readTimeout=180 @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui",

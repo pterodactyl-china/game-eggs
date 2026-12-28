@@ -11,7 +11,7 @@
     "description": "《叛乱：沙漠风暴》是一款以团队为基础的战术FPS游戏，以致命的近距离战斗和以目标为导向的多人游戏为特色。体验现代战斗的激烈程度，在这里，技巧会得到回报，团队合作将赢得胜利。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu"
+        "ghcr.io\/pterodactyl\/steamcmd:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:ubuntu"
     },
     "file_denylist": [],
     "startup": "\/home\/container\/Insurgency\/Binaries\/Linux\/InsurgencyServer-Linux-Shipping {{MAP_NAME}}?Scenario={{SCENARIO}}?MaxPlayers={{MAX_PLAYERS}} -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} -log -hostname=\"{{HOSTNAME}}\" -GSLTToken={{GSLTT}} -GameStats -GameStatsToken={{GST}} {{ADDSWITCHES}}",

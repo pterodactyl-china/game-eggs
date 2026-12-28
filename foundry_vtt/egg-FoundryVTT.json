@@ -11,7 +11,7 @@
     "description": "Foundry VTT是一款独立的应用程序，旨在通过功能丰富、现代化且自托管的应用程序来体验多人桌面角色扮演游戏，您的玩家可以直接通过浏览器连接。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:nodejs_22": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:nodejs_22"
+        "FoundryVTT 13": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:nodejs_22"
     },
     "file_denylist": [],
     "startup": "node .\/app\/main.js --dataPath=\"\/home\/container\/data\"",

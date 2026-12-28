@@ -11,7 +11,7 @@
     "description": "LeviLamina是一款非官方的模组加载器，旨在为《我的世界》基岩版提供不可或缺的API支持。它拥有全面的API、一系列实用接口、强大的事件系统以及对基本接口的全面支持。LeviLamina提供了一个庞大的API、一个强大的事件系统以及丰富的封装开发基础设施接口，为在Minecraft基岩版中添加额外的游戏玩法特性和功能奠定了坚实的基础。通过利用模组，扩展基岩版功能的过程变得轻而易举，开发过程用户友好，方法灵活。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "cat | wine bedrock_server_mod.exe",

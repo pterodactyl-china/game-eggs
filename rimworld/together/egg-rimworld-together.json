@@ -11,7 +11,7 @@
     "description": "一款由社区驱动的《环世界》多人游戏模组。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_7": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_7"
+        "ghcr.io\/pterodactyl\/yolks:dotnet_7": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:dotnet_7"
     },
     "file_denylist": [],
     "startup": ".\/GameServer",

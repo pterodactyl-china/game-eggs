@@ -11,7 +11,7 @@
     "description": "安放和拆除炸弹，营救人质，或完成新的任务，如夺旗或占领！使用庞大的武器和装备库，包括传送门枪、激光、火箭筒、炮塔等各种疯狂的玩意儿！你甚至可以建造东西！",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
+        "ghcr.io\/pterodactyl\/games:source_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/games:source"
     },
     "file_denylist": [],
     "startup": ".\/cs2d_dedicated",

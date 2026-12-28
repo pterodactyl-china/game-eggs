@@ -11,7 +11,7 @@
     "description": "Brickadia是一款具有极大灵活性的新一代沙盒游戏。每种创意工具（建造、脚本编写等）都直接在游戏中、在实时多人模式下使用。与好友一起建造庞大的世界、复杂的物理装置和全新的游戏模式，无需离开游戏。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
+        "ghcr.io\/pterodactyl\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": ".\/Brickadia\/Binaries\/Linux\/BrickadiaServer-Linux-Shipping -server -log -world=\"{{WORLD_NAME}}\" -port={{SERVER_PORT}} -token={{SERVER_HOSTING_TOKEN}}",

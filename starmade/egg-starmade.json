@@ -11,7 +11,7 @@
     "description": "星际制造",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16"
+        "ghcr.io\/pterodactyl\/yolks:java_16": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_16"
     },
     "file_denylist": [],
     "startup": "java -Xms128m -Xmx{{SERVER_MEMORY}}m -jar {{SERVER_JARFILE}} -server -port:{{SERVER_PORT}}",

@@ -11,7 +11,7 @@
     "description": "OpenTTD是一款开源模拟游戏，基于Chris Sawyer开发的广受欢迎的Microprose游戏《运输大亨豪华版》。它试图尽可能忠实地模仿原版游戏，同时又为其增添了新功能。\r\n\r\nOpenTTD以Chris Sawyer的原创游戏《运输大亨》为蓝本，并大大提升了游戏体验。许多功能受到TTDPatch的启发，而其他功能则是原创。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/openttd -D",

@@ -11,7 +11,7 @@
     "description": "驾驶近未来战机，在激烈的战场上体验身临其境的物理效果，应对陆地、空中和海上威胁。使用一系列威力强大的武器，与人工智能或其他玩家展开战争。使用战术和战略核武器，能够摧毁其路径上的任何事物。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
+        "ghcr.io\/pterodactyl\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "export LD_LIBRARY_PATH=\"$(pwd)\/linux64:$LD_LIBRARY_PATH\"; .\/NuclearOptionServer.x86_64",

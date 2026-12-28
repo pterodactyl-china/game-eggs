@@ -11,7 +11,7 @@
     "description": "Voyagers of Nera 是最多 10 人合作的海洋生存建造游戏，场景是遍布古迹与多样生态的广阔海洋。你是已灭绝守护者的后裔「回声」。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine BoatGame\/Binaries\/Win64\/BoatGameServer-Win64-Shipping.exe -Port={{SERVER_PORT}} -log -LoggingInShippingEnabled=true & tail -c0 --pid=$? -F BoatGame\/Saved\/Logs\/BoatGame.log",

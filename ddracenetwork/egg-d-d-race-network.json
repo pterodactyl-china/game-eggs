@@ -11,7 +11,7 @@
     "description": "DDraceNetwork（DDNet）是DDRace的活跃维护版本，DDRace是Teeworlds的一个衍生版本，具有独特的合作游戏玩法。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/DDNet-Server",

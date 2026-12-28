@@ -11,7 +11,7 @@
     "description": "基于 Debian 的 MCGalaxy Egg。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
+        "ghcr.io\/pterodactyl\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono MCGalaxyCLI.exe",

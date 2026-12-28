@@ -11,7 +11,7 @@
     "description": "穿上冰鞋，加入这场基于物理学的冰球游戏。没有规则，没有暂停，只要把冰球打进球门就行。愿最棒的球队获胜！",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
+        "ghcr.io\/pterodactyl\/steamcmd:debian": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": ".\/Puck.x86_64",

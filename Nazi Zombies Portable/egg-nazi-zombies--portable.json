@@ -11,7 +11,7 @@
     "description": "NZ：P（纳粹僵尸：便携版）基于FTEQW（Fore Thought Engine Quake World）。此镜像专为与 NZ：P 一起使用而设计（只需从 NZ：P 存储库下载资源和 QuakeC），但鉴于 FTEQW 的 NZ：P 分支仅为客户端添加了雾效（并添加了 SDL，导致参数被“吞掉”的问题，从而阻止专用标志被读取），因此您完全可以将其用作通用的 FTEQW 镜像，这也是使用上游 FTEQW 的原因。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu"
+        "ghcr.io\/pterodactyl\/yolks:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu"
     },
     "file_denylist": [],
     "startup": ".\/fteqw-sv64 -dedicated +sv_port {{SERVER_PORT}} +sv_port_tcp {{SERVER_PORT}} +com_protocolname {{PROTOCOL}} +sv_mintic {{TICKRATE}} +map {{MAP}} {{GAME_ARGS}}",

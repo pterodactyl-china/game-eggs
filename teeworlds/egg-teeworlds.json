@@ -11,7 +11,7 @@
     "description": "Teeworlds是一款免费的在线多人游戏，适用于所有主流操作系统。在各种游戏模式下与最多16名玩家对战，包括团队死亡竞赛和夺旗模式。您甚至可以设计自己的地图！",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/teeworlds_srv",

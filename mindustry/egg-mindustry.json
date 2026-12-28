@@ -11,7 +11,7 @@
     "description": "Mindustry是一款融合了塔防和沙盒工厂的游戏。打造由传送带组成的精巧供应链，将弹药输送到炮塔，生产用于建造的材料，并保卫您的建筑免受敌军的侵袭。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11"
+        "ghcr.io\/pterodactyl\/yolks:java_11": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_11"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar server-release.jar config port {{SERVER_PORT}},config name {{SERVER_NAME}},host {{MAPNAME}}",

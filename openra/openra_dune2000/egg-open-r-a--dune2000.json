@@ -11,7 +11,7 @@
     "description": "OpenRA是一个重制并现代化经典《命令与征服》系列实时战略游戏的项目。我们开发了一种灵活的开源游戏引擎（OpenRA引擎），为重建和重塑经典2D和2.5D即时战略游戏（OpenRA模组）提供了一个通用平台。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:debian": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:debian"
+        "ghcr.io\/pterodactyl\/yolks:debian": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:debian"
     },
     "file_denylist": [],
     "startup": ".\/squashfs-root\/AppRun --server Server.Name=\"{{SERVER_NAME}}\" Server.ListenPort={{SERVER_PORT}} Server.AdvertiseOnline={{PUBLIC}} Server.EnableSingleplayer={{SINGLEPLAYER}} Server.Password=\"{{PASSWORD}}\" Server.EnableGeoIP={{GEOIP}} Server.ShareAnonymizedIPs={{ANONYMOUS}}",

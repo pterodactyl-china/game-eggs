@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-04-26T20:16:38+02:00",
-    "name": "FTB 服务器",
+    "name": "FTB服务器",
     "name_en": "FTB Server",
     "author": "runemaster580@gmail.com",
     "description": "FTB 模组包现通过其自有 API 分发。此 Egg 是为了支持通过此方式分发的模组包而开发的。",

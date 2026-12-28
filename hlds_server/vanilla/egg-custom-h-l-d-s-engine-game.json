@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2023-12-16T13:44:10+01:00",
-    "name": "自定义 HLDS 引擎游戏",
+    "name": "自定义HLDS引擎游戏",
     "name_en": "Custom HLDS Engine Game",
     "author": "parker@parkervcp.com",
     "description": "此选项允许修改启动参数和其他详细信息，以便在面板上运行基于 HLDS 的自定义游戏。",

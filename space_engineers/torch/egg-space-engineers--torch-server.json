@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2024-03-09T10:48:45+01:00",
-    "name": "《太空工程师》- Torch服务器",
+    "name": "太空工程师 - 火炬服务器",
     "name_en": "Space Engineers - Torch Server",
     "author": "eggs@goover.dev",
     "description": "Torch是SE Server Extender的继任者，为服务器管理员提供了使他们的《太空工程师》服务器平稳运行所需的工具。它具有带实时管理工具的用户界面和插件系统，因此您可以完全按照自己的喜好运行服务器。Torch仍处于早期开发阶段，因此可能存在漏洞和不完整的功能。\r\n\r\n!!!!!请勿取消首次启动，否则您需要删除服务器并从头开始创建！！！！",

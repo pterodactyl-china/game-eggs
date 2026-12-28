@@ -9,7 +9,7 @@ MORDHAU 是一款中世纪第一人称和第三人称多人杀人游戏。在一
 
 标准 linux mordhau 服务器
 
-### Wine
+### 葡萄酒
 
 运行在 Wine 中的服务器的 windows 版本。
 这支持一些不适用于服务器 linux 版本的模组。

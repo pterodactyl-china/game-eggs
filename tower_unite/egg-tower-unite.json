@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2024-04-02T11:43:32+02:00",
-    "name": "Tower Unite",
+    "name": "塔楼联合",
     "name_en": "Tower Unite",
     "author": "teamwuffy@gmail.com",
     "description": "塔楼联合\r\n\r\n默认端口：7778\r\n默认查询端口：27016\r\n\r\n配置文件路径：Tower\/Saved\/Config\/TowerServer.ini",

@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2024-09-20T09:14:59+02:00",
-    "name": "Eco",
+    "name": "生态",
     "name_en": "Eco",
     "author": "eggs@goover.dev",
     "description": "《Eco》是Strange Loop Games打造的一款在线游戏，玩家必须利用来自生态系统的资源来建设文明，而该生态系统可能会受到破坏和摧毁。Eco的世界具有极强的反应性，任何玩家在这个世界中做出的任何行为都会影响到其背后的生态系统。",
@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[Steam]AppID",
+            "name": "[蒸汽]AppID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "739590",

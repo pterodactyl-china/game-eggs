@@ -1,0 +1,62 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-07-02T00:00:00+02:00",
+    "name": "叶子",
+    "name_en": "Leaf",
+    "author": "admin@disasterlimited.tech",
+    "description": "LeafMC——一个高性能的 Paper 分支，专注于性能、原版机制和稳定性的平衡。",
+    "features": [
+        "eula",
+        "java_version",
+        "pid_limit"
+    ],
+    "docker_images": {
+        "Java 25": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_25",
+        "Java 24": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_24",
+        "Java 23": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_23",
+        "Java 22": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_22",
+        "Java 21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21",
+        "Java 17": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_17"
+    },
+    "file_denylist": [],
+    "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true -jar {{MAINFILE}}",
+    "config": {
+        "files": "{\r\n    \"server.properties\": {\r\n        \"parser\": \"properties\",\r\n        \"find\": {\r\n            \"server-ip\": \"0.0.0.0\",\r\n            \"server-port\": \"{{server.build.default.port}}\",\r\n            \"query.port\": \"{{server.build.default.port}}\"\r\n        }\r\n    }\r\n}",
+        "startup": "{\r\n    \"done\": \")! For help, type \"\r\n}",
+        "logs": "{}",
+        "stop": "stop"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/ash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# Leaf Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\nUSER_AGENT=\"Pterodactyl (https:\/\/Pterodactyl.io)\"\r\n# api.leafmc.one no longer resolves; Leaf publishes one jar per Minecraft version on GitHub releases.\r\nAPI_BASE=\"https:\/\/api.github.com\/repos\/Winds-Studio\/Leaf\/releases\"\r\n\r\nif [ -n \"${DL_PATH}\" ]; then\r\n\techo -e \"Using supplied download url: ${DL_PATH}\"\r\n\tDOWNLOAD_URL=`eval echo $(echo ${DL_PATH} | sed -e 's\/{{\/${\/g' -e 's\/}}\/}\/g')`\r\nelse\r\n\tif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" = \"latest\" ]; then\r\n\t\tRELEASE_URL=\"${API_BASE}\/latest\"\r\n\telse\r\n\t\tRELEASE_URL=\"${API_BASE}\/tags\/ver-${VERSION}\"\r\n\tfi\r\n\r\n\tDOWNLOAD_URL=`curl --user-agent \"${USER_AGENT}\" -s \"${RELEASE_URL}\" | jq -r '.assets[]?.browser_download_url' | grep -E 'leaf-[^\/]*\\.jar$' | head -n 1`\r\n\r\n\tif [ -z \"${DOWNLOAD_URL}\" ]; then\r\n\t\techo -e \"No Leaf build found for version ${VERSION}.\"\r\n\t\texit 1\r\n\tfi\r\nfi\r\n\r\ncd \/mnt\/server\r\n\r\necho -e \"Running curl -fL --user-agent \\\"${USER_AGENT}\\\"  -o ${MAINFILE} ${DOWNLOAD_URL}\"\r\n\r\nif [ -f ${MAINFILE} ]; then\r\n\tmv ${MAINFILE} ${MAINFILE}.old\r\nfi\r\n\r\ncurl -fL --user-agent \"${USER_AGENT}\"  -o ${MAINFILE} ${DOWNLOAD_URL} || exit 1\r\n\r\nif [ ! -f server.properties ]; then\r\n    echo -e \"Downloading MC server.properties\"\r\n    curl --user-agent \"${USER_AGENT}\"  -o server.properties https:\/\/raw.githubusercontent.com\/pterodactyl\/game-eggs\/main\/minecraft\/java\/server.properties\r\nfi",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:alpine",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "JAR 文件名",
+            "description": "服务器应运行的.jar文件名称。",
+            "env_variable": "MAINFILE",
+            "default_value": "server.jar",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|regex:\/^([\\w\\d._-]+)(\\.jar)$\/|max:80",
+            "field_type": "text"
+        },
+        {
+            "name": "Minecraft 版本",
+            "description": "服务器应该运行的 Minecraft 版本。保持为最新，以始终使用最新版本。",
+            "env_variable": "VERSION",
+            "default_value": "latest",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-11-02T03:40:31-05:00",
+    "name": "RuneScape：龙之荒野",
+    "name_en": "RuneScape: Dragonwilds",
+    "author": "brad@saintyfx.com",
+    "description": "在RuneScape被遗忘的大陆Ashenfall上，龙族觉醒了。收集、建造、锻造和制作，在这款合作生存制作游戏中生存。",
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian": "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian"
+    },
+    "file_denylist": [],
+    "startup": ".\/RSDragonwilds\/Binaries\/Linux\/RSDragonwildsServer-Linux-Shipping RSDragonwilds -log -unattended -NoCrashDialog -Port={{SERVER_PORT}} -BeaconPort={{BEACON_PORT}} -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:OwnerId=\"{{OWNER_ID}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:ServerName=\"{{SERVER_NAME}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:DefaultWorldName=\"{{WORLD_NAME}}\" -ini:DedicatedServer:[\/Script\/Dominion.DedicatedServerSettings]:WorldPassword=\"{{SERVER_PASSWORD}}\" -ini:Game:[\/Script\/Engine.GameSession]:MaxPlayers={{MAX_PLAYERS}} {{EXTRA_ARGS}}",
+    "config": {
+        "files": "{\n    \"RSDragonwilds\/Saved\/Config\/LinuxServer\/DedicatedServer.ini\": {\n        \"parser\": \"ini\",\n        \"find\": {\n            \"[\/Script\/Dominion.DedicatedServerSettings].AdminPassword\": \"{{server.build.env.ADMIN_PASSWORD}}\"\n        }\n    }\n}",
+        "startup": "{\r\n    \"done\": \"START SESSION - Success\"\r\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\n# SteamCMD Base Installation Script\n\n# Variables\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\n    echo -e \"Using anonymous Steam login\"\n    STEAM_USER=anonymous\n    STEAM_PASS=\"\"\n    STEAM_AUTH=\"\"\nfi\n\ncd \/tmp\nmkdir -p \/mnt\/server\/steamcmd\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\n\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\nmkdir -p \/mnt\/server\/steamapps\ncd \/mnt\/server\/steamcmd\n\nexport HOME=\/mnt\/server\n\n# Install server. SteamCMD often fails its first run while it updates itself, so retry.\n# A server binary left by an earlier install doesn't prove this run worked, so check for\n# SteamCMD's own success line (without colour codes and carriage returns).\nSERVER_BINARY=\/mnt\/server\/RSDragonwilds\/Binaries\/Linux\/RSDragonwildsServer-Linux-Shipping\nINSTALLED=0\nfor ATTEMPT in 1 2 3; do\n    .\/steamcmd.sh +@sSteamCmdForcePlatformType linux +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} +app_update ${SRCDS_APPID} validate +quit | tee \/tmp\/steamcmd.log\n    if sed -e 's\/\\x1b\\[[0-9;]*m\/\/g' -e 's\/\\r*$\/\/' -e 's\/.*\\r\/\/' \/tmp\/steamcmd.log | grep -qxF \"Success! App '${SRCDS_APPID}' fully installed.\"; then\n        INSTALLED=1\n        break\n    fi\n    echo \"SteamCMD did not report app ${SRCDS_APPID} as fully installed (attempt ${ATTEMPT} of 3).\"\n    # A stale app manifest can make the Steam CDN refuse old files.\n    rm -f \"\/mnt\/server\/steamapps\/appmanifest_${SRCDS_APPID}.acf\"\ndone\nif [ \"${INSTALLED}\" != 1 ] || [ ! -f \"${SERVER_BINARY}\" ]; then\n    echo \"INSTALL FAILED: SteamCMD did not install the server. Check the SteamCMD output above, then reinstall the server.\"\n    exit 1\nfi\nchmod +x \"${SERVER_BINARY}\"\n\n# Fix steam libraries\nmkdir -p \/mnt\/server\/.steam\/sdk32\ncp -v linux32\/steamclient.so \/mnt\/server\/.steam\/sdk32\/steamclient.so\n\nmkdir -p \/mnt\/server\/.steam\/sdk64\ncp -v linux64\/steamclient.so \/mnt\/server\/.steam\/sdk64\/steamclient.so\n\n# Permissions for Sentry Crash Handler\nchmod +x \/mnt\/server\/RSDragonwilds\/Plugins\/Developer\/Sentry\/Binaries\/Linux\/crashpad_handler 2>\/dev\/null || true\n\n# Seed DedicatedServer.ini (first install only, so reinstalls keep ServerGuid and AdminList)\nINI_DIR=\/mnt\/server\/RSDragonwilds\/Saved\/Config\/LinuxServer\nif [ ! -f \"${INI_DIR}\/DedicatedServer.ini\" ]; then\n    echo \"Creating default DedicatedServer.ini\"\n    mkdir -p \"${INI_DIR}\"\n    cat <<'EOF' > \"${INI_DIR}\/DedicatedServer.ini\"\n[SectionsToSave]\nbCanSaveAllSections=true\n\n[\/Script\/Dominion.DedicatedServerSettings]\nAdminPassword=\nOwnerId=\nWorldPassword=\nServerName=\nDefaultWorldName=\nServerGuid=\nEOF\nfi\n\necho \"-----------------------------------------\"\necho \"Installation completed\"\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "所有者 ID",
+            "description": "你的游戏内RuneScape：龙之荒野玩家ID，一个32字符的代码，显示在游戏内设置菜单底部。这不是你的 Steam ID。必填：服务器不会在没有所有者的情况下创建世界。",
+            "env_variable": "OWNER_ID",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|alpha_num|size:32",
+            "field_type": "text"
+        },
+        {
+            "name": "服务器名称",
+            "description": "您的服务器名称。游戏内服务器浏览器只显示前16个字符。",
+            "env_variable": "SERVER_NAME",
+            "default_value": "Dragonwilds",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:16|regex:\/\\A[^\",\\\\\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        },
+        {
+            "name": "管理员密码",
+            "description": "密码，在游戏内的 ESC > 设置>服务器管理下，授予输入者管理员权限。必填，8至64个字符，不包括;# ' 或 {{.不要重复使用世界密码。",
+            "env_variable": "ADMIN_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|min:8|max:64|regex:\/\\A(?!.*\\{\\{)[^;#`\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        },
+        {
+            "name": "默认世界名称",
+            "description": "要创建\/加载的世界中的名称",
+            "env_variable": "WORLD_NAME",
+            "default_value": "MyWorld",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64|regex:\/\\A[^\",\\\\\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        },
+        {
+            "name": "世界密码",
+            "description": "可选世界密码。留空以供公众访问。",
+            "env_variable": "SERVER_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64|regex:\/\\A[^\",\\\\\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        },
+        {
+            "name": "灯塔港",
+            "description": "UDP 世界设置信标端口（Jagex 默认：8888，游戏端口 + 1111）。请在与游戏端口相同的IP上为该端口添加分配，否则玩家无法访问该端口。",
+            "env_variable": "BEACON_PORT",
+            "default_value": "8888",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1024,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "最大玩家数",
+            "description": "服务器允许的最大玩家人数（1-6人）",
+            "env_variable": "MAX_PLAYERS",
+            "default_value": "6",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,6",
+            "field_type": "text"
+        },
+        {
+            "name": "自动更新",
+            "description": "每次启动时检查并安装服务器更新（1 = 开启，0 = 关机）",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "额外参数",
+            "description": "额外的服务器启动参数。所需的日志标记已包含在启动命令中。",
+            "env_variable": "EXTRA_ARGS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "nullable|string|max:256",
+            "field_type": "text"
+        },
+        {
+            "name": "Steam 应用 ID",
+            "description": "Dragonwilds 服务器的 Steam 应用 ID",
+            "env_variable": "SRCDS_APPID",
+            "default_value": "4019830",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|in:4019830",
+            "field_type": "text"
+        }
+    ]
+}

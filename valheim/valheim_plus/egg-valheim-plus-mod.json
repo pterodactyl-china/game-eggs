@@ -202,7 +202,7 @@
             "field_type": "text"
         },
         {
-            "name": "[V+] Match",
+            "name": "[V+]比赛",
             "description": "",
             "env_variable": "MATCH",
             "default_value": "UnixServer.zip",

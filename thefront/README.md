@@ -3,7 +3,7 @@
 ## 作者与撰稿人
 |姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 |:-------------:|:-------------:|:-------------:|
-|  gOOvER |https://github.com/gOOvER |[Donate](https://www.paypal.com/donate/?hosted_button_id=83JB2X6H7DHXJ) |
+| gOOvER |https://github.com/gOOvER |[Donate](https://www.paypal.com/donate/?hosted_button_id=83JB2X6H7DHXJ) |
 
 ## 特别感谢
 特别感谢 [KRServers](https://krservers.de/) 花了钥匙给我

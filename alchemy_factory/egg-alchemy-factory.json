@@ -1,0 +1,185 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-09-08T19:59:27+01:00",
+    "name": "炼金工厂",
+    "name_en": "Alchemy Factory",
+    "author": "talk@savagecore.uk",
+    "description": "从小规模开始，和朋友组队，用传送带、管道和魔法装置实现生产自动化。为你的商店备满药水、珠宝和遗物，完成委托，打造炼金帝国！",
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:proton": "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:proton"
+    },
+    "file_denylist": [],
+    "startup": "proton run \/home\/container\/AlchemyFactory\/Binaries\/Win64\/AlchemyFactoryServer-Win64-Shipping.exe -log -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} & AF_PID=$!; sleep 1; tail -c0 --retry -F \/home\/container\/AlchemyFactory\/Saved\/Logs\/AlchemyFactory.log --pid=$AF_PID & wait $AF_PID",
+    "config": {
+        "files": "{\r\n    \"ServerConfig.ini\": {\r\n        \"parser\": \"ini\",\r\n        \"find\": {\r\n            \"ServerSettings.server_name\": \"{{server.build.env.SERVER_NAME}}\",\r\n            \"ServerSettings.server_port\": \"{{server.build.default.port}}\",\r\n            \"ServerSettings.query_port\": \"{{server.build.env.QUERY_PORT}}\",\r\n            \"ServerSettings.server_public\": \"{{server.build.env.SERVER_PUBLIC}}\",\r\n            \"ServerSettings.server_relay\": \"{{server.build.env.SERVER_RELAY}}\",\r\n            \"ServerSettings.server_lan\": \"{{server.build.env.SERVER_LAN}}\",\r\n            \"ServerSettings.server_password\": \"{{server.build.env.SERVER_PASSWORD}}\",\r\n            \"ServerSettings.admin_password\": \"{{server.build.env.ADMIN_PASSWORD}}\",\r\n            \"ServerSettings.max_clients\": \"{{server.build.env.MAX_CLIENTS}}\",\r\n            \"ServerSettings.max_admins\": \"{{server.build.env.MAX_ADMINS}}\",\r\n            \"ServerSettings.autosave_mode\": \"{{server.build.env.AUTOSAVE_MODE}}\",\r\n            \"ServerSettings.pause_when_empty\": \"{{server.build.env.PAUSE_WHEN_EMPTY}}\",\r\n            \"ServerSettings.session_retry_seconds\": \"{{server.build.env.SESSION_RETRY_SECONDS}}\"\r\n        }\r\n    }\r\n}",
+        "startup": "{\r\n    \"done\": \"LogTemp: [ServerConfig] join address:\"\r\n}",
+        "logs": "[]",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## create .pteroignore to only back up necessary files\r\nif [ ! -f \/mnt\/server\/.pteroignore ]; then\r\n    echo \"Creating default .pteroignore\"\r\n    cat << EOF > \/mnt\/server\/.pteroignore\r\n    *\r\n    !ServerConfig.ini\r\n    !AlchemyFactory\/Saved\/SaveGames\/\r\nEOF\r\nfi\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "[蒸汽声]应用ID",
+            "description": "Alchemy Factory 专用服务器的 Steam 应用 ID。",
+            "env_variable": "SRCDS_APPID",
+            "default_value": "4550060",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "[蒸汽声]自动更新",
+            "description": "启动时自动更新服务器。",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "[蒸汽声]Windows 安装",
+            "description": "下载 Windows 分支，这样它就能在 Proton 下运行。",
+            "env_variable": "WINDOWS_INSTALL",
+            "default_value": "1",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|in:1",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]服务器名称",
+            "description": "服务器浏览器中显示的名称。",
+            "env_variable": "SERVER_NAME",
+            "default_value": "Alchemy Factory",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]查询端口",
+            "description": "Steam查询端口。必须匹配分配。",
+            "env_variable": "QUERY_PORT",
+            "default_value": "9878",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|numeric",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]服务器公开",
+            "description": "让服务器在服务器浏览器中公开可见。",
+            "env_variable": "SERVER_PUBLIC",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean|in:0,1",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]蒸汽中继",
+            "description": "通过 Steam 路由服务器流量，允许服务器托管而无需公共 IP。",
+            "env_variable": "SERVER_RELAY",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean|in:0,1",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]局域网模式",
+            "description": "让服务器只对同一局域网络上的玩家可见。",
+            "env_variable": "SERVER_LAN",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean|in:0,1",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]服务器密码",
+            "description": "加入服务器需要密码。不要留空。",
+            "env_variable": "SERVER_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]管理员密码",
+            "description": "在游戏聊天中输入 \/admin <password> 即可成为管理员。空位不留。",
+            "env_variable": "ADMIN_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]Max 客户",
+            "description": "最多同时参与的玩家人数。",
+            "env_variable": "MAX_CLIENTS",
+            "default_value": "4",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|min:1|max:32",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]管理员数上限",
+            "description": "最大同时管理员数量。",
+            "env_variable": "MAX_ADMINS",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|min:1|max:8",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]自动保存模式",
+            "description": "0=睡眠时保存，1=每5分钟保存一次，2=每10分钟保存一次，3=永不保存。",
+            "env_variable": "AUTOSAVE_MODE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:0,1,2,3",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]空时暂停",
+            "description": "在没有玩家连接时暂停游戏。",
+            "env_variable": "PAUSE_WHEN_EMPTY",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean|in:0,1",
+            "field_type": "text"
+        },
+        {
+            "name": "[服务器]会话重试秒",
+            "description": "Steam会话创建失败后需要等待几秒钟才能重试（1-300秒，重试从未停止）。",
+            "env_variable": "SESSION_RETRY_SECONDS",
+            "default_value": "10",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|min:1|max:300",
+            "field_type": "text"
+        }
+    ]
+}

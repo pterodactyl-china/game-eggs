@@ -1,0 +1,155 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-09-04T00:37:19+00:00",
+    "name": "布里卡迪亚（奥梅加）",
+    "name_en": "Brickadia (Omegga)",
+    "author": "cake@brickadia.dev",
+    "description": "一台通过 Omegga 运行的 Brickadia 专用服务器，Omegga 是一个服务器封装器、自动化器和插件运行工具。Omegga 为 JavaScript、TypeScript 以及所有支持 JSON-RPC 的软件添加了插件 API，并为控制台、玩家、插件和存档提供网页界面。Brickadia 是通过 SteamCMD 安装的，Omegga 会在那里更新，并在重启时保存和恢复服务器。",
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "SteamCMD Debian": "ghcr.nju.edu.cn\/pterodactyl\/steamcmd:debian"
+    },
+    "file_denylist": [],
+    "startup": "export PATH=\/home\/container\/node\/bin:$PATH; if [ \"{{OMEGGA_UPDATE}}\" == \"1\" ]; then npm install --no-audit --no-fund --prefix \/home\/container omegga@{{OMEGGA_VERSION}} || echo \"!> Could not reach npm, starting the omegga already installed\"; fi; BRICKADIA_PORT={{SERVER_PORT}} OMEGGA_UI_HOST={{SERVER_IP}} .\/node_modules\/.bin\/omegga {{OMEGGA_FLAGS}}",
+    "config": {
+        "files": "{\n    \"omegga-config.yml\": {\n        \"parser\": \"yaml\",\n        \"find\": {\n            \"server.port\": \"{{server.build.default.port}}\",\n            \"omegga.port\": \"{{env.OMEGGA_PORT}}\"\n        }\n    }\n}",
+        "startup": "{\n    \"done\": \"Server has started\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\n# Brickadia (Omegga) Installation Script\n#\n# Server Files: \/mnt\/server\n#\n# Omegga is a node application that installs and runs Brickadia itself, so this\n# installs node and omegga, then hands the game over to omegga. It updates the\n# game the same way once the server is running, saving and restoring the server\n# around the restart.\n\n##\n#\n# Variables\n# NODE_VERSION: node release to install, from https:\/\/nodejs.org\/dist\n# OMEGGA_VERSION: npm version or tag of omegga to install\n#\n ##\n\nset -eo pipefail\n\n# omegga resolves its config dir, data\/, and plugins\/ relative to $HOME and the\n# working directory, so both have to point at the mounted volume.\nexport HOME=\/mnt\/server\ncd \/mnt\/server\n\n## install node, which no installer image ships\necho -e \"Installing node v${NODE_VERSION}\\n\"\ncurl -sSL -o node.tar.gz \"https:\/\/nodejs.org\/dist\/v${NODE_VERSION}\/node-v${NODE_VERSION}-linux-x64.tar.gz\"\nmkdir -p node\ntar -xzf node.tar.gz -C node --strip-components=1\nrm node.tar.gz\nexport PATH=\/mnt\/server\/node\/bin:${PATH}\n\n## install omegga\necho -e \"Installing omegga@${OMEGGA_VERSION}\\n\"\nnpm_config_cache=\/mnt\/server\/.npm-install npm install --no-audit --no-fund --prefix \/mnt\/server \"omegga@${OMEGGA_VERSION}\"\nrm -rf \/mnt\/server\/.npm-install\n\n## omegga writes these on the first start; writing the config here makes it\n## editable from the file manager before that\nif [ -f omegga-config.yml ]; then\n    echo \"omegga-config.yml already exists, leaving it alone\"\nelse\n    cat > omegga-config.yml <<'YML'\nomegga:\n  webui: true\n  https: true\n  port: 8080\nserver:\n  port: 7777\n  map: Plate\nYML\nfi\nmkdir -p plugins data\/Saved\/Builds\n\n## omegga installs SteamCMD and the game itself, and updates them the same way\n## once the server is running\necho -e \"Installing Brickadia\\n\"\n.\/node_modules\/.bin\/omegga download\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed...\"\necho \"-----------------------------------------\"\n",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Brickadia 托管令牌",
+            "description": "服务器托管令牌，https:\/\/brickadia.com\/account\/tokens 时生成。必需：没有一个，服务器就没有任何可认证的设备，启动时就会停止。",
+            "env_variable": "BRICKADIA_TOKEN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:200",
+            "field_type": "text"
+        },
+        {
+            "name": "Omegga 网页界面移植版",
+            "description": "移植到 Omegga 的网页界面。这必须是“网络”选项卡中分配给该服务器的第二个分配：主分配是 Brickadia 的游戏端口，而 Brickadia 会将配置好的端口报告给主服务器，因此两者不能共享一个号码。",
+            "env_variable": "OMEGGA_PORT",
+            "default_value": "8080",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Omegga版本",
+            "description": "要安装的 Omegga 的 npm 版本或标签，例如最新版本或 1.16.1。",
+            "env_variable": "OMEGGA_VERSION",
+            "default_value": "latest",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:20|regex:\/^[\\w.\\-]+$\/",
+            "field_type": "text"
+        },
+        {
+            "name": "启动时更新 Omegga",
+            "description": "每次启动时都从 npm 安装已配置的 Omegga 版本。关闭此功能以保持副本在服务器node_modules中，同时允许服务器在 npm 无法访问时启动。Brickadia 的更新是 Omegga 自己的，无论如何都不受影响。",
+            "env_variable": "OMEGGA_UPDATE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "额外的奥梅加旗帜",
+            "description": "附加在 omegga 命令后面的额外标志。保持空机以便正常运行。--update 会在每次启动时检查 Steam 是否有 Brickadia 更新，--verbose 会打印额外的调试消息，--debug 会打印所有控制台日志，而不仅仅是聊天。使用这个变量而不是BRICKADIA_DEBUG环境变量：Omegga 将该变量视为 set-or-unset。",
+            "env_variable": "OMEGGA_FLAGS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "节点版本",
+            "description": "节点释放安装到服务器中，从 https:\/\/nodejs.org\/dist 开始。Omegga 需要 v23 或更新版本。更改此项将在下一次重装时生效。",
+            "env_variable": "NODE_VERSION",
+            "default_value": "24.20.0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:16|regex:\/^\\d+\\.\\d+\\.\\d+$\/",
+            "field_type": "text"
+        },
+        {
+            "name": "Steam 应用 ID",
+            "description": "Brickadia 的 Steam 应用 ID，安装脚本和 Omegga 都能读取。",
+            "env_variable": "STEAM_APP_ID",
+            "default_value": "3017590",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|in:3017590",
+            "field_type": "text"
+        },
+        {
+            "name": "跳过 SteamCMD 提示",
+            "description": "必须保持“真实”。安装脚本会提供 SteamCMD，但如果缺少它，Omegga 会在下载自己的脚本前先问，而主机无法回答。",
+            "env_variable": "SKIP_STEAMCMD_PROMPT",
+            "default_value": "true",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|in:true",
+            "field_type": "text"
+        },
+        {
+            "name": "非交互式",
+            "description": "必须保持“真实”。Wings给容器设定了终端，所以Omegga无法自行判断这个控制台是否提交整行，且永远无法响应方向键提示。没有它，Omegga 会在身份验证提示符上等待启动超时，而不是带着令牌 URL 退出。",
+            "env_variable": "OMEGGA_NONINTERACTIVE",
+            "default_value": "true",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|in:true",
+            "field_type": "text"
+        },
+        {
+            "name": "启用指标",
+            "description": "为Prometheus指标端提供服务。需要与下面指标端口匹配的第三个分配。",
+            "env_variable": "METRICS_ENABLED",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "指标绑定地址",
+            "description": "处理端点绑定的指标。必须为 0.0.0.0，才能从容器外部访问;127.0.0.1 保持其为本地容器。",
+            "env_variable": "METRICS_BIND",
+            "default_value": "0.0.0.0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:45",
+            "field_type": "text"
+        },
+        {
+            "name": "指标端口",
+            "description": "Prometheus 指标端点的端口，当指标已启用时。",
+            "env_variable": "METRICS_PORT",
+            "default_value": "9000",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        }
+    ]
+}

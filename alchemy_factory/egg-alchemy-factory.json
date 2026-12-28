@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[蒸汽声]应用ID",
+            "name": "[Steam]应用 ID",
             "description": "Alchemy Factory 专用服务器的 Steam 应用 ID。",
             "env_variable": "SRCDS_APPID",
             "default_value": "4550060",
@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]自动更新",
+            "name": "[Steam]自动更新",
             "description": "启动时自动更新服务器。",
             "env_variable": "AUTO_UPDATE",
             "default_value": "1",
@@ -52,7 +52,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽声]Windows 安装",
+            "name": "[Steam]Windows 安装",
             "description": "下载 Windows 分支，这样它就能在 Proton 下运行。",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",
@@ -92,7 +92,7 @@
             "field_type": "text"
         },
         {
-            "name": "[服务器]蒸汽中继",
+            "name": "[服务器]Steam 中继",
             "description": "通过 Steam 路由服务器流量，允许服务器托管而无需公共 IP。",
             "env_variable": "SERVER_RELAY",
             "default_value": "1",

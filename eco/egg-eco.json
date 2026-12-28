@@ -32,7 +32,7 @@
     },
     "variables": [
         {
-            "name": "[蒸汽]AppID",
+            "name": "[Steam]AppID",
             "description": "",
             "env_variable": "SRCDS_APPID",
             "default_value": "739590",

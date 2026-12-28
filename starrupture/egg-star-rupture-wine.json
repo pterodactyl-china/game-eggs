@@ -120,7 +120,7 @@
             "field_type": "text"
         },
         {
-            "name": "[蒸汽]WINDOWS_INSTALL",
+            "name": "[Steam]WINDOWS_INSTALL",
             "description": "",
             "env_variable": "WINDOWS_INSTALL",
             "default_value": "1",

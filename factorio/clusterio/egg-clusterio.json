@@ -34,7 +34,7 @@
     "variables": [
         {
             "name": "服务器模式",
-            "description": "设置服务器的集群运行模式，可以是“控制器”或“主机”。这更适合理解为管理节点或游戏服务器节点。\r\n\r\n必填日期：\r\n全部",
+            "description": "设置服务器的集群运行模式，可以是“控制器”或“主机”。这更适合理解为管理节点或游戏服务器节点。\r\n\r\n适用节点：\r\n全部",
             "env_variable": "SERVER_MODE",
             "default_value": "controller",
             "user_viewable": true,
@@ -44,7 +44,7 @@
         },
         {
             "name": "日志级别",
-            "description": "选项：“none”、“fatal”、“error”、“warn”、“audit”、“info”、“verbose”\r\n\r\n必填日期：\r\n全部",
+            "description": "选项：“none”、“fatal”、“error”、“warn”、“audit”、“info”、“verbose”\r\n\r\n适用节点：\r\n全部",
             "env_variable": "LOG_LEVEL",
             "default_value": "info",
             "user_viewable": true,
@@ -54,7 +54,7 @@
         },
         {
             "name": "服务器管理员",
-            "description": "Superadmin 账户名称\r\n\r\n必填日期：\r\n控制器",
+            "description": "Superadmin 账户名称\r\n\r\n适用节点：\r\n控制器",
             "env_variable": "ADMIN_STRING",
             "default_value": "",
             "user_viewable": true,
@@ -64,7 +64,7 @@
         },
         {
             "name": "主机名",
-            "description": "控制器 Web 界面中的主机名\r\n\r\n必填日期：\r\n主持人",
+            "description": "控制器 Web 界面中的主机名\r\n\r\n适用节点：\r\n主机",
             "env_variable": "HOST_NAME",
             "default_value": "Your Sub-Server",
             "user_viewable": true,
@@ -74,7 +74,7 @@
         },
         {
             "name": "控制器 URL",
-            "description": "连接到控制器服务器的连接 URL，如果您为控制器服务器分配了额外的内部端口，则可以是内部地址。\r\n示例：http：\/\/yourip：yourport\r\n必填日期：\r\n主持人",
+            "description": "连接到控制器服务器的连接 URL，如果您为控制器服务器分配了额外的内部端口，则可以是内部地址。\r\n示例：http://////yourip:yourport\r\n适用节点：\r\n主机",
             "env_variable": "CONTROLLER_URL",
             "default_value": "",
             "user_viewable": true,
@@ -84,7 +84,7 @@
         },
         {
             "name": "控制器令牌",
-            "description": "用于连接控制器服务器的身份验证令牌，通过控制器 Web 界面生成。\r\n\r\n必填日期：\r\n主持人",
+            "description": "用于连接控制器服务器的身份验证令牌，通过控制器 Web 界面生成。\r\n\r\n适用节点：\r\n主机",
             "env_variable": "CONTROLLER_TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -94,7 +94,7 @@
         },
         {
             "name": "插件",
-            "description": "Clusterio 插件待安装，空格列表中。\r\n\r\n示例：\r\n@clusterio\/plugin-subspace_storage @clusterio\/plugin-global_chat @clusterio\/plugin-research_sync @clusterio\/plugin-inventory_sync\r\n\r\n必填日期：\r\n全部",
+            "description": "Clusterio 插件待安装，空格列表中。\r\n\r\n示例：\r\n@clusterio\/plugin-subspace_storage @clusterio\/plugin-global_chat @clusterio\/plugin-research_sync @clusterio\/plugin-inventory_sync\r\n\r\n适用节点：\r\n全部",
             "env_variable": "PLUGINS",
             "default_value": "",
             "user_viewable": true,

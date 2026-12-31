@@ -8,7 +8,7 @@
     "name": "ClassiCube（MGC 我的世界经典版服务端）",
     "name_en": "ClassiCube(MGC)",
     "author": "panel@qoutsy.33mail.com",
-    "description": "基于 Debian 的 MCGalaxy Egg。",
+    "description": "基于 Debian 的 MCGalaxy 预设。",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:mono_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mono_latest"

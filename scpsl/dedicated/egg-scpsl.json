@@ -8,7 +8,7 @@
     "name": "SCP：秘密实验室",
     "name_en": "SCP:SL",
     "author": "eggs@goover.dev",
-    "description": "SCP：秘密实验室专用 Linux 服务器的 Egg",
+    "description": "SCP：秘密实验室专用 Linux 服务器的预设",
     "features": [
         "steam_disk_space"
     ],

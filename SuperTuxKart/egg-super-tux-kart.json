@@ -8,7 +8,7 @@
     "name": "SuperTuxKart 卡丁车",
     "name_en": "SuperTuxKart",
     "author": "mattamn107@github.com",
-    "description": "用于托管 SuperTuxKart 服务器的 Egg。",
+    "description": "用于托管 SuperTuxKart 服务器的预设。",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"

@@ -8,7 +8,7 @@
     "name": "Hogwarp（霍格沃茨模组）",
     "name_en": "Hogwarp",
     "author": "imkringle@proton.me",
-    "description": "《霍格沃茨：遗产》Hogwarp 模组的翼手龙蛋 - 更多信息请参阅其 Nexus：https：\/\/www.nexusmods.com\/hogwartslegacy\/mods\/1378",
+    "description": "《霍格沃茨：遗产》Hogwarp 模组的预设 - 更多信息请参阅其 Nexus：https://////www.nexusmods.com\/hogwartslegacy\/mods\/1378",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:wine_latest": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:wine_latest"

@@ -8,7 +8,7 @@
     "name": "反恐精英 1.6（ReHLDS）",
     "name_en": "Counter Strike 1.6 - ReHLDS",
     "author": "ptero@redbananaofficial.com",
-    "description": "CS 1.6 ReHLDS 二进制文件 egg。\r\n\r\nReHLDS 是 HLDS 的逆向工程优化版本。\r\n由第三方模组制作者开发，旨在提高稳定 性、性能和安全性。\r\n完全兼容MetaMod、AMX Mod X和其他插件。\r\n\r\n包含的模块有 rehlds、reunion、amxmodx、metamod-r、reapi 和 ReGameDLL_CS",
+    "description": "CS 1.6 ReHLDS 二进制文件预设。\r\n\r\nReHLDS 是 HLDS 的逆向工程优化版本。\r\n由第三方模组制作者开发，旨在提高稳定性、性能和安全性。\r\n完全兼容 MetaMod、AMX Mod X和其他插件。\r\n\r\n包含的模块有 rehlds、reunion、amxmodx、metamod-r、reapi 和 ReGameDLL_CS",
     "features": [
         "steam_disk_space"
     ],

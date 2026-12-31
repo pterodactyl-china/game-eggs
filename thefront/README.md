@@ -6,7 +6,7 @@
 | gOOvER |https://github.com/gOOvER |[Donate](https://www.paypal.com/donate/?hosted_button_id=83JB2X6H7DHXJ) |
 
 ## 特别感谢
-特别感谢 [KRServers](https://krservers.de/) 花了钥匙给我
+特别感谢 [KRServers](https://krservers.de/) 向我提供了密钥
 
 ## 前线
 《The Front》是一款生存开放世界制作射击游戏。你扮演一名被送回过去阻止暴政帝国崛起的抵抗战士。

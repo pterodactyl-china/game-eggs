@@ -8,7 +8,7 @@
     "name": "SCP：秘密实验室（Exiled 模组）",
     "name_en": "SCP:SL - Exiled",
     "author": "eggs@purpleflaghosting.com",
-    "description": "适用于 SCP： Secret Laboratory 的 Egg，配备 Exiled 插件框架的专用 Linux 服务器 - https:\/\/github.com\/ExMod-Team\/EXILED",
+    "description": "适用于 SCP: Secret Laboratory 的预设，配备 Exiled 插件框架的专用 Linux 服务器 - https:\/\/github.com\/ExMod-Team\/EXILED",
     "features": [
         "steam_disk_space"
     ],

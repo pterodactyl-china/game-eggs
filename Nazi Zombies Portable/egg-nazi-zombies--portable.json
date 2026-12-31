@@ -8,7 +8,7 @@
     "name": "纳粹僵尸：便携版",
     "name_en": "Nazi Zombies: Portable",
     "author": "jordanadamsbusiness@outlook.com",
-    "description": "NZ：P（纳粹僵尸：便携版）基于FTEQW（Fore Thought Engine Quake World）。此镜像专为与 NZ：P 一起使用而设计（只需从 NZ：P 存储库下载资源和 QuakeC），但鉴于 FTEQW 的 NZ：P 分支仅为客户端添加了雾效（并添加了 SDL，导致参数被“吞掉”的问题，从而阻止专用标志被读取），因此您完全可以将其用作通用的 FTEQW 镜像，这也是使用上游 FTEQW 的原因。",
+    "description": "NZ:P（纳粹僵尸：便携版）基于FTEQW（Fore Thought Engine Quake World）。此镜像专为与 NZ:P 一起使用而设计（只需从 NZ:P 存储库下载资源和 QuakeC），但鉴于 FTEQW 的 NZ:P 分支仅为客户端添加了雾效（并添加了 SDL，导致参数被“吞掉”的问题，从而阻止专用标志被读取），因此您完全可以将其用作通用的 FTEQW 镜像，这也是使用上游 FTEQW 的原因。",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu"
@@ -31,7 +31,7 @@
     "variables": [
         {
             "name": "协议",
-            "description": "NZ：P 原生客户端 - “NZP-REBOOT”。\r\nNZ：P Web 客户端 - “NZP-REBOOT-WEB”。\r\n\r\n在键盘上按“'\/~”键，这会打开控制台，然后你输入“connect ip：port”（本地客户端），对于网页客户端则输入“connect ws：\/\/ip：port”。此外，您必须使用你正在运行网页客户端的网站的 HTTP 版本，否则浏览器会阻止该请求",
+            "description": "NZ:P 原生客户端 - “NZP-REBOOT”。\r\nNZ:P Web 客户端 - “NZP-REBOOT-WEB”。\r\n\r\n在键盘上按“'\/~”键，这会打开控制台，然后你输入“connect ip:port”（本地客户端），对于网页客户端则输入“connect ws://////ip:port”。此外，您必须使用你正在运行网页客户端的网站的 HTTP 版本，否则浏览器会阻止该请求",
             "env_variable": "PROTOCOL",
             "default_value": "NZP-REBOOT",
             "user_viewable": true,

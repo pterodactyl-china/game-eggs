@@ -8,7 +8,7 @@
     "name": "FTB服务器",
     "name_en": "FTB Server",
     "author": "runemaster580@gmail.com",
-    "description": "FTB 模组包现通过其自有 API 分发。此 Egg 是为了支持通过此方式分发的模组包而开发的。",
+    "description": "FTB 模组包现通过其自有 API 分发。此预设是为了支持通过此方式分发的模组包而开发的。",
     "features": [
         "eula",
         "java_version",

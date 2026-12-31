@@ -50,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "葡萄酒",
+            "name": "Wine 调试输出",
             "description": "",
             "env_variable": "WINEDEBUG",
             "default_value": "-all",

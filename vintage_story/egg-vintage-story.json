@@ -42,7 +42,7 @@
             "field_type": "text"
         },
         {
-            "name": "释放分支",
+            "name": "发布分支",
             "description": "",
             "env_variable": "FILES_BRANCH",
             "default_value": "stable",

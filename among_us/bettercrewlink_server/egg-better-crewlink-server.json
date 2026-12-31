@@ -8,7 +8,7 @@
     "name": "BetterCrewlink 服务器",
     "name_en": "BetterCrewlink Server",
     "author": "tobiornotto@gmail.com",
-    "description": "一款旨在通过 BetterCrewLink 服务器为《Among Us》提供近距离语音聊天支持的 Egg",
+    "description": "一款旨在通过 BetterCrewLink 服务器为《Among Us》提供近距离语音聊天支持的预设",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:nodejs_16"

@@ -8,7 +8,7 @@
     "name": "《正当防卫3》多人模式",
     "name_en": "Just Cause 3 Multiplayer",
     "author": "brainshead@gmail.com",
-    "description": "《正当防卫 3》多人游戏（JC3：MP）专用服务器 使用《正当防卫 ™ 3》多人游戏模式。",
+    "description": "《正当防卫 3》多人游戏（JC3:MP）专用服务器，使用《正当防卫™ 3》多人游戏模组。",
     "features": null,
     "docker_images": {
         "Ubuntu": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:ubuntu"

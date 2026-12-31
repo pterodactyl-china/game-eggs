@@ -40,7 +40,7 @@
             "field_type": "text"
         },
         {
-            "name": "释放分支",
+            "name": "发布分支",
             "description": "支持的版本包括 release、rc、dev（默认：release）。\r\n如果你不知道自己在做什么，就保持 latest",
             "env_variable": "BUILD",
             "default_value": "release",

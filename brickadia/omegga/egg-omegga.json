@@ -83,7 +83,7 @@
         },
         {
             "name": "节点版本",
-            "description": "节点释放安装到服务器中，从 https:\/\/nodejs.org\/dist 开始。Omegga 需要 v23 或更新版本。更改此项将在下一次重装时生效。",
+            "description": "安装到服务器中的 Node.js 版本，来源 https:\/\/nodejs.org\/dist。Omegga 需要 v23 或更新版本。更改此项将在下一次重装时生效。",
             "env_variable": "NODE_VERSION",
             "default_value": "24.20.0",
             "user_viewable": true,

@@ -31,7 +31,7 @@
     "variables": [
         {
             "name": "CFX许可证",
-            "description": "启动服务所必需。快拿钥匙 https:\/\/keymaster.fivem.net\/",
+            "description": "启动服务所必需。请在此获取许可证密钥：https:\/\/keymaster.fivem.net\/",
             "env_variable": "CFX_LICENSE",
             "default_value": "",
             "user_viewable": true,
@@ -81,7 +81,7 @@
         },
         {
             "name": "Steam Web API 密钥",
-            "description": "使用你的 Steam WebApiKey 或设置为“无”。https:\/\/steamcommunity.com\/dev\/apikey\/ 拿钥匙",
+            "description": "使用你的 Steam WebApiKey 或设置为“无”。https:\/\/steamcommunity.com\/dev\/apikey\/ 获取 API 密钥",
             "env_variable": "STEAM_WEBAPIKEY",
             "default_value": "none",
             "user_viewable": true,

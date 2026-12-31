@@ -223,7 +223,7 @@
         },
         {
             "name": "[高级]启用RCON",
-            "description": "请参见以下链接了解如何连接和使用 RCON：https://////github.com\/StunlockStudios\/vrising-dedicated-server-instructions#rcon",
+            "description": "请参见以下链接了解如何连接和使用 RCON：https:\/\/github.com\/StunlockStudios\/vrising-dedicated-server-instructions#rcon",
             "env_variable": "RCON",
             "default_value": "false",
             "user_viewable": true,

@@ -224,7 +224,7 @@
         },
         {
             "name": "[RCON]启用RCON",
-            "description": "启用或禁用 RCON 功能。（真实 |false）请参见以下链接了解如何连接并使用 RCON：https://////github.com\/StunlockStudios\/vrising-dedicated-server-instructions\/blob\/master\/1.0.x\/INSTRUCTIONS.md#rcon-1",
+            "description": "启用或禁用 RCON 功能。（真实 |false）请参见以下链接了解如何连接并使用 RCON：https:\/\/github.com\/StunlockStudios\/vrising-dedicated-server-instructions\/blob\/master\/1.0.x\/INSTRUCTIONS.md#rcon-1",
             "env_variable": "VR_RCON_ENABLED",
             "default_value": "false",
             "user_viewable": true,

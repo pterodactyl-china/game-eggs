@@ -31,7 +31,7 @@
     "variables": [
         {
             "name": "SITCoop 版本",
-            "description": "服务器版的 SIT 合作模组版本。使用“最新”表示最新版本，或者使用GitHub版本\/标签\/哈希。\r\n\r\nSITCoop：https://////github.com\/stayintarkov\/SIT。Aki-Server-Mod",
+            "description": "服务器版的 SIT 合作模组版本。使用“最新”表示最新版本，或者使用GitHub版本\/标签\/哈希。\r\n\r\nSITCoop：https:\/\/github.com\/stayintarkov\/SIT。Aki-Server-Mod",
             "env_variable": "SIT_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -41,7 +41,7 @@
         },
         {
             "name": "SIT Mod Github 包",
-            "description": "SIT Aki服务器合作模组的Github包。\r\n\r\nSITCoop：https://////github.com\/stayintarkov\/SIT。Aki-Server-Mod",
+            "description": "SIT Aki服务器合作模组的Github包。\r\n\r\nSITCoop：https:\/\/github.com\/stayintarkov\/SIT。Aki-Server-Mod",
             "env_variable": "SIT_PACKAGE",
             "default_value": "stayintarkov\/SIT.Aki-Server-Mod",
             "user_viewable": false,

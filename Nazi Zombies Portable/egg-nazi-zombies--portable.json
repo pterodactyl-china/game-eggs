@@ -31,7 +31,7 @@
     "variables": [
         {
             "name": "协议",
-            "description": "NZ:P 原生客户端 - “NZP-REBOOT”。\r\nNZ:P Web 客户端 - “NZP-REBOOT-WEB”。\r\n\r\n在键盘上按“'\/~”键，这会打开控制台，然后你输入“connect ip:port”（本地客户端），对于网页客户端则输入“connect ws://////ip:port”。此外，您必须使用你正在运行网页客户端的网站的 HTTP 版本，否则浏览器会阻止该请求",
+            "description": "NZ:P 原生客户端 - “NZP-REBOOT”。\r\nNZ:P Web 客户端 - “NZP-REBOOT-WEB”。\r\n\r\n在键盘上按“'\/~”键，这会打开控制台，然后你输入“connect ip:port”（本地客户端），对于网页客户端则输入“connect ws:\/\/ip:port”。此外，您必须使用你正在运行网页客户端的网站的 HTTP 版本，否则浏览器会阻止该请求",
             "env_variable": "PROTOCOL",
             "default_value": "NZP-REBOOT",
             "user_viewable": true,

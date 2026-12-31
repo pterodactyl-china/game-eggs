@@ -74,7 +74,7 @@
         },
         {
             "name": "控制器 URL",
-            "description": "连接到控制器服务器的连接 URL，如果您为控制器服务器分配了额外的内部端口，则可以是内部地址。\r\n示例：http://////yourip:yourport\r\n适用节点：\r\n主机",
+            "description": "连接到控制器服务器的连接 URL，如果您为控制器服务器分配了额外的内部端口，则可以是内部地址。\r\n示例：http:\/\/yourip:yourport\r\n适用节点：\r\n主机",
             "env_variable": "CONTROLLER_URL",
             "default_value": "",
             "user_viewable": true,

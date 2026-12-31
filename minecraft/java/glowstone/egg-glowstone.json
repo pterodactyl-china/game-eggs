@@ -86,7 +86,7 @@
             "field_type": "text"
         },
         {
-            "name": "比赛",
+            "name": "文件匹配",
             "description": "",
             "env_variable": "MATCH",
             "default_value": "glowstone.jar",
